@@ -1,0 +1,821 @@
+(function () {
+  "use strict";
+
+  const CONFIG = window.ENTRE_MARES_CONFIG || {};
+  const MENU = Array.isArray(window.ENTRE_MARES_MENU) ? window.ENTRE_MARES_MENU : [];
+  const STORAGE_KEY = "entre_mares_cart_v1";
+
+  const state = {
+    introFinished: false,
+    activeCategory: "all",
+    modality: "delivery", // "delivery" | "recojo"
+    cart: []
+  };
+
+  // Referencias DOM
+  const dom = {
+    body: document.body,
+    introOverlay: document.getElementById("intro-overlay"),
+    introVideo: document.getElementById("intro-video"),
+    appShell: document.getElementById("app-shell"),
+    floatingControls: document.getElementById("floating-controls"),
+    floatingWhatsapp: document.getElementById("floating-whatsapp"),
+    floatingCartBtn: document.getElementById("floating-cart-btn"),
+    cartBadge: document.getElementById("cart-badge"),
+    categoriesBar: document.getElementById("categories-bar"),
+    menuCatalog: document.getElementById("menu-catalog"),
+    socialLinks: document.getElementById("social-links"),
+    footerInfo: document.getElementById("footer-info"),
+    cartBackdrop: document.getElementById("cart-backdrop"),
+    cartDrawer: document.getElementById("cart-drawer"),
+    cartCloseBtn: document.getElementById("cart-close-btn"),
+    cartHeaderCount: document.getElementById("cart-header-count"),
+    cartClearBtn: document.getElementById("cart-clear-btn"),
+    cartItemsList: document.getElementById("cart-items-list"),
+    cartEmptyError: document.getElementById("cart-empty-error"),
+    modalityButtons: document.querySelectorAll(".delivery-option"),
+    customerDataHeading: document.getElementById("customer-data-heading"),
+    deliveryAddressFields: document.getElementById("delivery-address-fields"),
+    orderForm: document.getElementById("order-form"),
+    customerName: document.getElementById("customer-name"),
+    customerPhone: document.getElementById("customer-phone"),
+    customerAddress: document.getElementById("customer-address"),
+    customerReference: document.getElementById("customer-reference"),
+    paymentMethod: document.getElementById("payment-method"),
+    orderNotes: document.getElementById("order-notes"),
+    errorCustomerName: document.getElementById("error-customer-name"),
+    errorCustomerPhone: document.getElementById("error-customer-phone"),
+    errorCustomerAddress: document.getElementById("error-customer-address"),
+    cartInfoNote: document.getElementById("cart-info-note"),
+    summarySubtotal: document.getElementById("summary-subtotal"),
+    summaryTotal: document.getElementById("summary-total"),
+    summaryDisclaimer: document.getElementById("summary-disclaimer")
+  };
+
+  /* ========================================================================
+     UTILIDADES
+     ======================================================================== */
+  function formatPrice(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num)) return "0.00";
+    return num.toFixed(2);
+  }
+
+  function buildWhatsAppUrl(text) {
+    const phone = String(CONFIG.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+    } catch (_) {
+      // Ignorar si localStorage no está disponible
+    }
+  }
+
+  function loadCart() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(
+        (item) =>
+          item &&
+          typeof item.key === "string" &&
+          typeof item.nombre === "string" &&
+          Number.isFinite(Number(item.precio)) &&
+          Number.isInteger(item.cantidad) &&
+          item.cantidad > 0
+      );
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /* ========================================================================
+     PANTALLA DE INTRO ANIMADA
+     ======================================================================== */
+  function initIntro() {
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !dom.introVideo) {
+      finishIntro(true);
+      return;
+    }
+
+    const fallbackMs = Number(CONFIG.INTRO_FALLBACK_MS) || 6000;
+    const fallbackTimer = window.setTimeout(function () {
+      finishIntro(false);
+    }, fallbackMs);
+
+    function onDone() {
+      window.clearTimeout(fallbackTimer);
+      finishIntro(false);
+    }
+
+    dom.introVideo.addEventListener("ended", onDone, { once: true });
+    dom.introVideo.addEventListener("error", onDone, { once: true });
+
+    const playPromise = dom.introVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        onDone();
+      });
+    }
+  }
+
+  function finishIntro(immediate) {
+    if (state.introFinished) return;
+    state.introFinished = true;
+
+    dom.body.classList.remove("is-intro-active");
+    dom.body.classList.add("is-ready");
+    dom.appShell.setAttribute("aria-hidden", "false");
+    dom.floatingControls.setAttribute("aria-hidden", "false");
+
+    if (dom.introOverlay) {
+      dom.introOverlay.classList.add("is-hidden");
+      const removeDelay = immediate ? 0 : 480;
+      window.setTimeout(function () {
+        if (dom.introVideo) {
+          dom.introVideo.pause();
+        }
+        dom.introOverlay.hidden = true;
+      }, removeDelay);
+    }
+  }
+
+  /* ========================================================================
+     CATEGORÍAS Y CATÁLOGO DE LA CARTA
+     ======================================================================== */
+  function renderCategoriesBar() {
+    dom.categoriesBar.innerHTML = "";
+
+    const allBtn = createCategoryChip("all", "Todo", state.activeCategory === "all");
+    dom.categoriesBar.appendChild(allBtn);
+
+    MENU.forEach(function (category) {
+      if (!category || !category.nombre) return;
+      const catId = String(category.id || category.nombre);
+      const chip = createCategoryChip(catId, category.nombre, state.activeCategory === catId);
+      dom.categoriesBar.appendChild(chip);
+    });
+  }
+
+  function createCategoryChip(id, label, isActive) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "category-chip" + (isActive ? " is-active" : "");
+    btn.textContent = label;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    btn.addEventListener("click", function () {
+      state.activeCategory = id;
+      renderCategoriesBar();
+      renderCatalog();
+    });
+    return btn;
+  }
+
+  function renderCatalog() {
+    dom.menuCatalog.innerHTML = "";
+
+    const validCategories = MENU.filter(function (cat) {
+      return cat && Array.isArray(cat.platos) && cat.platos.length > 0;
+    });
+
+    if (validCategories.length === 0) {
+      const emptyBox = document.createElement("section");
+      emptyBox.className = "menu-empty-state";
+
+      const title = document.createElement("h2");
+      title.className = "menu-empty-title";
+      title.textContent = "CARTA EN ACTUALIZACIÓN";
+
+      const text = document.createElement("p");
+      text.className = "menu-empty-text";
+      text.textContent =
+        "Aún no se han cargado los platos de la carta. Muy pronto podrás revisar nuestras opciones y hacer tu pedido por aquí.";
+
+      emptyBox.appendChild(title);
+      emptyBox.appendChild(text);
+      dom.menuCatalog.appendChild(emptyBox);
+      return;
+    }
+
+    const categoriesToRender =
+      state.activeCategory === "all"
+        ? validCategories
+        : validCategories.filter(function (cat) {
+            return String(cat.id || cat.nombre) === state.activeCategory;
+          });
+
+    categoriesToRender.forEach(function (category) {
+      const section = document.createElement("section");
+      section.className = "category-section";
+      section.id = "cat-" + String(category.id || category.nombre).toLowerCase().replace(/\s+/g, "-");
+
+      const heading = document.createElement("h2");
+      heading.className = "category-heading";
+      heading.textContent = category.nombre;
+      section.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = "dishes-grid";
+
+      category.platos.forEach(function (plato) {
+        if (!plato || !plato.nombre) return;
+        grid.appendChild(createDishCard(plato));
+      });
+
+      section.appendChild(grid);
+      dom.menuCatalog.appendChild(section);
+    });
+  }
+
+  function createDishCard(plato) {
+    const card = document.createElement("article");
+    card.className = "dish-card";
+
+    // Espacio de imagen: vacío si no existe URL real
+    const media = document.createElement("div");
+    media.className = "dish-media";
+    if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
+      const img = document.createElement("img");
+      img.src = plato.imagen.trim();
+      img.alt = plato.nombre;
+      img.loading = "lazy";
+      media.appendChild(img);
+    }
+    card.appendChild(media);
+
+    const body = document.createElement("div");
+    body.className = "dish-body";
+
+    const nameEl = document.createElement("h3");
+    nameEl.className = "dish-name";
+    nameEl.textContent = plato.nombre;
+    body.appendChild(nameEl);
+
+    if (typeof plato.descripcion === "string" && plato.descripcion.trim() !== "") {
+      const descEl = document.createElement("p");
+      descEl.className = "dish-description";
+      descEl.textContent = plato.descripcion.trim();
+      body.appendChild(descEl);
+    }
+
+    const hasVariants = Array.isArray(plato.variantes) && plato.variantes.length > 0;
+    let selectedVariant = hasVariants ? plato.variantes[0] : null;
+
+    const priceEl = document.createElement("span");
+    priceEl.className = "dish-price";
+    const initialPrice = selectedVariant ? selectedVariant.precio : plato.precio;
+    priceEl.textContent = "S/ " + formatPrice(initialPrice);
+
+    if (hasVariants) {
+      const variantsWrap = document.createElement("div");
+      variantsWrap.className = "dish-variants";
+
+      plato.variantes.forEach(function (variant, idx) {
+        const vBtn = document.createElement("button");
+        vBtn.type = "button";
+        vBtn.className = "variant-btn" + (idx === 0 ? " is-selected" : "");
+        vBtn.textContent = variant.nombre;
+        vBtn.addEventListener("click", function () {
+          selectedVariant = variant;
+          priceEl.textContent = "S/ " + formatPrice(variant.precio);
+          variantsWrap.querySelectorAll(".variant-btn").forEach(function (b) {
+            b.classList.remove("is-selected");
+          });
+          vBtn.classList.add("is-selected");
+        });
+        variantsWrap.appendChild(vBtn);
+      });
+
+      body.appendChild(variantsWrap);
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "dish-footer";
+    footer.appendChild(priceEl);
+
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "add-to-cart-btn";
+    addBtn.textContent = "Agregar";
+    addBtn.addEventListener("click", function () {
+      const unitPrice = selectedVariant ? Number(selectedVariant.precio) : Number(plato.precio);
+      const variantName = selectedVariant ? String(selectedVariant.nombre) : "";
+      const displayName = variantName ? `${plato.nombre} (${variantName})` : plato.nombre;
+      const itemKey = `${plato.id || plato.nombre}::${variantName}`;
+
+      addToCart({
+        key: itemKey,
+        nombre: displayName,
+        precio: Number.isFinite(unitPrice) ? unitPrice : 0
+      });
+    });
+
+    footer.appendChild(addBtn);
+    body.appendChild(footer);
+    card.appendChild(body);
+    return card;
+  }
+
+  /* ========================================================================
+     CARRITO DE PEDIDOS
+     ======================================================================== */
+  function addToCart(product) {
+    const existing = state.cart.find(function (item) {
+      return item.key === product.key;
+    });
+
+    if (existing) {
+      existing.cantidad += 1;
+    } else {
+      state.cart.push({
+        key: product.key,
+        nombre: product.nombre,
+        precio: product.precio,
+        cantidad: 1
+      });
+    }
+
+    dom.cartEmptyError.hidden = true;
+    saveCart();
+    renderCart();
+  }
+
+  function updateItemQuantity(key, delta) {
+    const index = state.cart.findIndex(function (item) {
+      return item.key === key;
+    });
+    if (index === -1) return;
+
+    state.cart[index].cantidad += delta;
+    if (state.cart[index].cantidad <= 0) {
+      state.cart.splice(index, 1);
+    }
+
+    saveCart();
+    renderCart();
+  }
+
+  function removeItem(key) {
+    state.cart = state.cart.filter(function (item) {
+      return item.key !== key;
+    });
+    saveCart();
+    renderCart();
+  }
+
+  function clearCart() {
+    state.cart = [];
+    saveCart();
+    renderCart();
+  }
+
+  function getTotalItemsCount() {
+    return state.cart.reduce(function (sum, item) {
+      return sum + item.cantidad;
+    }, 0);
+  }
+
+  function getSubtotal() {
+    return state.cart.reduce(function (sum, item) {
+      return sum + Number(item.precio) * item.cantidad;
+    }, 0);
+  }
+
+  function renderCart() {
+    const totalCount = getTotalItemsCount();
+    const subtotal = getSubtotal();
+
+    dom.cartHeaderCount.textContent = String(totalCount);
+
+    if (totalCount > 0) {
+      dom.cartBadge.textContent = String(totalCount);
+      dom.cartBadge.hidden = false;
+      dom.cartClearBtn.hidden = false;
+    } else {
+      dom.cartBadge.hidden = true;
+      dom.cartClearBtn.hidden = true;
+    }
+
+    dom.cartItemsList.innerHTML = "";
+
+    if (state.cart.length === 0) {
+      const emptyMsg = document.createElement("p");
+      emptyMsg.className = "cart-empty-msg";
+      emptyMsg.textContent = "Tu pedido está vacío. Agrega platos desde la carta.";
+      dom.cartItemsList.appendChild(emptyMsg);
+    } else {
+      state.cart.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "cart-item-card";
+
+        const top = document.createElement("div");
+        top.className = "cart-item-top";
+
+        const info = document.createElement("div");
+        info.className = "cart-item-info";
+
+        const name = document.createElement("p");
+        name.className = "cart-item-name";
+        name.textContent = item.nombre;
+
+        const unit = document.createElement("span");
+        unit.className = "cart-item-unit";
+        unit.textContent = "Precio unitario: S/ " + formatPrice(item.precio);
+
+        info.appendChild(name);
+        info.appendChild(unit);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "cart-item-remove";
+        removeBtn.textContent = "Eliminar";
+        removeBtn.setAttribute("aria-label", "Eliminar " + item.nombre);
+        removeBtn.addEventListener("click", function () {
+          removeItem(item.key);
+        });
+
+        top.appendChild(info);
+        top.appendChild(removeBtn);
+
+        const bottom = document.createElement("div");
+        bottom.className = "cart-item-bottom";
+
+        const qtyControls = document.createElement("div");
+        qtyControls.className = "qty-controls";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "qty-btn";
+        minusBtn.textContent = "−";
+        minusBtn.setAttribute("aria-label", "Disminuir cantidad de " + item.nombre);
+        minusBtn.addEventListener("click", function () {
+          updateItemQuantity(item.key, -1);
+        });
+
+        const qtyVal = document.createElement("span");
+        qtyVal.className = "qty-value";
+        qtyVal.textContent = String(item.cantidad);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "qty-btn";
+        plusBtn.textContent = "+";
+        plusBtn.setAttribute("aria-label", "Aumentar cantidad de " + item.nombre);
+        plusBtn.addEventListener("click", function () {
+          updateItemQuantity(item.key, 1);
+        });
+
+        qtyControls.appendChild(minusBtn);
+        qtyControls.appendChild(qtyVal);
+        qtyControls.appendChild(plusBtn);
+
+        const lineTotal = document.createElement("span");
+        lineTotal.className = "cart-item-subtotal";
+        lineTotal.textContent = "S/ " + formatPrice(Number(item.precio) * item.cantidad);
+
+        bottom.appendChild(qtyControls);
+        bottom.appendChild(lineTotal);
+
+        card.appendChild(top);
+        card.appendChild(bottom);
+        dom.cartItemsList.appendChild(card);
+      });
+    }
+
+    const formattedSubtotal = "S/ " + formatPrice(subtotal);
+    dom.summarySubtotal.textContent = formattedSubtotal;
+    dom.summaryTotal.textContent = formattedSubtotal;
+  }
+
+  /* ========================================================================
+     MODALIDAD Y PANEL DEL CARRITO
+     ======================================================================== */
+  function setModality(modality) {
+    state.modality = modality === "recojo" ? "recojo" : "delivery";
+
+    dom.modalityButtons.forEach(function (btn) {
+      const isSelected = btn.dataset.modality === state.modality;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+    });
+
+    const isDelivery = state.modality === "delivery";
+    dom.customerDataHeading.textContent = isDelivery ? "DATOS PARA EL DELIVERY" : "TUS DATOS";
+    dom.deliveryAddressFields.hidden = !isDelivery;
+    dom.customerAddress.required = isDelivery;
+
+    if (!isDelivery) {
+      clearFieldError(dom.customerAddress, dom.errorCustomerAddress);
+    }
+
+    dom.cartInfoNote.textContent = isDelivery
+      ? "Nota: El costo de los táperes y el costo del delivery se confirmarán por WhatsApp, según el pedido y la distancia."
+      : "Nota: El costo de los táperes se confirmará por WhatsApp.";
+
+    dom.summaryDisclaimer.textContent = isDelivery
+      ? "El total mostrado corresponde solo a los platillos. Los táperes y el envío se confirman por WhatsApp."
+      : "El total mostrado corresponde solo a los platillos. El costo de los táperes se confirma por WhatsApp.";
+  }
+
+  function openCart() {
+    dom.cartBackdrop.hidden = false;
+    dom.cartDrawer.hidden = false;
+    dom.body.classList.add("is-cart-open");
+    dom.floatingCartBtn.setAttribute("aria-expanded", "true");
+    dom.cartCloseBtn.focus();
+  }
+
+  function closeCart() {
+    dom.cartBackdrop.hidden = true;
+    dom.cartDrawer.hidden = true;
+    dom.body.classList.remove("is-cart-open");
+    dom.floatingCartBtn.setAttribute("aria-expanded", "false");
+    dom.floatingCartBtn.focus();
+  }
+
+  /* ========================================================================
+     VALIDACIÓN Y ENVÍO POR WHATSAPP
+     ======================================================================== */
+  function showFieldError(inputEl, errorEl, message) {
+    inputEl.classList.add("has-error");
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+
+  function clearFieldError(inputEl, errorEl) {
+    inputEl.classList.remove("has-error");
+    errorEl.textContent = "";
+    errorEl.hidden = true;
+  }
+
+  function validateOrder() {
+    let firstInvalidEl = null;
+
+    if (state.cart.length === 0) {
+      dom.cartEmptyError.hidden = false;
+      firstInvalidEl = dom.cartEmptyError;
+    } else {
+      dom.cartEmptyError.hidden = true;
+    }
+
+    const nameVal = dom.customerName.value.trim();
+    if (!nameVal) {
+      showFieldError(dom.customerName, dom.errorCustomerName, "Ingresa tu nombre completo.");
+      if (!firstInvalidEl) firstInvalidEl = dom.customerName;
+    } else {
+      clearFieldError(dom.customerName, dom.errorCustomerName);
+    }
+
+    const phoneVal = dom.customerPhone.value.trim();
+    const digitsOnly = phoneVal.replace(/\D/g, "");
+    if (!phoneVal || digitsOnly.length < 7) {
+      showFieldError(
+        dom.customerPhone,
+        dom.errorCustomerPhone,
+        "Ingresa un número de celular / WhatsApp válido."
+      );
+      if (!firstInvalidEl) firstInvalidEl = dom.customerPhone;
+    } else {
+      clearFieldError(dom.customerPhone, dom.errorCustomerPhone);
+    }
+
+    if (state.modality === "delivery") {
+      const addressVal = dom.customerAddress.value.trim();
+      if (!addressVal) {
+        showFieldError(
+          dom.customerAddress,
+          dom.errorCustomerAddress,
+          "Ingresa tu dirección exacta para el delivery."
+        );
+        if (!firstInvalidEl) firstInvalidEl = dom.customerAddress;
+      } else {
+        clearFieldError(dom.customerAddress, dom.errorCustomerAddress);
+      }
+    }
+
+    if (firstInvalidEl) {
+      firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (typeof firstInvalidEl.focus === "function") {
+        firstInvalidEl.focus({ preventScroll: true });
+      }
+      return false;
+    }
+
+    return true;
+  }
+
+  function buildOrderMessage() {
+    const isDelivery = state.modality === "delivery";
+    const modalityLabel = isDelivery ? "Delivery a domicilio" : "Recojo en local";
+    const nameVal = dom.customerName.value.trim();
+    const phoneVal = dom.customerPhone.value.trim();
+    const paymentVal = dom.paymentMethod.value;
+    const addressVal = dom.customerAddress.value.trim();
+    const referenceVal = dom.customerReference.value.trim();
+    const notesVal = dom.orderNotes.value.trim();
+    const subtotal = formatPrice(getSubtotal());
+
+    const lines = [
+      "*NUEVO PEDIDO – ENTRE MARES*",
+      "━━━━━━━━━━━━━━",
+      `*Modalidad:* ${modalityLabel}`,
+      `*Cliente:* ${nameVal}`,
+      `*Celular:* ${phoneVal}`,
+      "━━━━━━━━━━━━━━",
+      "*PEDIDO*"
+    ];
+
+    state.cart.forEach(function (item) {
+      const unit = formatPrice(item.precio);
+      const lineTotal = formatPrice(Number(item.precio) * item.cantidad);
+      lines.push(`• ${item.cantidad} × ${item.nombre} – S/ ${unit} = S/ ${lineTotal}`);
+    });
+
+    lines.push("━━━━━━━━━━━━━━");
+    lines.push(`*Subtotal de platillos:* S/ ${subtotal}`);
+    lines.push(`*Total parcial:* S/ ${subtotal}`);
+    lines.push("━━━━━━━━━━━━━━");
+    lines.push(`*Método de pago preferido:* ${paymentVal}`);
+
+    if (isDelivery) {
+      lines.push(`*Dirección:* ${addressVal}`);
+      if (referenceVal) {
+        lines.push(`*Referencia:* ${referenceVal}`);
+      }
+    }
+
+    if (notesVal) {
+      lines.push(`*Observaciones:* ${notesVal}`);
+    }
+
+    lines.push("━━━━━━━━━━━━━━");
+    if (isDelivery) {
+      lines.push(
+        "Pendiente de confirmar por WhatsApp: costo de táperes y costo de delivery según distancia. Quedo atento(a) para confirmar el total final y el pago."
+      );
+    } else {
+      lines.push(
+        "Pendiente de confirmar por WhatsApp: costo de táperes. Quedo atento(a) para confirmar el total final y el pago."
+      );
+    }
+
+    return lines.join("\n");
+  }
+
+  /* ========================================================================
+     CONFIGURACIÓN DE WHATSAPP FLOTANTE, PAGOS Y PIE DE PÁGINA
+     ======================================================================== */
+  function initConfigBindings() {
+    // Botón flotante de WhatsApp
+    dom.floatingWhatsapp.href = buildWhatsAppUrl(
+      CONFIG.WHATSAPP_GREETING || "Hola Entre Mares, vengo de su carta digital."
+    );
+
+    // Métodos de pago
+    const methods = Array.isArray(CONFIG.PAYMENT_METHODS) && CONFIG.PAYMENT_METHODS.length > 0
+      ? CONFIG.PAYMENT_METHODS
+      : ["Yape", "Plin", "Efectivo"];
+
+    dom.paymentMethod.innerHTML = "";
+    methods.forEach(function (method) {
+      const option = document.createElement("option");
+      option.value = method;
+      option.textContent = method;
+      dom.paymentMethod.appendChild(option);
+    });
+
+    // Redes sociales en el pie de página
+    const socials = CONFIG.SOCIAL_LINKS || {};
+    const socialDefs = [
+      {
+        key: "instagram",
+        label: "Instagram de Entre Mares",
+        svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>'
+      },
+      {
+        key: "tiktok",
+        label: "TikTok de Entre Mares",
+        svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>'
+      },
+      {
+        key: "facebook",
+        label: "Facebook de Entre Mares",
+        svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>'
+      }
+    ];
+
+    dom.socialLinks.innerHTML = "";
+    socialDefs.forEach(function (item) {
+      const url = socials[item.key];
+      if (typeof url !== "string" || url.trim() === "") return;
+
+      const link = document.createElement("a");
+      link.className = "social-circle-link";
+      link.href = url.trim();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", item.label);
+      link.innerHTML = item.svg;
+      dom.socialLinks.appendChild(link);
+    });
+
+    // Dirección y horario: solo si están completos
+    const address = typeof CONFIG.ADDRESS === "string" ? CONFIG.ADDRESS.trim() : "";
+    const schedule = typeof CONFIG.SCHEDULE === "string" ? CONFIG.SCHEDULE.trim() : "";
+
+    if (address || schedule) {
+      dom.footerInfo.innerHTML = "";
+      if (address) {
+        const pAddr = document.createElement("p");
+        pAddr.textContent = address;
+        dom.footerInfo.appendChild(pAddr);
+      }
+      if (schedule) {
+        const pSched = document.createElement("p");
+        pSched.textContent = schedule;
+        dom.footerInfo.appendChild(pSched);
+      }
+      dom.footerInfo.hidden = false;
+    } else {
+      dom.footerInfo.hidden = true;
+    }
+  }
+
+  /* ========================================================================
+     EVENTOS
+     ======================================================================== */
+  function bindEvents() {
+    dom.floatingCartBtn.addEventListener("click", openCart);
+    dom.cartCloseBtn.addEventListener("click", closeCart);
+    dom.cartBackdrop.addEventListener("click", closeCart);
+    dom.cartClearBtn.addEventListener("click", clearCart);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !dom.cartDrawer.hidden) {
+        closeCart();
+      }
+    });
+
+    dom.modalityButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setModality(btn.dataset.modality);
+      });
+    });
+
+    dom.customerName.addEventListener("input", function () {
+      if (dom.customerName.value.trim()) {
+        clearFieldError(dom.customerName, dom.errorCustomerName);
+      }
+    });
+
+    dom.customerPhone.addEventListener("input", function () {
+      if (dom.customerPhone.value.trim().replace(/\D/g, "").length >= 7) {
+        clearFieldError(dom.customerPhone, dom.errorCustomerPhone);
+      }
+    });
+
+    dom.customerAddress.addEventListener("input", function () {
+      if (dom.customerAddress.value.trim()) {
+        clearFieldError(dom.customerAddress, dom.errorCustomerAddress);
+      }
+    });
+
+    dom.orderForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!validateOrder()) return;
+
+      const message = buildOrderMessage();
+      const url = buildWhatsAppUrl(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  /* ========================================================================
+     INICIALIZACIÓN
+     ======================================================================== */
+  function init() {
+    state.cart = loadCart();
+    initConfigBindings();
+    renderCategoriesBar();
+    renderCatalog();
+    setModality("delivery");
+    renderCart();
+    bindEvents();
+    initIntro();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
