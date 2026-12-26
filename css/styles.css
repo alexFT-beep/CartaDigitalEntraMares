@@ -176,6 +176,31 @@ a {
   border-color: var(--color-white);
 }
 
+.intro-unmute-btn {
+  position: absolute;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-white);
+  background-color: var(--color-gold);
+  color: var(--color-petrol);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-gold);
+}
+
+.intro-unmute-btn[hidden] {
+  display: none;
+}
+
 .intro-tap-overlay {
   position: absolute;
   inset: 0;
