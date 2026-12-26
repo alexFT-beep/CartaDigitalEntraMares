@@ -17,6 +17,9 @@
     body: document.body,
     introOverlay: document.getElementById("intro-overlay"),
     introVideo: document.getElementById("intro-video"),
+    introSkipBtn: document.getElementById("intro-skip-btn"),
+    introTapOverlay: document.getElementById("intro-tap-overlay"),
+    introPlayBtn: document.getElementById("intro-play-btn"),
     appShell: document.getElementById("app-shell"),
     floatingControls: document.getElementById("floating-controls"),
     floatingWhatsapp: document.getElementById("floating-whatsapp"),
@@ -46,7 +49,7 @@
     errorCustomerName: document.getElementById("error-customer-name"),
     errorCustomerPhone: document.getElementById("error-customer-phone"),
     errorCustomerAddress: document.getElementById("error-customer-address"),
-    cartInfoNote: document.getElementById("cart-info-note"),
+    cartInfoNoteText: document.getElementById("cart-info-note-text"),
     summarySubtotal: document.getElementById("summary-subtotal"),
     summaryTotal: document.getElementById("summary-total"),
     summaryDisclaimer: document.getElementById("summary-disclaimer")
@@ -95,34 +98,65 @@
   }
 
   /* ========================================================================
-     PANTALLA DE INTRO ANIMADA
+     PANTALLA DE INTRO ANIMADA (SOLO MÓVIL, CON AUDIO)
      ======================================================================== */
   function initIntro() {
+    const isMobile = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReducedMotion || !dom.introVideo) {
+    if (!isMobile || prefersReducedMotion || !dom.introVideo) {
       finishIntro(true);
       return;
     }
 
+    let safetyTimer = null;
     const fallbackMs = Number(CONFIG.INTRO_FALLBACK_MS) || 6000;
-    const fallbackTimer = window.setTimeout(function () {
-      finishIntro(false);
-    }, fallbackMs);
+
+    function startSafetyTimer() {
+      if (safetyTimer) window.clearTimeout(safetyTimer);
+      safetyTimer = window.setTimeout(function () {
+        onDone();
+      }, fallbackMs);
+    }
 
     function onDone() {
-      window.clearTimeout(fallbackTimer);
+      if (safetyTimer) window.clearTimeout(safetyTimer);
       finishIntro(false);
     }
 
+    dom.introVideo.addEventListener("playing", startSafetyTimer, { once: true });
     dom.introVideo.addEventListener("ended", onDone, { once: true });
     dom.introVideo.addEventListener("error", onDone, { once: true });
 
+    if (dom.introSkipBtn) {
+      dom.introSkipBtn.addEventListener("click", onDone, { once: true });
+    }
+
+    // Intentar reproducir con audio automáticamente
+    dom.introVideo.muted = false;
     const playPromise = dom.introVideo.play();
+
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(function () {
-        onDone();
+        // El navegador móvil bloqueó autoplay con audio: mostrar botón táctil para reproducir con audio
+        if (dom.introTapOverlay && dom.introPlayBtn) {
+          dom.introTapOverlay.hidden = false;
+          dom.introPlayBtn.addEventListener(
+            "click",
+            function () {
+              dom.introTapOverlay.hidden = true;
+              dom.introVideo.muted = false;
+              const retryPromise = dom.introVideo.play();
+              if (retryPromise && typeof retryPromise.catch === "function") {
+                retryPromise.catch(onDone);
+              }
+            },
+            { once: true }
+          );
+        } else {
+          onDone();
+        }
       });
     }
   }
@@ -305,7 +339,8 @@
     const addBtn = document.createElement("button");
     addBtn.type = "button";
     addBtn.className = "add-to-cart-btn";
-    addBtn.textContent = "Agregar";
+    addBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Agregar</span>';
     addBtn.addEventListener("click", function () {
       const unitPrice = selectedVariant ? Number(selectedVariant.precio) : Number(plato.precio);
       const variantName = selectedVariant ? String(selectedVariant.nombre) : "";
@@ -437,8 +472,9 @@
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
         removeBtn.className = "cart-item-remove";
-        removeBtn.textContent = "Eliminar";
         removeBtn.setAttribute("aria-label", "Eliminar " + item.nombre);
+        removeBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>';
         removeBtn.addEventListener("click", function () {
           removeItem(item.key);
         });
@@ -517,7 +553,7 @@
       clearFieldError(dom.customerAddress, dom.errorCustomerAddress);
     }
 
-    dom.cartInfoNote.textContent = isDelivery
+    dom.cartInfoNoteText.textContent = isDelivery
       ? "Nota: El costo de los táperes y el costo del delivery se confirmarán por WhatsApp, según el pedido y la distancia."
       : "Nota: El costo de los táperes se confirmará por WhatsApp.";
 
@@ -675,15 +711,14 @@
      CONFIGURACIÓN DE WHATSAPP FLOTANTE, PAGOS Y PIE DE PÁGINA
      ======================================================================== */
   function initConfigBindings() {
-    // Botón flotante de WhatsApp
     dom.floatingWhatsapp.href = buildWhatsAppUrl(
       CONFIG.WHATSAPP_GREETING || "Hola Entre Mares, vengo de su carta digital."
     );
 
-    // Métodos de pago
-    const methods = Array.isArray(CONFIG.PAYMENT_METHODS) && CONFIG.PAYMENT_METHODS.length > 0
-      ? CONFIG.PAYMENT_METHODS
-      : ["Yape", "Plin", "Efectivo"];
+    const methods =
+      Array.isArray(CONFIG.PAYMENT_METHODS) && CONFIG.PAYMENT_METHODS.length > 0
+        ? CONFIG.PAYMENT_METHODS
+        : ["Yape", "Plin", "Efectivo"];
 
     dom.paymentMethod.innerHTML = "";
     methods.forEach(function (method) {
@@ -693,13 +728,12 @@
       dom.paymentMethod.appendChild(option);
     });
 
-    // Redes sociales en el pie de página
     const socials = CONFIG.SOCIAL_LINKS || {};
     const socialDefs = [
       {
         key: "instagram",
         label: "Instagram de Entre Mares",
-        svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>'
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>'
       },
       {
         key: "tiktok",
@@ -709,7 +743,7 @@
       {
         key: "facebook",
         label: "Facebook de Entre Mares",
-        svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>'
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>'
       }
     ];
 
@@ -728,7 +762,6 @@
       dom.socialLinks.appendChild(link);
     });
 
-    // Dirección y horario: solo si están completos
     const address = typeof CONFIG.ADDRESS === "string" ? CONFIG.ADDRESS.trim() : "";
     const schedule = typeof CONFIG.SCHEDULE === "string" ? CONFIG.SCHEDULE.trim() : "";
 
