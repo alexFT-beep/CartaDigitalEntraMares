@@ -454,11 +454,19 @@ body.is-ready .floating-controls {
   border-color: var(--color-gold);
 }
 
-/* Espacio reservado de imagen: vacío y limpio si no hay foto real */
+/* Espacio de imagen adaptado para platos WebP con transparencia sin recortes */
 .dish-media {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  background-color: rgba(18, 100, 175, 0.16);
+  aspect-ratio: 3 / 2;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(35, 159, 222, 0.22) 0%,
+    rgba(2, 46, 61, 0.65) 100%
+  );
   border-bottom: 1px solid var(--color-border-subtle);
   overflow: hidden;
 }
@@ -466,8 +474,35 @@ body.is-ready .floating-controls {
 .dish-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  filter: drop-shadow(0 8px 18px rgba(1, 20, 28, 0.45));
+  transition: transform var(--transition-smooth);
+}
+
+.dish-card:hover .dish-media img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 639px) {
+  .menu-catalog {
+    padding: 20px 14px 32px;
+  }
+
+  .dish-media {
+    aspect-ratio: 16 / 10;
+    padding: 10px;
+  }
+
+  .dish-body {
+    padding: 14px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .menu-catalog {
+    padding: 26px 20px 40px;
+  }
 }
 
 .dish-body {
