@@ -78,11 +78,6 @@
       <div class="hero-inner">
         <h1 class="brand-title">ENTRE MARES</h1>
         <p class="brand-subtitle">Cevichería &amp; Sushi Bar</p>
-        <div class="hero-accent-line" aria-hidden="true">
-          <span></span>
-          <i class="hero-accent-dot"></i>
-          <span></span>
-        </div>
       </div>
     </header>
 
@@ -281,6 +276,7 @@
               type="text"
               id="customer-name"
               name="customerName"
+              maxlength="80"
               autocomplete="name"
               placeholder="Ej. María Pérez Gómez"
               required
@@ -289,14 +285,16 @@
           </div>
 
           <div class="form-field">
-            <label for="customer-phone">Número de celular / WhatsApp <span class="required-mark">*</span></label>
+            <label for="customer-phone">Número de celular / WhatsApp (9 dígitos) <span class="required-mark">*</span></label>
             <input
               type="tel"
               id="customer-phone"
               name="customerPhone"
-              inputmode="tel"
-              autocomplete="tel"
-              placeholder="Ej. 942 716 711"
+              inputmode="numeric"
+              maxlength="9"
+              pattern="[0-9]{9}"
+              autocomplete="tel-national"
+              placeholder="Ej. 942716711"
               required
             />
             <p id="error-customer-phone" class="field-error" hidden></p>
@@ -309,6 +307,7 @@
                 type="text"
                 id="customer-address"
                 name="customerAddress"
+                maxlength="160"
                 autocomplete="street-address"
                 placeholder="Calle, avenida, manzana, lote, número"
                 required
@@ -322,6 +321,7 @@
                 type="text"
                 id="customer-reference"
                 name="customerReference"
+                maxlength="120"
                 placeholder="Ej. al costado de la farmacia"
               />
             </div>
@@ -331,12 +331,10 @@
         <!-- 5. Método de pago preferido -->
         <section class="cart-section" aria-labelledby="payment-heading">
           <h3 id="payment-heading" class="cart-section-title">MÉTODO DE PAGO PREFERIDO</h3>
-          <div class="form-field">
-            <label for="payment-method" class="sr-only">Método de pago preferido</label>
-            <select id="payment-method" name="paymentMethod">
-              <!-- Opciones cargadas desde config.js -->
-            </select>
+          <div id="payment-methods-grid" class="payment-methods-grid" role="radiogroup" aria-labelledby="payment-heading">
+            <!-- Opciones cargadas desde config.js -->
           </div>
+          <input type="hidden" id="payment-method" name="paymentMethod" value="Yape" />
         </section>
 
         <!-- 6. Observaciones generales -->
@@ -348,6 +346,7 @@
               id="order-notes"
               name="orderNotes"
               rows="3"
+              maxlength="250"
               placeholder="Opcional: sin cebolla, poco ají, cubiertos, etc."
             ></textarea>
           </div>

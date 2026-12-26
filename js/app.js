@@ -45,6 +45,7 @@
     customerPhone: document.getElementById("customer-phone"),
     customerAddress: document.getElementById("customer-address"),
     customerReference: document.getElementById("customer-reference"),
+    paymentMethodsGrid: document.getElementById("payment-methods-grid"),
     paymentMethod: document.getElementById("payment-method"),
     orderNotes: document.getElementById("order-notes"),
     errorCustomerName: document.getElementById("error-customer-name"),
@@ -99,10 +100,13 @@
   }
 
   /* ========================================================================
-     PANTALLA DE INTRO ANIMADA (SOLO MÓVIL, CON AUDIO)
+     PANTALLA DE INTRO ANIMADA (SOLO MÓVIL)
      ======================================================================== */
   function initIntro() {
-    const isMobile = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+    const isMobile =
+      window.matchMedia &&
+      (window.matchMedia("(max-width: 767px)").matches ||
+        window.matchMedia("(hover: none) and (pointer: coarse) and (max-width: 1024px)").matches);
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -114,11 +118,11 @@
     let safetyTimer = null;
     const fallbackMs = Number(CONFIG.INTRO_FALLBACK_MS) || 6000;
 
-    function startSafetyTimer() {
+    function startSafetyTimer(ms) {
       if (safetyTimer) window.clearTimeout(safetyTimer);
       safetyTimer = window.setTimeout(function () {
         onDone();
-      }, fallbackMs);
+      }, ms);
     }
 
     function onDone() {
@@ -126,7 +130,13 @@
       finishIntro(false);
     }
 
-    dom.introVideo.addEventListener("playing", startSafetyTimer, { once: true });
+    dom.introVideo.addEventListener(
+      "playing",
+      function () {
+        startSafetyTimer(fallbackMs);
+      },
+      { once: true }
+    );
     dom.introVideo.addEventListener("ended", onDone, { once: true });
     dom.introVideo.addEventListener("error", onDone, { once: true });
 
@@ -141,45 +151,40 @@
       });
     }
 
-    // 1. Intentar reproducir automáticamente con audio
-    dom.introVideo.muted = false;
+    // Iniciar en silencio para garantizar reproducción inmediata en Brave/Chrome/Safari móvil
+    dom.introVideo.muted = true;
+    startSafetyTimer(fallbackMs + 1500);
+
     const playPromise = dom.introVideo.play();
-
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(function () {
-        // 2. Brave/Chrome móvil bloquea autoplay con audio: reproducir en silencio y mostrar botón "Activar audio"
-        dom.introVideo.muted = true;
-        const mutedPromise = dom.introVideo.play();
-
-        if (mutedPromise && typeof mutedPromise.then === "function") {
-          mutedPromise
-            .then(function () {
-              if (dom.introUnmuteBtn) {
-                dom.introUnmuteBtn.hidden = false;
-              }
-            })
-            .catch(function () {
-              // 3. Si incluso en silencio está bloqueado (ej. modo ahorro), mostrar botón táctil
-              if (dom.introTapOverlay && dom.introPlayBtn) {
-                dom.introTapOverlay.hidden = false;
-                dom.introPlayBtn.addEventListener(
-                  "click",
-                  function () {
-                    dom.introTapOverlay.hidden = true;
-                    dom.introVideo.muted = false;
-                    const retryPromise = dom.introVideo.play();
-                    if (retryPromise && typeof retryPromise.catch === "function") {
-                      retryPromise.catch(onDone);
-                    }
-                  },
-                  { once: true }
-                );
-              } else {
-                onDone();
-              }
-            });
-        }
-      });
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(function () {
+          if (dom.introUnmuteBtn) {
+            dom.introUnmuteBtn.hidden = false;
+          }
+        })
+        .catch(function () {
+          // Si el navegador bloquea incluso la reproducción en silencio, mostrar botón táctil
+          if (safetyTimer) window.clearTimeout(safetyTimer);
+          if (dom.introTapOverlay && dom.introPlayBtn) {
+            dom.introTapOverlay.hidden = false;
+            dom.introPlayBtn.addEventListener(
+              "click",
+              function () {
+                dom.introTapOverlay.hidden = true;
+                dom.introVideo.muted = false;
+                startSafetyTimer(fallbackMs);
+                const retryPromise = dom.introVideo.play();
+                if (retryPromise && typeof retryPromise.catch === "function") {
+                  retryPromise.catch(onDone);
+                }
+              },
+              { once: true }
+            );
+          } else {
+            onDone();
+          }
+        });
     }
   }
 
@@ -635,11 +640,11 @@
 
     const phoneVal = dom.customerPhone.value.trim();
     const digitsOnly = phoneVal.replace(/\D/g, "");
-    if (!phoneVal || digitsOnly.length < 7) {
+    if (digitsOnly.length !== 9) {
       showFieldError(
         dom.customerPhone,
         dom.errorCustomerPhone,
-        "Ingresa un número de celular / WhatsApp válido."
+        "Ingresa un número de celular de exactamente 9 dígitos."
       );
       if (!firstInvalidEl) firstInvalidEl = dom.customerPhone;
     } else {
@@ -742,12 +747,34 @@
         ? CONFIG.PAYMENT_METHODS
         : ["Yape", "Plin", "Efectivo"];
 
-    dom.paymentMethod.innerHTML = "";
-    methods.forEach(function (method) {
-      const option = document.createElement("option");
-      option.value = method;
-      option.textContent = method;
-      dom.paymentMethod.appendChild(option);
+    const paymentIcons = {
+      Yape: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
+      Plin: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>',
+      Efectivo: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>'
+    };
+
+    dom.paymentMethodsGrid.innerHTML = "";
+    dom.paymentMethod.value = methods[0];
+
+    methods.forEach(function (method, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "payment-option-card" + (idx === 0 ? " is-active" : "");
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", idx === 0 ? "true" : "false");
+      btn.dataset.payment = method;
+      btn.innerHTML = (paymentIcons[method] || "") + `<span>${method}</span>`;
+
+      btn.addEventListener("click", function () {
+        dom.paymentMethod.value = method;
+        dom.paymentMethodsGrid.querySelectorAll(".payment-option-card").forEach(function (card) {
+          const active = card.dataset.payment === method;
+          card.classList.toggle("is-active", active);
+          card.setAttribute("aria-checked", active ? "true" : "false");
+        });
+      });
+
+      dom.paymentMethodsGrid.appendChild(btn);
     });
 
     const socials = CONFIG.SOCIAL_LINKS || {};
@@ -833,7 +860,11 @@
     });
 
     dom.customerPhone.addEventListener("input", function () {
-      if (dom.customerPhone.value.trim().replace(/\D/g, "").length >= 7) {
+      const cleaned = dom.customerPhone.value.replace(/\D/g, "").slice(0, 9);
+      if (dom.customerPhone.value !== cleaned) {
+        dom.customerPhone.value = cleaned;
+      }
+      if (cleaned.length === 9) {
         clearFieldError(dom.customerPhone, dom.errorCustomerPhone);
       }
     });
