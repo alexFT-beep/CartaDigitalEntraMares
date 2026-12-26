@@ -1,0 +1,44 @@
+/* ==========================================================================
+   ENTRE MARES · Panel Administrativo Digital
+   Paleta oficial referencial (Manual de Mini Identidad):
+   - Azul petróleo:  #022E3D
+   - Azul profundo:  #01212c
+   - Superficie mar: #043b4e
+   - Azul marino:    #1264AF
+   - Azul celeste:   #239FDE
+   - Amarillo dorado:#F3AD3D
+   - Blanco:         #FFFFFF
+   ========================================================================== */
+
+:root {
+  --color-petrol: #022e3d;
+  --color-petrol-deep: #01212c;
+  --color-petrol-surface: #043b4e;
+  --color-petrol-elevated: #06455b;
+  --color-marine: #1264af;
+  --color-sky: #239fde;
+  --color-gold: #f3ad3d;
+  --color-white: #ffffff;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.14);
+  --color-border-grid: rgba(35, 159, 222, 0.22);
+  --color-border-sky: rgba(35, 159, 222, 0.4);
+  --color-text-muted: rgba(255, 255, 255, 0.8);
+  --color-text-dim: rgba(255, 255, 255, 0.48);
+
+  /* Familias tipográficas referenciales al manual */
+  --font-display: "Syne", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 12px 32px rgba(1, 33, 44, 0.48);
+  --shadow-panel: 0 22px 54px rgba(1, 20, 28, 0.56);
+
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
