@@ -1,0 +1,18 @@
+{
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/panel",
+      "destination": "/panel/index.html"
+    },
+    {
+      "source": "/panel/",
+      "destination": "/panel/index.html"
+    }
+  ]
+}
