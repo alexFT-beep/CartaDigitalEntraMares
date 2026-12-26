@@ -127,7 +127,7 @@ a {
   transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1025px), (min-width: 768px) and (hover: hover) {
   .intro-overlay {
     display: none !important;
   }
@@ -303,30 +303,6 @@ body.is-ready .floating-controls {
   color: var(--color-sky);
 }
 
-.hero-accent-line {
-  margin: 16px auto 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  max-width: 180px;
-}
-
-.hero-accent-line span {
-  flex: 1;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-}
-
-.hero-accent-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-gold);
-  box-shadow: 0 0 10px rgba(243, 173, 61, 0.75);
-}
-
 /* ==========================================================================
    BARRA DE CATEGORÍAS STICKY
    ========================================================================== */
@@ -389,14 +365,6 @@ body.is-ready .floating-controls {
   box-shadow: 0 4px 14px rgba(243, 173, 61, 0.25);
 }
 
-.category-chip.is-active::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--color-gold);
-}
-
 .category-chip:active {
   transform: scale(0.96);
 }
@@ -449,18 +417,6 @@ body.is-ready .floating-controls {
   letter-spacing: 0.03em;
   color: var(--color-white);
   border-bottom: 2px solid var(--color-sky);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.category-heading::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background-color: var(--color-gold);
-  flex-shrink: 0;
 }
 
 .dishes-grid {
@@ -938,21 +894,10 @@ body.is-cart-open .fab-whatsapp {
 .cart-section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--color-sky);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cart-section-title::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-gold);
 }
 
 .cart-clear-btn {
@@ -975,21 +920,25 @@ body.is-cart-open .fab-whatsapp {
   border-color: var(--color-gold);
 }
 
-/* Modalidad de entrega */
+/* Modalidad de entrega (Segmented Control moderno) */
 .delivery-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
+  padding: 5px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-petrol-deep);
+  border: 1px solid var(--color-border-sky);
 }
 
 .delivery-option {
-  min-height: 52px;
-  padding: 10px 10px;
+  min-height: 54px;
+  padding: 10px 8px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border-sky);
-  background-color: var(--color-petrol-surface);
-  color: var(--color-white);
-  font-size: 0.78rem;
+  border: 1.5px solid transparent;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-align: center;
@@ -999,13 +948,59 @@ body.is-cart-open .fab-whatsapp {
   justify-content: center;
   gap: 5px;
   transition: background-color var(--transition-fast), border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .delivery-option.is-active {
   background: linear-gradient(135deg, var(--color-sky) 0%, var(--color-marine) 100%);
   border-color: var(--color-gold);
-  box-shadow: 0 4px 14px rgba(243, 173, 61, 0.22);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(1, 33, 44, 0.45);
+}
+
+/* Selector moderno de método de pago */
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.payment-option-card {
+  min-height: 68px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-sky);
+  background-color: var(--color-petrol-deep);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.payment-option-card:hover {
+  border-color: var(--color-sky);
+  color: var(--color-white);
+}
+
+.payment-option-card.is-active {
+  background: linear-gradient(145deg, rgba(35, 159, 222, 0.25) 0%, rgba(18, 100, 175, 0.35) 100%);
+  border-color: var(--color-gold);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(243, 173, 61, 0.2);
+}
+
+.payment-option-card.is-active svg {
+  color: var(--color-gold);
+}
+
+.payment-option-card:active {
+  transform: scale(0.97);
 }
 
 /* Lista de productos en carrito */
