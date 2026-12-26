@@ -9,8 +9,6 @@ function AppShell() {
 
   return (
     <div className="app-root">
-      <div className="brand-accent-strip" aria-hidden="true" />
-
       <div className="view-stage">
         <AnimatePresence mode="wait">
           {checkingSession ? (

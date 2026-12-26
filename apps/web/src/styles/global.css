@@ -85,19 +85,6 @@ a {
   border: 0;
 }
 
-/* Barra superior inferior/principal del manual de marca */
-.brand-accent-strip {
-  height: 6px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--color-marine) 0%,
-    var(--color-sky) 65%,
-    var(--color-gold) 100%
-  );
-  flex-shrink: 0;
-}
-
 .view-stage {
   flex: 1;
   display: flex;
