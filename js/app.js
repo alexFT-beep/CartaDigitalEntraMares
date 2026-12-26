@@ -18,6 +18,7 @@
     introOverlay: document.getElementById("intro-overlay"),
     introVideo: document.getElementById("intro-video"),
     introSkipBtn: document.getElementById("intro-skip-btn"),
+    introUnmuteBtn: document.getElementById("intro-unmute-btn"),
     introTapOverlay: document.getElementById("intro-tap-overlay"),
     introPlayBtn: document.getElementById("intro-play-btn"),
     appShell: document.getElementById("app-shell"),
@@ -133,29 +134,50 @@
       dom.introSkipBtn.addEventListener("click", onDone, { once: true });
     }
 
-    // Intentar reproducir con audio automáticamente
+    if (dom.introUnmuteBtn) {
+      dom.introUnmuteBtn.addEventListener("click", function () {
+        dom.introVideo.muted = false;
+        dom.introUnmuteBtn.hidden = true;
+      });
+    }
+
+    // 1. Intentar reproducir automáticamente con audio
     dom.introVideo.muted = false;
     const playPromise = dom.introVideo.play();
 
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(function () {
-        // El navegador móvil bloqueó autoplay con audio: mostrar botón táctil para reproducir con audio
-        if (dom.introTapOverlay && dom.introPlayBtn) {
-          dom.introTapOverlay.hidden = false;
-          dom.introPlayBtn.addEventListener(
-            "click",
-            function () {
-              dom.introTapOverlay.hidden = true;
-              dom.introVideo.muted = false;
-              const retryPromise = dom.introVideo.play();
-              if (retryPromise && typeof retryPromise.catch === "function") {
-                retryPromise.catch(onDone);
+        // 2. Brave/Chrome móvil bloquea autoplay con audio: reproducir en silencio y mostrar botón "Activar audio"
+        dom.introVideo.muted = true;
+        const mutedPromise = dom.introVideo.play();
+
+        if (mutedPromise && typeof mutedPromise.then === "function") {
+          mutedPromise
+            .then(function () {
+              if (dom.introUnmuteBtn) {
+                dom.introUnmuteBtn.hidden = false;
               }
-            },
-            { once: true }
-          );
-        } else {
-          onDone();
+            })
+            .catch(function () {
+              // 3. Si incluso en silencio está bloqueado (ej. modo ahorro), mostrar botón táctil
+              if (dom.introTapOverlay && dom.introPlayBtn) {
+                dom.introTapOverlay.hidden = false;
+                dom.introPlayBtn.addEventListener(
+                  "click",
+                  function () {
+                    dom.introTapOverlay.hidden = true;
+                    dom.introVideo.muted = false;
+                    const retryPromise = dom.introVideo.play();
+                    if (retryPromise && typeof retryPromise.catch === "function") {
+                      retryPromise.catch(onDone);
+                    }
+                  },
+                  { once: true }
+                );
+              } else {
+                onDone();
+              }
+            });
         }
       });
     }
