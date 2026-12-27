@@ -1,0 +1,591 @@
+{
+  "restaurante": "Entre Mares - Cevichería & Sushi Bar",
+  "archivo": "relacion_imagenes_platos_tanda2.json",
+  "version": "1.0",
+  "fecha": "2026-12-26",
+  "tanda": 2,
+  "que_es": "Relación de cada imagen de la tanda 2 con su plato y con la descripción que aparece en la carta.",
+  "regla_de_descripcion": "descripcion_carta se copia de la carta. Si la carta no trae descripción, descripcion_carta es null y la lista de ingredientes queda vacía. No se inventan ingredientes desde la foto.",
+  "alcance": {
+    "incluye": "10 platos más de la carta, ninguno repetido de la tanda 1.",
+    "total_imagenes": 10,
+    "numeracion": "Continúa de la tanda 1, imagen_08 a imagen_17, para que no choque al juntar ambas tandas.",
+    "formato_imagen": "WebP con transparencia",
+    "dimensiones_px": {
+      "ancho": 2048,
+      "alto": 1365
+    },
+    "plato_completo_sin_cortes": true,
+    "nombre_de_archivo": "imagen_NUMERO_nombre_del_plato.webp, sin tildes y con guiones bajos",
+    "platos_tanda_1_no_repetidos": [
+      "Sanguchito furai",
+      "Arroz con mariscos",
+      "Ceviche de pescado",
+      "Chilcano",
+      "Spaghetti frutos del mar",
+      "Sakura maki",
+      "Saiyajin maki"
+    ]
+  },
+  "como_leer_cada_imagen": {
+    "id_imagen": "Código corto de la imagen, por ejemplo imagen_15",
+    "archivo": "Nombre exacto del archivo dentro del zip",
+    "nombre_plato": "Nombre del plato en la carta",
+    "categoria_en_carta": "Categoría donde está el plato en la carta",
+    "descripcion_carta": "Texto de descripción de la carta, o null si la carta no trae descripción",
+    "ingredientes_mencionados_en_la_descripcion_de_la_carta": "Solo lo mencionado en descripcion_carta. Vacío si no hay descripción",
+    "precios_en_carta": "Precios tal cual están en la carta"
+  },
+  "imagenes": [
+    {
+      "id_imagen": "imagen_08",
+      "archivo": "imagen_08_ceviche_endiablado.webp",
+      "nombre_plato": "Ceviche endiablado",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Ceviches",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "Ceviche de pescado con crema de rocoto y ají limo",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "pescado",
+        "crema de rocoto",
+        "ají limo"
+      ],
+      "precios_en_carta": {
+        "personal": 45,
+        "fuente": 85
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "plato hondo blanco",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "ceviche-endiablado",
+          "nombre_en_carta": "Ceviche endiablado",
+          "descripcion_carta": "Ceviche de pescado con crema de rocoto y ají limo",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "pescado",
+            "crema de rocoto",
+            "ají limo"
+          ],
+          "precios_en_carta": {
+            "personal": 45,
+            "fuente": 85
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción."
+      ],
+      "imagen": {
+        "archivo": "imagen_08_ceviche_endiablado.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 173,
+        "peso_bytes": 293762
+      }
+    },
+    {
+      "id_imagen": "imagen_09",
+      "archivo": "imagen_09_leche_de_tigre.webp",
+      "nombre_plato": "Leche de tigre",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Ceviches",
+      "coincidencia_en_carta": "exacta_sin_descripcion_en_carta",
+      "descripcion_carta": null,
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [],
+      "precios_en_carta": {
+        "unico": 22
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "plato hondo blanco",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "leche-de-tigre",
+          "nombre_en_carta": "Leche de tigre",
+          "descripcion_carta": null,
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [],
+          "precios_en_carta": {
+            "unico": 22
+          }
+        }
+      ],
+      "notas": [
+        "Sin descripción en la carta. No se agregan ingredientes que la carta no menciona."
+      ],
+      "imagen": {
+        "archivo": "imagen_09_leche_de_tigre.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 110,
+        "peso_bytes": 294354
+      }
+    },
+    {
+      "id_imagen": "imagen_10",
+      "archivo": "imagen_10_chaufa_de_mariscos.webp",
+      "nombre_plato": "Chaufa de mariscos",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Arroces",
+      "coincidencia_en_carta": "exacta_sin_descripcion_en_carta",
+      "descripcion_carta": null,
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [],
+      "precios_en_carta": {
+        "personal": 45,
+        "fuente": 90
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "plato redondo blanco mate",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "chaufa-de-mariscos",
+          "nombre_en_carta": "Chaufa de mariscos",
+          "descripcion_carta": null,
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [],
+          "precios_en_carta": {
+            "personal": 45,
+            "fuente": 90
+          }
+        }
+      ],
+      "notas": [
+        "Sin descripción en la carta. No se agregan ingredientes que la carta no menciona."
+      ],
+      "imagen": {
+        "archivo": "imagen_10_chaufa_de_mariscos.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 139,
+        "peso_bytes": 379644
+      }
+    },
+    {
+      "id_imagen": "imagen_11",
+      "archivo": "imagen_11_chicharron_mixto.webp",
+      "nombre_plato": "Chicharrón mixto",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Chicharrones",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "Langostino, concha abanico y pota",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "langostino",
+        "concha abanico",
+        "pota"
+      ],
+      "precios_en_carta": {
+        "personal": 50,
+        "fuente": 90
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "plato redondo blanco mate",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "chicharron-mixto",
+          "nombre_en_carta": "Chicharrón mixto",
+          "descripcion_carta": "Langostino, concha abanico y pota",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "langostino",
+            "concha abanico",
+            "pota"
+          ],
+          "precios_en_carta": {
+            "personal": 50,
+            "fuente": 90
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción."
+      ],
+      "imagen": {
+        "archivo": "imagen_11_chicharron_mixto.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 154,
+        "peso_bytes": 465102
+      }
+    },
+    {
+      "id_imagen": "imagen_12",
+      "archivo": "imagen_12_finger_fried.webp",
+      "nombre_plato": "Finger fried",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Platos especiales",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "8 a 10 uds. de langostinos rebozados al panko acompañados con papas fritas",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "langostinos rebozados al panko",
+        "papas fritas"
+      ],
+      "precios_en_carta": {
+        "unico": 45
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "bandeja rectangular metálica",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "finger-fried",
+          "nombre_en_carta": "Finger fried",
+          "descripcion_carta": "8 a 10 uds. de langostinos rebozados al panko acompañados con papas fritas",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "langostinos rebozados al panko",
+            "papas fritas"
+          ],
+          "precios_en_carta": {
+            "unico": 45
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción.",
+        "La descripción de la carta indica 8 a 10 unidades."
+      ],
+      "imagen": {
+        "archivo": "imagen_12_finger_fried.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 185,
+        "peso_bytes": 367672
+      }
+    },
+    {
+      "id_imagen": "imagen_13",
+      "archivo": "imagen_13_filete_de_pescado_frito.webp",
+      "nombre_plato": "Filete de pescado frito",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Pescado",
+      "coincidencia_en_carta": "exacta_sin_descripcion_en_carta",
+      "descripcion_carta": null,
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [],
+      "precios_en_carta": {
+        "unico": 35
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "plato redondo blanco mate",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "filete-de-pescado-frito",
+          "nombre_en_carta": "Filete de pescado frito",
+          "descripcion_carta": null,
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [],
+          "precios_en_carta": {
+            "unico": 35
+          }
+        }
+      ],
+      "notas": [
+        "Sin descripción en la carta. No se agregan ingredientes que la carta no menciona."
+      ],
+      "imagen": {
+        "archivo": "imagen_13_filete_de_pescado_frito.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 139,
+        "peso_bytes": 353488
+      }
+    },
+    {
+      "id_imagen": "imagen_14",
+      "archivo": "imagen_14_mostrito.webp",
+      "nombre_plato": "Mostrito",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Aves & carnes",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "Chaufa, pollo frito y papas",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "chaufa",
+        "pollo frito",
+        "papas"
+      ],
+      "precios_en_carta": {
+        "media_porcion": null,
+        "porcion": 27
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "plato redondo blanco mate",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "mostrito",
+          "nombre_en_carta": "Mostrito",
+          "descripcion_carta": "Chaufa, pollo frito y papas",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "chaufa",
+            "pollo frito",
+            "papas"
+          ],
+          "precios_en_carta": {
+            "media_porcion": null,
+            "porcion": 27
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción."
+      ],
+      "imagen": {
+        "archivo": "imagen_14_mostrito.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 182,
+        "peso_bytes": 359830
+      }
+    },
+    {
+      "id_imagen": "imagen_15",
+      "archivo": "imagen_15_acevichado_maki.webp",
+      "nombre_plato": "Acevichado maki",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Makis clásico",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "Relleno con palta y sakana furai cubierto con finas láminas de pescado bañada en leche de tigre y salsa acevichada",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "palta",
+        "sakana furai",
+        "finas láminas de pescado",
+        "leche de tigre",
+        "salsa acevichada"
+      ],
+      "precios_en_carta": {
+        "unico": 29
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "bandeja rectangular metálica",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "acevichado-maki",
+          "nombre_en_carta": "Acevichado maki",
+          "descripcion_carta": "Relleno con palta y sakana furai cubierto con finas láminas de pescado bañada en leche de tigre y salsa acevichada",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "palta",
+            "sakana furai",
+            "finas láminas de pescado",
+            "leche de tigre",
+            "salsa acevichada"
+          ],
+          "precios_en_carta": {
+            "unico": 29
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción."
+      ],
+      "imagen": {
+        "archivo": "imagen_15_acevichado_maki.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 185,
+        "peso_bytes": 309498
+      }
+    },
+    {
+      "id_imagen": "imagen_16",
+      "archivo": "imagen_16_california_maki.webp",
+      "nombre_plato": "California maki",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Makis flameados",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "Relleno con pescado empanizado, salmón, palta y queso filadelfia, bañado con furikake y un mix de ajonjolís",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "pescado empanizado",
+        "salmón",
+        "palta",
+        "queso filadelfia",
+        "furikake",
+        "mix de ajonjolís"
+      ],
+      "precios_en_carta": {
+        "unico": 30
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "bandeja rectangular metálica",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "california-maki",
+          "nombre_en_carta": "California maki",
+          "descripcion_carta": "Relleno con pescado empanizado, salmón, palta y queso filadelfia, bañado con furikake y un mix de ajonjolís",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "pescado empanizado",
+            "salmón",
+            "palta",
+            "queso filadelfia",
+            "furikake",
+            "mix de ajonjolís"
+          ],
+          "precios_en_carta": {
+            "unico": 30
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción."
+      ],
+      "imagen": {
+        "archivo": "imagen_16_california_maki.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 185,
+        "peso_bytes": 305884
+      }
+    },
+    {
+      "id_imagen": "imagen_17",
+      "archivo": "imagen_17_furai_maki.webp",
+      "nombre_plato": "Furai maki",
+      "tanda": 2,
+      "tipo_en_carta": "plato_de_la_carta",
+      "aparece_de_fondo_en_carta": false,
+      "donde_aparece_de_fondo": null,
+      "no_repetido_de_la_tanda_1": true,
+      "categoria_en_carta": "Makis fritos",
+      "coincidencia_en_carta": "exacta_con_descripcion_en_carta",
+      "descripcion_carta": "Relleno con langostino al panko, queso crema y palta (arrebozado frito)",
+      "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+        "langostino al panko",
+        "queso crema",
+        "palta"
+      ],
+      "precios_en_carta": {
+        "unico": 32
+      },
+      "moneda": "PEN",
+      "simbolo_moneda": "S/",
+      "recipiente_en_la_imagen": "bandeja rectangular metálica",
+      "platos_posibles_en_carta": [
+        {
+          "id_en_carta": "furai-maki",
+          "nombre_en_carta": "Furai maki",
+          "descripcion_carta": "Relleno con langostino al panko, queso crema y palta (arrebozado frito)",
+          "ingredientes_mencionados_en_la_descripcion_de_la_carta": [
+            "langostino al panko",
+            "queso crema",
+            "palta"
+          ],
+          "precios_en_carta": {
+            "unico": 32
+          }
+        }
+      ],
+      "notas": [
+        "Descripción copiada de la carta. Solo se listan los ingredientes mencionados en esa descripción.",
+        "La descripción de la carta indica arrebozado frito."
+      ],
+      "imagen": {
+        "archivo": "imagen_17_furai_maki.webp",
+        "formato": "webp",
+        "transparencia": true,
+        "ancho_px": 2048,
+        "alto_px": 1365,
+        "plato_completo_sin_cortes": true,
+        "margen_minimo_px": 185,
+        "peso_bytes": 271994
+      }
+    }
+  ],
+  "indice_por_archivo": {
+    "imagen_08_ceviche_endiablado.webp": "imagen_08",
+    "imagen_09_leche_de_tigre.webp": "imagen_09",
+    "imagen_10_chaufa_de_mariscos.webp": "imagen_10",
+    "imagen_11_chicharron_mixto.webp": "imagen_11",
+    "imagen_12_finger_fried.webp": "imagen_12",
+    "imagen_13_filete_de_pescado_frito.webp": "imagen_13",
+    "imagen_14_mostrito.webp": "imagen_14",
+    "imagen_15_acevichado_maki.webp": "imagen_15",
+    "imagen_16_california_maki.webp": "imagen_16",
+    "imagen_17_furai_maki.webp": "imagen_17"
+  },
+  "indice_por_id_imagen": {
+    "imagen_08": "imagen_08_ceviche_endiablado.webp",
+    "imagen_09": "imagen_09_leche_de_tigre.webp",
+    "imagen_10": "imagen_10_chaufa_de_mariscos.webp",
+    "imagen_11": "imagen_11_chicharron_mixto.webp",
+    "imagen_12": "imagen_12_finger_fried.webp",
+    "imagen_13": "imagen_13_filete_de_pescado_frito.webp",
+    "imagen_14": "imagen_14_mostrito.webp",
+    "imagen_15": "imagen_15_acevichado_maki.webp",
+    "imagen_16": "imagen_16_california_maki.webp",
+    "imagen_17": "imagen_17_furai_maki.webp"
+  },
+  "indice_por_nombre_plato": {
+    "Ceviche endiablado": "imagen_08_ceviche_endiablado.webp",
+    "Leche de tigre": "imagen_09_leche_de_tigre.webp",
+    "Chaufa de mariscos": "imagen_10_chaufa_de_mariscos.webp",
+    "Chicharrón mixto": "imagen_11_chicharron_mixto.webp",
+    "Finger fried": "imagen_12_finger_fried.webp",
+    "Filete de pescado frito": "imagen_13_filete_de_pescado_frito.webp",
+    "Mostrito": "imagen_14_mostrito.webp",
+    "Acevichado maki": "imagen_15_acevichado_maki.webp",
+    "California maki": "imagen_16_california_maki.webp",
+    "Furai maki": "imagen_17_furai_maki.webp"
+  }
+}

@@ -70,6 +70,12 @@ export function SiteFooter() {
           <span className="footer-brand-sub">{ENTRE_MARES_BRAND.subtitle}</span>
         </p>
 
+        <p className="footer-bio">
+          En Entre Mares celebramos la riqueza de la cocina marina peruana y la fusión nikkei,
+          preparando ceviches frescos, arroces llenos de sabor y makis artesanales hechos al
+          momento para compartir en buena mesa.
+        </p>
+
         {hasFooterInfo ? (
           <div id="footer-info" className="footer-info">
             {address ? <p>{address}</p> : null}

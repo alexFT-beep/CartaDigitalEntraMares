@@ -6,7 +6,6 @@
   const STORAGE_KEY = "entre_mares_cart_v1";
 
   const state = {
-    introFinished: false,
     activeCategory: "all",
     modality: "delivery", // "delivery" | "recojo"
     cart: []
@@ -15,12 +14,6 @@
   // Referencias DOM
   const dom = {
     body: document.body,
-    introOverlay: document.getElementById("intro-overlay"),
-    introVideo: document.getElementById("intro-video"),
-    introSkipBtn: document.getElementById("intro-skip-btn"),
-    introUnmuteBtn: document.getElementById("intro-unmute-btn"),
-    introTapOverlay: document.getElementById("intro-tap-overlay"),
-    introPlayBtn: document.getElementById("intro-play-btn"),
     appShell: document.getElementById("app-shell"),
     floatingControls: document.getElementById("floating-controls"),
     floatingWhatsapp: document.getElementById("floating-whatsapp"),
@@ -96,116 +89,6 @@
       );
     } catch (_) {
       return [];
-    }
-  }
-
-  /* ========================================================================
-     PANTALLA DE INTRO ANIMADA (SOLO MÓVIL)
-     ======================================================================== */
-  function initIntro() {
-    const isMobile =
-      window.matchMedia &&
-      (window.matchMedia("(max-width: 767px)").matches ||
-        window.matchMedia("(hover: none) and (pointer: coarse) and (max-width: 1024px)").matches);
-    const prefersReducedMotion =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!isMobile || prefersReducedMotion || !dom.introVideo) {
-      finishIntro(true);
-      return;
-    }
-
-    let safetyTimer = null;
-    const fallbackMs = Number(CONFIG.INTRO_FALLBACK_MS) || 6000;
-
-    function startSafetyTimer(ms) {
-      if (safetyTimer) window.clearTimeout(safetyTimer);
-      safetyTimer = window.setTimeout(function () {
-        onDone();
-      }, ms);
-    }
-
-    function onDone() {
-      if (safetyTimer) window.clearTimeout(safetyTimer);
-      finishIntro(false);
-    }
-
-    dom.introVideo.addEventListener(
-      "playing",
-      function () {
-        startSafetyTimer(fallbackMs);
-      },
-      { once: true }
-    );
-    dom.introVideo.addEventListener("ended", onDone, { once: true });
-    dom.introVideo.addEventListener("error", onDone, { once: true });
-
-    if (dom.introSkipBtn) {
-      dom.introSkipBtn.addEventListener("click", onDone, { once: true });
-    }
-
-    if (dom.introUnmuteBtn) {
-      dom.introUnmuteBtn.addEventListener("click", function () {
-        dom.introVideo.muted = false;
-        dom.introUnmuteBtn.hidden = true;
-      });
-    }
-
-    // Iniciar en silencio para garantizar reproducción inmediata en Brave/Chrome/Safari móvil
-    dom.introVideo.muted = true;
-    startSafetyTimer(fallbackMs + 1500);
-
-    const playPromise = dom.introVideo.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise
-        .then(function () {
-          if (dom.introUnmuteBtn) {
-            dom.introUnmuteBtn.hidden = false;
-          }
-        })
-        .catch(function () {
-          // Si el navegador bloquea incluso la reproducción en silencio, mostrar botón táctil
-          if (safetyTimer) window.clearTimeout(safetyTimer);
-          if (dom.introTapOverlay && dom.introPlayBtn) {
-            dom.introTapOverlay.hidden = false;
-            dom.introPlayBtn.addEventListener(
-              "click",
-              function () {
-                dom.introTapOverlay.hidden = true;
-                dom.introVideo.muted = false;
-                startSafetyTimer(fallbackMs);
-                const retryPromise = dom.introVideo.play();
-                if (retryPromise && typeof retryPromise.catch === "function") {
-                  retryPromise.catch(onDone);
-                }
-              },
-              { once: true }
-            );
-          } else {
-            onDone();
-          }
-        });
-    }
-  }
-
-  function finishIntro(immediate) {
-    if (state.introFinished) return;
-    state.introFinished = true;
-
-    dom.body.classList.remove("is-intro-active");
-    dom.body.classList.add("is-ready");
-    dom.appShell.setAttribute("aria-hidden", "false");
-    dom.floatingControls.setAttribute("aria-hidden", "false");
-
-    if (dom.introOverlay) {
-      dom.introOverlay.classList.add("is-hidden");
-      const removeDelay = immediate ? 0 : 480;
-      window.setTimeout(function () {
-        if (dom.introVideo) {
-          dom.introVideo.pause();
-        }
-        dom.introOverlay.hidden = true;
-      }, removeDelay);
     }
   }
 
@@ -896,7 +779,9 @@
     setModality("delivery");
     renderCart();
     bindEvents();
-    initIntro();
+    dom.body.classList.add("is-ready");
+    if (dom.appShell) dom.appShell.setAttribute("aria-hidden", "false");
+    if (dom.floatingControls) dom.floatingControls.setAttribute("aria-hidden", "false");
   }
 
   if (document.readyState === "loading") {

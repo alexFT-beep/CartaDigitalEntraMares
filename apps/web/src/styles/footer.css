@@ -78,6 +78,16 @@
   color: var(--color-text-muted);
 }
 
+.footer-bio {
+  max-width: 540px;
+  margin: 16px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(35, 159, 222, 0.22);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .footer-info {
   margin-top: 14px;
   font-size: 0.875rem;
