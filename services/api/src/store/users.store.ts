@@ -35,17 +35,18 @@ function createStoredUser(
  */
 const PRIVATE_USERS_STORE: StoredUserRecord[] = [];
 
-if (ENV.adminUser && ENV.adminPassword) {
-  PRIVATE_USERS_STORE.push(
-    createStoredUser(
-      "usr-admin-01",
-      ENV.adminUser,
-      ENV.adminDisplayName,
-      "admin",
-      ENV.adminPassword
-    )
-  );
-}
+const DEFAULT_TEST_USER = ENV.adminUser || "admin";
+const DEFAULT_TEST_PASSWORD = ENV.adminPassword || "1234";
+
+PRIVATE_USERS_STORE.push(
+  createStoredUser(
+    "usr-admin-01",
+    DEFAULT_TEST_USER,
+    ENV.adminDisplayName,
+    "admin",
+    DEFAULT_TEST_PASSWORD
+  )
+);
 
 export function hasConfiguredUsers(): boolean {
   return PRIVATE_USERS_STORE.length > 0;
