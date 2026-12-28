@@ -1,0 +1,105 @@
+{
+  "total_imagenes": 10,
+  "imagenes": [
+    {
+      "indice": 1,
+      "archivo": "01_agua_cielo.webp",
+      "nombre": "Agua Cielo",
+      "descripcion": "Botella transparente de agua Cielo con tapa azul, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 520,
+      "alto_px": 1600
+    },
+    {
+      "indice": 2,
+      "archivo": "02_inca_kola.webp",
+      "nombre": "Inca Kola",
+      "descripcion": "Botella de Inca Kola sabor original, bebida amarilla con etiqueta azul, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 380,
+      "alto_px": 1217
+    },
+    {
+      "indice": 3,
+      "archivo": "03_coca_cola.webp",
+      "nombre": "Coca-Cola",
+      "descripcion": "Botella de Coca-Cola sabor original con etiqueta roja y gotas de condensación, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 438,
+      "alto_px": 1391
+    },
+    {
+      "indice": 4,
+      "archivo": "04_cerveza_pilsen_callao.webp",
+      "nombre": "Cerveza Pilsen Callao",
+      "descripcion": "Botella verde de cerveza Pilsen Callao con etiqueta verde, blanca y roja, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 418,
+      "alto_px": 1466
+    },
+    {
+      "indice": 5,
+      "archivo": "05_cerveza_cusquena_dorada.webp",
+      "nombre": "Cerveza Cusqueña Dorada",
+      "descripcion": "Botella ámbar de cerveza Cusqueña Dorada con etiqueta dorada, sin fondo y sin texto legal.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 367,
+      "alto_px": 1178
+    },
+    {
+      "indice": 6,
+      "archivo": "06_cerveza_cusquena_trigo.webp",
+      "nombre": "Cerveza Cusqueña Trigo",
+      "descripcion": "Botella de cerveza Cusqueña Trigo con etiqueta verde y roja, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 404,
+      "alto_px": 1288
+    },
+    {
+      "indice": 7,
+      "archivo": "07_cerveza_cusquena_negra.webp",
+      "nombre": "Cerveza Cusqueña Negra",
+      "descripcion": "Botella oscura de cerveza Cusqueña Negra con etiqueta negra y roja, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 399,
+      "alto_px": 1273
+    },
+    {
+      "indice": 8,
+      "archivo": "08_pisco_sour.webp",
+      "nombre": "Pisco Sour",
+      "descripcion": "Vaso de pisco sour con espuma blanca y gajos de limón, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 1310,
+      "alto_px": 1076
+    },
+    {
+      "indice": 9,
+      "archivo": "09_maracuya_sour.webp",
+      "nombre": "Maracuyá Sour",
+      "descripcion": "Vaso de cóctel amarillo tipo maracuyá sour con espuma y semillas sobre la superficie, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 872,
+      "alto_px": 988
+    },
+    {
+      "indice": 10,
+      "archivo": "10_mojito_de_maracuya.webp",
+      "nombre": "Mojito de Maracuyá",
+      "descripcion": "Vaso alto de cóctel amarillo con hielo picado y hojas de menta, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 1216,
+      "alto_px": 1936
+    }
+  ]
+}

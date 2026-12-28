@@ -470,6 +470,11 @@ body.is-ready .floating-controls {
   display: block;
 }
 
+.dish-media img.is-contain {
+  object-fit: contain;
+  padding: 10px;
+}
+
 .dish-body {
   display: flex;
   flex-direction: column;
