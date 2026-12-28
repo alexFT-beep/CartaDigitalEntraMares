@@ -153,14 +153,7 @@
     <!-- 1. Encabezado -->
     <div class="cart-header">
       <div class="cart-header-title-wrap">
-        <span class="cart-header-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-            <path d="M3 6h18" />
-            <path d="M16 10a4 4 0 0 1-8 0" />
-          </svg>
-        </span>
-        <h2 id="cart-title" class="cart-title">TU PEDIDO</h2>
+        <h2 id="cart-title" class="cart-title">Tu pedido</h2>
         <span id="cart-header-count" class="cart-header-count">0</span>
       </div>
       <button
@@ -169,7 +162,7 @@
         class="cart-close-btn"
         aria-label="Cerrar tu pedido"
       >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6 6 18" />
           <path d="m6 6 12 12" />
         </svg>
@@ -187,14 +180,14 @@
             role="radio"
             aria-checked="true"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
               <path d="M15 18H9" />
               <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
               <circle cx="17" cy="18" r="2" />
               <circle cx="7" cy="18" r="2" />
             </svg>
-            <span>DELIVERY A DOMICILIO</span>
+            <span>Delivery</span>
           </button>
           <button
             type="button"
@@ -203,36 +196,30 @@
             role="radio"
             aria-checked="false"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
               <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
               <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
               <path d="M2 7h20" />
-              <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />
             </svg>
-            <span>RECOJO EN LOCAL</span>
+            <span>Recojo</span>
           </button>
         </div>
       </section>
 
-      <!-- 3. Productos seleccionados -->
+      <!-- 3. Productos -->
       <section class="cart-section" aria-labelledby="cart-items-heading">
         <div class="cart-section-head">
-          <h3 id="cart-items-heading" class="cart-section-title">PRODUCTOS SELECCIONADOS</h3>
+          <h3 id="cart-items-heading" class="cart-section-title">Productos</h3>
           <button type="button" id="cart-clear-btn" class="cart-clear-btn" hidden>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 6h18" />
-              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-            </svg>
-            <span>Limpiar</span>
+            <span>Vaciar</span>
           </button>
         </div>
         <div id="cart-items-list" class="cart-items-list">
           <!-- Renderizado dinámico -->
         </div>
         <p id="cart-empty-error" class="field-error" hidden>
-          Agrega al menos un plato de la carta para enviar tu pedido.
+          Agrega al menos un plato para enviar tu pedido.
         </p>
       </section>
 
@@ -240,24 +227,24 @@
       <form id="order-form" class="order-form" novalidate>
         <!-- 4. Datos del cliente -->
         <section class="cart-section" aria-labelledby="customer-data-heading">
-          <h3 id="customer-data-heading" class="cart-section-title">DATOS PARA EL DELIVERY</h3>
+          <h3 id="customer-data-heading" class="cart-section-title">Datos de entrega</h3>
 
           <div class="form-field">
-            <label for="customer-name">Nombre completo <span class="required-mark">*</span></label>
+            <label for="customer-name">Nombre <span class="required-mark">*</span></label>
             <input
               type="text"
               id="customer-name"
               name="customerName"
               maxlength="80"
               autocomplete="name"
-              placeholder="Ej. María Pérez Gómez"
+              placeholder="Ej. María Pérez"
               required
             />
             <p id="error-customer-name" class="field-error" hidden></p>
           </div>
 
           <div class="form-field">
-            <label for="customer-phone">Número de celular / WhatsApp (9 dígitos) <span class="required-mark">*</span></label>
+            <label for="customer-phone">Celular / WhatsApp <span class="required-mark">*</span></label>
             <input
               type="tel"
               id="customer-phone"
@@ -266,7 +253,7 @@
               maxlength="9"
               pattern="[0-9]{9}"
               autocomplete="tel-national"
-              placeholder="Ej. 942716711"
+              placeholder="9 dígitos · Ej. 942716711"
               required
             />
             <p id="error-customer-phone" class="field-error" hidden></p>
@@ -274,87 +261,72 @@
 
           <div id="delivery-address-fields" class="delivery-address-fields">
             <div class="form-field">
-              <label for="customer-address">Dirección exacta <span class="required-mark">*</span></label>
+              <label for="customer-address">Dirección <span class="required-mark">*</span></label>
               <input
                 type="text"
                 id="customer-address"
                 name="customerAddress"
                 maxlength="160"
                 autocomplete="street-address"
-                placeholder="Calle, avenida, manzana, lote, número"
+                placeholder="Calle, av., número o mz./lote"
                 required
               />
               <p id="error-customer-address" class="field-error" hidden></p>
             </div>
 
             <div class="form-field">
-              <label for="customer-reference">Referencia de ubicación</label>
+              <label for="customer-reference">Referencia <span class="optional-mark">(opcional)</span></label>
               <input
                 type="text"
                 id="customer-reference"
                 name="customerReference"
                 maxlength="120"
-                placeholder="Ej. al costado de la farmacia"
+                placeholder="Ej. frente al parque"
               />
             </div>
           </div>
         </section>
 
-        <!-- 5. Método de pago preferido -->
+        <!-- 5. Pago -->
         <section class="cart-section" aria-labelledby="payment-heading">
-          <h3 id="payment-heading" class="cart-section-title">MÉTODO DE PAGO PREFERIDO</h3>
+          <h3 id="payment-heading" class="cart-section-title">Pago</h3>
           <div id="payment-methods-grid" class="payment-methods-grid" role="radiogroup" aria-labelledby="payment-heading">
             <!-- Opciones cargadas desde config.js -->
           </div>
           <input type="hidden" id="payment-method" name="paymentMethod" value="Yape" />
         </section>
 
-        <!-- 6. Observaciones generales -->
+        <!-- 6. Notas -->
         <section class="cart-section" aria-labelledby="notes-heading">
-          <h3 id="notes-heading" class="cart-section-title">OBSERVACIONES PARA COCINA / DELIVERY</h3>
+          <h3 id="notes-heading" class="cart-section-title">Notas <span class="optional-mark">(opcional)</span></h3>
           <div class="form-field">
-            <label for="order-notes" class="sr-only">Observaciones generales para cocina o delivery</label>
+            <label for="order-notes" class="sr-only">Notas para cocina o entrega</label>
             <textarea
               id="order-notes"
               name="orderNotes"
-              rows="3"
+              rows="2"
               maxlength="250"
-              placeholder="Opcional: sin cebolla, poco ají, cubiertos, etc."
+              placeholder="Sin cebolla, poco ají, cubiertos..."
             ></textarea>
           </div>
         </section>
 
-        <!-- 7. Nota informativa -->
-        <div id="cart-info-note" class="cart-info-note" role="note">
-          <svg class="cart-info-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 16v-4" />
-            <path d="M12 8h.01" />
-          </svg>
-          <span id="cart-info-note-text">
-            Nota: El costo de los táperes y el costo del delivery se confirmarán por WhatsApp, según el pedido y la distancia.
-          </span>
-        </div>
-
-        <!-- 8. Resumen económico -->
-        <section class="cart-summary" aria-label="Resumen económico">
-          <div class="summary-row">
-            <span>Subtotal de platillos</span>
-            <span id="summary-subtotal">S/ 0.00</span>
-          </div>
+        <!-- 7. Resumen -->
+        <section class="cart-summary" aria-label="Resumen">
+          <span id="summary-subtotal" class="sr-only">S/ 0.00</span>
           <div class="summary-row summary-total">
-            <span>Total parcial</span>
+            <span>Total</span>
             <span id="summary-total" class="summary-total-amount">S/ 0.00</span>
           </div>
           <p id="summary-disclaimer" class="summary-disclaimer">
-            El total mostrado corresponde solo a los platillos. Los táperes y el envío se confirman por WhatsApp.
+            Envío y táperes se confirman por WhatsApp.
           </p>
         </section>
 
-        <!-- 9. Botón principal -->
+        <!-- 8. Botón principal -->
         <button type="submit" id="send-whatsapp-btn" class="send-whatsapp-btn">
-          <span>ENVIAR PEDIDO POR WHATSAPP</span>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span>Pedir por WhatsApp</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m22 2-7 20-4-9-9-4Z" />
             <path d="M22 2 11 13" />
           </svg>

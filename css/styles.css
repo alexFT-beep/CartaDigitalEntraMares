@@ -911,14 +911,14 @@ body.is-cart-open .fab-whatsapp {
 }
 
 /* ==========================================================================
-   PANEL DEL CARRITO DE PEDIDO
+   PANEL DEL CARRITO DE PEDIDO (Minimalista y limpio)
    ========================================================================== */
 .cart-backdrop {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background-color: rgba(1, 33, 44, 0.75);
-  backdrop-filter: blur(4px);
+  background-color: rgba(1, 22, 30, 0.72);
+  backdrop-filter: blur(6px);
 }
 
 .cart-drawer {
@@ -928,13 +928,13 @@ body.is-cart-open .fab-whatsapp {
   bottom: 0;
   z-index: 100;
   width: 100%;
-  max-width: 460px;
-  background-color: var(--color-petrol);
+  max-width: 430px;
+  background-color: #022734;
   color: var(--color-white);
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--color-border-sky);
-  box-shadow: -8px 0 36px rgba(1, 33, 44, 0.72);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: -12px 0 40px rgba(1, 20, 28, 0.65);
 }
 
 .cart-drawer[hidden],
@@ -948,9 +948,9 @@ body.is-cart-open .fab-whatsapp {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 18px;
-  background-color: var(--color-petrol-deep);
-  border-bottom: 1px solid var(--color-border-sky);
+  padding: 18px 20px;
+  background-color: rgba(1, 30, 41, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cart-header-title-wrap {
@@ -959,34 +959,22 @@ body.is-cart-open .fab-whatsapp {
   gap: 10px;
 }
 
-.cart-header-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: var(--color-sky);
-  border: 1.5px solid var(--color-white);
-  color: var(--color-white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .cart-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .cart-header-count {
-  min-width: 28px;
-  height: 28px;
-  padding: 0 9px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-gold);
-  color: var(--color-petrol);
-  font-size: 0.85rem;
+  background-color: rgba(243, 173, 61, 0.16);
+  color: var(--color-gold);
+  font-size: 0.78rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -994,38 +982,38 @@ body.is-cart-open .fab-whatsapp {
 }
 
 .cart-close-btn {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background-color: var(--color-sky);
-  border: 1.5px solid var(--color-white);
-  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .cart-close-btn:hover {
-  background-color: var(--color-marine);
-  border-color: var(--color-gold);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
 }
 
 .cart-body {
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: 20px 20px calc(28px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .cart-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .cart-section-head {
@@ -1037,106 +1025,104 @@ body.is-cart-open .fab-whatsapp {
 
 .cart-section-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--color-sky);
 }
 
+.optional-mark {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.78rem;
+}
+
 .cart-clear-btn {
-  min-height: 44px;
-  padding: 6px 14px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-sky);
-  background-color: rgba(4, 59, 78, 0.7);
-  color: var(--color-white);
-  font-size: 0.82rem;
+  border: none;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  gap: 5px;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .cart-clear-btn:hover {
-  background-color: var(--color-marine);
-  border-color: var(--color-gold);
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Modalidad de entrega (Segmented Control moderno) */
+/* Modalidad de entrega (Segmented Control limpio en 1 fila) */
 .delivery-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 5px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-petrol-deep);
-  border: 1px solid var(--color-border-sky);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: rgba(1, 24, 33, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .delivery-option {
-  min-height: 54px;
-  padding: 10px 8px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid transparent;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: none;
   background-color: transparent;
-  color: var(--color-text-muted);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-align: center;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.84rem;
+  font-weight: 600;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast),
-    color var(--transition-fast), box-shadow var(--transition-fast);
+  gap: 7px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .delivery-option.is-active {
-  background: linear-gradient(135deg, var(--color-sky) 0%, var(--color-marine) 100%);
-  border-color: var(--color-gold);
+  background-color: var(--color-sky);
   color: var(--color-white);
-  box-shadow: 0 4px 14px rgba(1, 33, 44, 0.45);
 }
 
-/* Selector moderno de método de pago */
+/* Selector limpio de método de pago */
 .payment-methods-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .payment-option-card {
-  min-height: 68px;
-  padding: 10px 8px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border-sky);
-  background-color: var(--color-petrol-deep);
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-  font-weight: 700;
+  min-height: 52px;
+  padding: 8px 6px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(1, 24, 33, 0.65);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+  font-weight: 600;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   transition: background-color var(--transition-fast), border-color var(--transition-fast),
     color var(--transition-fast), transform var(--transition-fast);
 }
 
 .payment-option-card:hover {
-  border-color: var(--color-sky);
+  border-color: rgba(35, 159, 222, 0.55);
   color: var(--color-white);
 }
 
 .payment-option-card.is-active {
-  background: linear-gradient(145deg, rgba(35, 159, 222, 0.25) 0%, rgba(18, 100, 175, 0.35) 100%);
-  border-color: var(--color-gold);
+  background-color: rgba(35, 159, 222, 0.16);
+  border-color: var(--color-sky);
   color: var(--color-white);
-  box-shadow: 0 4px 14px rgba(243, 173, 61, 0.2);
 }
 
 .payment-option-card.is-active svg {
@@ -1151,28 +1137,28 @@ body.is-cart-open .fab-whatsapp {
 .cart-items-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cart-empty-msg {
   margin: 0;
-  padding: 20px 14px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-petrol-surface);
-  border: 1px dashed var(--color-border-sky);
+  padding: 16px 14px;
+  border-radius: 11px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
   text-align: center;
-  color: var(--color-text-muted);
-  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.86rem;
 }
 
 .cart-item-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 13px 14px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-petrol-surface);
-  border: 1px solid var(--color-border-sky);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba(4, 59, 78, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .cart-item-top {
@@ -1190,34 +1176,32 @@ body.is-cart-open .fab-whatsapp {
 
 .cart-item-name {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--color-white);
 }
 
 .cart-item-unit {
-  font-size: 0.84rem;
-  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .cart-item-remove {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border-subtle);
-  background-color: rgba(1, 33, 44, 0.45);
-  color: var(--color-text-muted);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: none;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.5);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .cart-item-remove:hover {
-  background-color: var(--color-marine);
-  border-color: var(--color-gold);
+  background-color: rgba(255, 255, 255, 0.08);
   color: var(--color-white);
 }
 
@@ -1231,22 +1215,22 @@ body.is-cart-open .fab-whatsapp {
 .qty-controls {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 3px;
+  gap: 6px;
+  padding: 2px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-petrol-deep);
-  border: 1px solid var(--color-border-sky);
+  background-color: rgba(1, 24, 33, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .qty-btn {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1.5px solid var(--color-white);
-  background-color: var(--color-sky);
+  border: none;
+  background-color: rgba(35, 159, 222, 0.22);
   color: var(--color-white);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -1255,23 +1239,23 @@ body.is-cart-open .fab-whatsapp {
 }
 
 .qty-btn:hover {
-  background-color: var(--color-marine);
+  background-color: var(--color-sky);
 }
 
 .qty-value {
-  min-width: 26px;
+  min-width: 24px;
   text-align: center;
-  font-weight: 700;
-  font-size: 0.98rem;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .cart-item-subtotal {
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   color: var(--color-gold);
 }
 
-/* Formulario */
+/* Formulario minimalista */
 .order-form {
   display: flex;
   flex-direction: column;
@@ -1291,13 +1275,13 @@ body.is-cart-open .fab-whatsapp {
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .form-field label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--color-white);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .required-mark {
@@ -1308,30 +1292,32 @@ body.is-cart-open .fab-whatsapp {
 .form-field select,
 .form-field textarea {
   width: 100%;
-  min-height: 46px;
-  padding: 11px 13px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border-sky);
-  background-color: var(--color-petrol-deep);
+  min-height: 44px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(1, 24, 33, 0.7);
   color: var(--color-white);
-  font-size: 0.95rem;
-  transition: border-color var(--transition-fast);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: var(--color-gold);
+  border-color: var(--color-sky);
+  background-color: rgba(1, 24, 33, 0.92);
+  outline: none;
 }
 
 .form-field textarea {
-  min-height: 84px;
+  min-height: 64px;
   resize: vertical;
 }
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.38);
 }
 
 .form-field input.has-error,
@@ -1342,41 +1328,20 @@ body.is-cart-open .fab-whatsapp {
 
 .field-error {
   margin: 0;
-  font-size: 0.83rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--color-gold);
 }
 
-/* Nota informativa */
-.cart-info-note {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(18, 100, 175, 0.28);
-  border: 1px solid var(--color-border-sky);
-  border-left: 4px solid var(--color-gold);
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: var(--color-white);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.cart-info-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--color-gold);
-}
-
-/* Resumen económico */
+/* Resumen limpio */
 .cart-summary {
-  padding: 16px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-petrol-deep);
-  border: 1.5px solid var(--color-border-gold);
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: rgba(1, 24, 33, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .summary-row {
@@ -1384,46 +1349,45 @@ body.is-cart-open .fab-whatsapp {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .summary-total {
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border-subtle);
-  font-weight: 700;
-  font-size: 1.06rem;
+  font-weight: 600;
+  font-size: 0.98rem;
 }
 
 .summary-total-amount {
   color: var(--color-gold);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .summary-disclaimer {
-  margin: 4px 0 0;
-  font-size: 0.82rem;
+  margin: 0;
+  font-size: 0.78rem;
   line-height: 1.4;
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.56);
 }
 
 /* Botón principal de envío */
 .send-whatsapp-btn {
   width: 100%;
-  min-height: 54px;
-  padding: 14px 20px;
-  border: 2px solid var(--color-white);
+  min-height: 50px;
+  padding: 13px 20px;
+  border: none;
   border-radius: var(--radius-pill);
   background-color: var(--color-gold);
   color: var(--color-petrol);
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  box-shadow: var(--shadow-gold);
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(243, 173, 61, 0.24);
   transition: transform var(--transition-fast), filter var(--transition-fast);
 }
 

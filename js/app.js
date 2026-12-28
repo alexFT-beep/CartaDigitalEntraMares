@@ -493,7 +493,7 @@
     });
 
     const isDelivery = state.modality === "delivery";
-    dom.customerDataHeading.textContent = isDelivery ? "DATOS PARA EL DELIVERY" : "TUS DATOS";
+    dom.customerDataHeading.textContent = isDelivery ? "Datos de entrega" : "Tus datos";
     dom.deliveryAddressFields.hidden = !isDelivery;
     dom.customerAddress.required = isDelivery;
 
@@ -501,13 +501,15 @@
       clearFieldError(dom.customerAddress, dom.errorCustomerAddress);
     }
 
-    dom.cartInfoNoteText.textContent = isDelivery
-      ? "Nota: El costo de los táperes y el costo del delivery se confirmarán por WhatsApp, según el pedido y la distancia."
-      : "Nota: El costo de los táperes se confirmará por WhatsApp.";
+    if (dom.cartInfoNoteText) {
+      dom.cartInfoNoteText.textContent = isDelivery
+        ? "Envío y táperes se confirman por WhatsApp."
+        : "Los táperes se confirman por WhatsApp.";
+    }
 
     dom.summaryDisclaimer.textContent = isDelivery
-      ? "El total mostrado corresponde solo a los platillos. Los táperes y el envío se confirman por WhatsApp."
-      : "El total mostrado corresponde solo a los platillos. El costo de los táperes se confirma por WhatsApp.";
+      ? "Envío y táperes se confirman por WhatsApp."
+      : "Los táperes se confirman por WhatsApp.";
   }
 
   function openCart() {
