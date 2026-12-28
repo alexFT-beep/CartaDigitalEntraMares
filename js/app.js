@@ -503,8 +503,8 @@
 
     if (dom.cartInfoNoteText) {
       dom.cartInfoNoteText.textContent = isDelivery
-        ? "Envío y táperes se confirman por WhatsApp."
-        : "Los táperes se confirman por WhatsApp.";
+        ? "Envío y táperes se confirman por WhatsApp según el pedido y la distancia."
+        : "El costo de los táperes se confirma por WhatsApp.";
     }
 
     dom.summaryDisclaimer.textContent = isDelivery

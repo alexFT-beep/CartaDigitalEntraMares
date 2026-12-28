@@ -1004,16 +1004,16 @@ body.is-cart-open .fab-whatsapp {
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 20px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 14px;
 }
 
 .cart-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .cart-section-head {
@@ -1259,13 +1259,13 @@ body.is-cart-open .fab-whatsapp {
 .order-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .delivery-address-fields {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 
 .delivery-address-fields[hidden] {
@@ -1275,7 +1275,7 @@ body.is-cart-open .fab-whatsapp {
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .form-field label {
@@ -1333,15 +1333,36 @@ body.is-cart-open .fab-whatsapp {
   color: var(--color-gold);
 }
 
+/* Nota discreta de delivery / táperes */
+.cart-info-note {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background-color: rgba(35, 159, 222, 0.08);
+  border: 1px solid rgba(35, 159, 222, 0.22);
+  border-left: 3px solid var(--color-gold);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cart-info-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-gold);
+}
+
 /* Resumen limpio */
 .cart-summary {
-  padding: 14px 16px;
+  padding: 12px 15px;
   border-radius: 12px;
   background-color: rgba(1, 24, 33, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .summary-row {
