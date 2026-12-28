@@ -466,14 +466,14 @@ window.ENTRE_MARES_MENU = [
         nombre: "Agua Mineral",
         descripcion: "Agua mineral sin gas bien helada (600 ml).",
         precio: 4.0,
-        imagen: "assets_bebidas/01_agua_cielo.webp",
+        imagen: "assets/01_agua_san_mateo.webp",
         imagenAjuste: "contain"
       },
       {
         id: "inca-kola",
         nombre: "Inca Kola",
         descripcion: "La gaseosa dorada del Perú, servida bien fría.",
-        imagen: "assets_bebidas/02_inca_kola.webp",
+        imagen: "assets/02_inca_kola.webp",
         imagenAjuste: "contain",
         variantes: [
           { nombre: "600 ml", precio: 6.0 },
@@ -485,7 +485,7 @@ window.ENTRE_MARES_MENU = [
         id: "coca-cola",
         nombre: "Coca Cola",
         descripcion: "Refrescante gaseosa clásica servida bien helada.",
-        imagen: "assets_bebidas/03_coca_cola.webp",
+        imagen: "assets/03_coca_cola.webp",
         imagenAjuste: "contain",
         variantes: [
           { nombre: "600 ml", precio: 6.0 },
@@ -504,7 +504,7 @@ window.ENTRE_MARES_MENU = [
         nombre: "Pilsen Callao",
         descripcion: "Cerveza rubia clásica peruana servida bien helada.",
         precio: 10.0,
-        imagen: "assets_bebidas/04_cerveza_pilsen_callao.webp",
+        imagen: "assets/04_cerveza_pilsen_callao.webp",
         imagenAjuste: "contain"
       },
       {
@@ -512,7 +512,7 @@ window.ENTRE_MARES_MENU = [
         nombre: "Cusqueña Dorada",
         descripcion: "Lager premium de sabor suave y equilibrado.",
         precio: 12.0,
-        imagen: "assets_bebidas/05_cerveza_cusquena_dorada.webp",
+        imagen: "assets/05_cerveza_cusquena_dorada.webp",
         imagenAjuste: "contain"
       },
       {
@@ -520,7 +520,7 @@ window.ENTRE_MARES_MENU = [
         nombre: "Cusqueña de Trigo",
         descripcion: "Refrescante cerveza de trigo con cuerpo sedoso y notas afrutadas.",
         precio: 12.0,
-        imagen: "assets_bebidas/06_cerveza_cusquena_trigo.webp",
+        imagen: "assets/06_cerveza_cusquena_trigo.webp",
         imagenAjuste: "contain"
       },
       {
@@ -528,7 +528,7 @@ window.ENTRE_MARES_MENU = [
         nombre: "Cusqueña Negra",
         descripcion: "Cerveza oscura con notas tostadas y toque acaramelado.",
         precio: 12.0,
-        imagen: "assets_bebidas/07_cerveza_cusquena_negra.webp",
+        imagen: "assets/07_cerveza_cusquena_negra.webp",
         imagenAjuste: "contain"
       }
     ]
@@ -541,18 +541,18 @@ window.ENTRE_MARES_MENU = [
         id: "pisco-sour",
         nombre: "Pisco Sour",
         descripcion: "Clásico cóctel peruano preparado al momento en versión limón o maracuyá.",
-        imagen: "assets_bebidas/08_pisco_sour.webp",
+        imagen: "assets/08_pisco_sour.webp",
         imagenAjuste: "contain",
         variantes: [
           {
             nombre: "Limón",
             precio: 18.0,
-            imagen: "assets_bebidas/08_pisco_sour.webp"
+            imagen: "assets/08_pisco_sour.webp"
           },
           {
             nombre: "Maracuyá",
             precio: 18.0,
-            imagen: "assets_bebidas/09_maracuya_sour.webp"
+            imagen: "assets/09_maracuya_sour.webp"
           }
         ]
       },
@@ -561,7 +561,7 @@ window.ENTRE_MARES_MENU = [
         nombre: "Mojito de Maracuyá",
         descripcion: "Refrescante fusión tropical de maracuyá, hierbabuena y toque cítrico.",
         precio: 18.0,
-        imagen: "assets_bebidas/10_mojito_de_maracuya.webp",
+        imagen: "assets/10_mojito_de_maracuya.webp",
         imagenAjuste: "contain"
       }
     ]
