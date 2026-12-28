@@ -11,7 +11,7 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 // 1. Conserva los archivos estáticos de la Carta Digital en la raíz "/"
-const staticEntries = ["index.html", "css", "js", "assets"];
+const staticEntries = ["index.html", "css", "js", "assets", "assets_bebidas"];
 for (const entry of staticEntries) {
   const srcPath = path.join(rootDir, entry);
   if (fs.existsSync(srcPath)) {
