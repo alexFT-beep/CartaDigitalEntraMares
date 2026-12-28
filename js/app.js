@@ -53,10 +53,24 @@
   /* ========================================================================
      UTILIDADES
      ======================================================================== */
+  function hasValidPrice(value) {
+    return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+  }
+
   function formatPrice(value) {
     const num = Number(value);
     if (!Number.isFinite(num)) return "0.00";
     return num.toFixed(2);
+  }
+
+  function formatPriceLabel(value) {
+    return hasValidPrice(value) ? "S/ " + formatPrice(value) : "Por confirmar";
+  }
+
+  function formatCartTotalLabel(subtotal, hasPending) {
+    if (!hasPending) return "S/ " + formatPrice(subtotal);
+    if (subtotal > 0) return "S/ " + formatPrice(subtotal) + " + por confirmar";
+    return "Por confirmar";
   }
 
   function buildWhatsAppUrl(text) {
@@ -83,7 +97,7 @@
           item &&
           typeof item.key === "string" &&
           typeof item.nombre === "string" &&
-          Number.isFinite(Number(item.precio)) &&
+          (item.precio === null || Number.isFinite(Number(item.precio))) &&
           Number.isInteger(item.cantidad) &&
           item.cantidad > 0
       );
@@ -187,12 +201,16 @@
     // Espacio de imagen: vacío si no existe URL real
     const media = document.createElement("div");
     media.className = "dish-media";
+    let mediaImg = null;
     if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
-      const img = document.createElement("img");
-      img.src = plato.imagen.trim();
-      img.alt = plato.nombre;
-      img.loading = "lazy";
-      media.appendChild(img);
+      mediaImg = document.createElement("img");
+      mediaImg.src = plato.imagen.trim();
+      mediaImg.alt = plato.nombre;
+      mediaImg.loading = "lazy";
+      if (plato.imagenAjuste === "contain") {
+        mediaImg.className = "is-contain";
+      }
+      media.appendChild(mediaImg);
     }
     card.appendChild(media);
 
@@ -217,7 +235,7 @@
     const priceEl = document.createElement("span");
     priceEl.className = "dish-price";
     const initialPrice = selectedVariant ? selectedVariant.precio : plato.precio;
-    priceEl.textContent = "S/ " + formatPrice(initialPrice);
+    priceEl.textContent = formatPriceLabel(initialPrice);
 
     if (hasVariants) {
       const variantsWrap = document.createElement("div");
@@ -230,7 +248,10 @@
         vBtn.textContent = variant.nombre;
         vBtn.addEventListener("click", function () {
           selectedVariant = variant;
-          priceEl.textContent = "S/ " + formatPrice(variant.precio);
+          priceEl.textContent = formatPriceLabel(variant.precio);
+          if (mediaImg && typeof variant.imagen === "string" && variant.imagen.trim() !== "") {
+            mediaImg.src = variant.imagen.trim();
+          }
           variantsWrap.querySelectorAll(".variant-btn").forEach(function (b) {
             b.classList.remove("is-selected");
           });
@@ -252,7 +273,8 @@
     addBtn.innerHTML =
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Agregar</span>';
     addBtn.addEventListener("click", function () {
-      const unitPrice = selectedVariant ? Number(selectedVariant.precio) : Number(plato.precio);
+      const rawPrice = selectedVariant ? selectedVariant.precio : plato.precio;
+      const unitPrice = hasValidPrice(rawPrice) ? Number(rawPrice) : null;
       const variantName = selectedVariant ? String(selectedVariant.nombre) : "";
       const displayName = variantName ? `${plato.nombre} (${variantName})` : plato.nombre;
       const itemKey = `${plato.id || plato.nombre}::${variantName}`;
@@ -260,7 +282,7 @@
       addToCart({
         key: itemKey,
         nombre: displayName,
-        precio: Number.isFinite(unitPrice) ? unitPrice : 0
+        precio: unitPrice
       });
     });
 
@@ -331,13 +353,21 @@
 
   function getSubtotal() {
     return state.cart.reduce(function (sum, item) {
+      if (!hasValidPrice(item.precio)) return sum;
       return sum + Number(item.precio) * item.cantidad;
     }, 0);
+  }
+
+  function hasPendingPriceItems() {
+    return state.cart.some(function (item) {
+      return !hasValidPrice(item.precio);
+    });
   }
 
   function renderCart() {
     const totalCount = getTotalItemsCount();
     const subtotal = getSubtotal();
+    const hasPending = hasPendingPriceItems();
 
     dom.cartHeaderCount.textContent = String(totalCount);
 
@@ -374,7 +404,9 @@
 
         const unit = document.createElement("span");
         unit.className = "cart-item-unit";
-        unit.textContent = "Precio unitario: S/ " + formatPrice(item.precio);
+        unit.textContent = hasValidPrice(item.precio)
+          ? "Precio unitario: S/ " + formatPrice(item.precio)
+          : "Precio por confirmar";
 
         info.appendChild(name);
         info.appendChild(unit);
@@ -426,7 +458,9 @@
 
         const lineTotal = document.createElement("span");
         lineTotal.className = "cart-item-subtotal";
-        lineTotal.textContent = "S/ " + formatPrice(Number(item.precio) * item.cantidad);
+        lineTotal.textContent = hasValidPrice(item.precio)
+          ? "S/ " + formatPrice(Number(item.precio) * item.cantidad)
+          : "Por confirmar";
 
         bottom.appendChild(qtyControls);
         bottom.appendChild(lineTotal);
@@ -437,7 +471,7 @@
       });
     }
 
-    const formattedSubtotal = "S/ " + formatPrice(subtotal);
+    const formattedSubtotal = formatCartTotalLabel(subtotal, hasPending);
     dom.summarySubtotal.textContent = formattedSubtotal;
     dom.summaryTotal.textContent = formattedSubtotal;
   }
@@ -568,7 +602,9 @@
     const addressVal = dom.customerAddress.value.trim();
     const referenceVal = dom.customerReference.value.trim();
     const notesVal = dom.orderNotes.value.trim();
-    const subtotal = formatPrice(getSubtotal());
+    const subtotal = getSubtotal();
+    const hasPending = hasPendingPriceItems();
+    const totalLabel = formatCartTotalLabel(subtotal, hasPending);
 
     const lines = [
       "*NUEVO PEDIDO – ENTRE MARES*",
@@ -581,14 +617,18 @@
     ];
 
     state.cart.forEach(function (item) {
-      const unit = formatPrice(item.precio);
-      const lineTotal = formatPrice(Number(item.precio) * item.cantidad);
-      lines.push(`• ${item.cantidad} × ${item.nombre} – S/ ${unit} = S/ ${lineTotal}`);
+      if (hasValidPrice(item.precio)) {
+        const unit = formatPrice(item.precio);
+        const lineTotal = formatPrice(Number(item.precio) * item.cantidad);
+        lines.push(`• ${item.cantidad} × ${item.nombre} – S/ ${unit} = S/ ${lineTotal}`);
+      } else {
+        lines.push(`• ${item.cantidad} × ${item.nombre} – Precio por confirmar`);
+      }
     });
 
     lines.push("━━━━━━━━━━━━━━");
-    lines.push(`*Subtotal de platillos:* S/ ${subtotal}`);
-    lines.push(`*Total parcial:* S/ ${subtotal}`);
+    lines.push(`*Subtotal de platillos:* ${totalLabel}`);
+    lines.push(`*Total parcial:* ${totalLabel}`);
     lines.push("━━━━━━━━━━━━━━");
     lines.push(`*Método de pago preferido:* ${paymentVal}`);
 

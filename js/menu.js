@@ -1,7 +1,8 @@
 /**
  * Datos de la carta digital de ENTRE MARES – Cevichería & Sushi Bar
  * 17 platos únicos (1 imagen WebP exclusiva por plato, sin duplicados),
- * combinando Tanda 1 y Tanda 2 desde assets/relacion_imagenes_platos*.json.
+ * combinando Tanda 1 y Tanda 2 desde assets/relacion_imagenes_platos*.json,
+ * más categorías de bebidas desde feature/bebidas.
  */
 window.ENTRE_MARES_MENU = [
   {
@@ -206,6 +207,107 @@ window.ENTRE_MARES_MENU = [
           "Relleno con langostino al panko, queso crema y palta (arrebozado frito).",
         precio: 32,
         imagen: "assets/imagen_17_furai_maki.webp"
+      }
+    ]
+  },
+  {
+    id: "agua-y-gaseosas",
+    nombre: "Agua y Gaseosas",
+    platos: [
+      {
+        id: "agua-mineral",
+        nombre: "Agua Mineral",
+        descripcion: "600 ml",
+        precio: 4.00,
+        imagen: "assets_bebidas/01_agua_cielo.webp",
+        imagenAjuste: "contain"
+      },
+      {
+        id: "inca-kola",
+        nombre: "Inca Kola",
+        imagen: "assets_bebidas/02_inca_kola.webp",
+        imagenAjuste: "contain",
+        variantes: [
+          { nombre: "600 ml", precio: 6.00 },
+          { nombre: "1 L", precio: 10.00 },
+          { nombre: "1 1/2 L", precio: 13.00 }
+        ]
+      },
+      {
+        id: "coca-cola",
+        nombre: "Coca Cola",
+        imagen: "assets_bebidas/03_coca_cola.webp",
+        imagenAjuste: "contain",
+        variantes: [
+          { nombre: "600 ml", precio: 6.00 },
+          { nombre: "1 L", precio: 10.00 },
+          { nombre: "1 1/2 L", precio: 13.00 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "cervezas",
+    nombre: "Cervezas",
+    platos: [
+      {
+        id: "pilsen-callao",
+        nombre: "Pilsen Callao",
+        precio: 10.00,
+        imagen: "assets_bebidas/04_cerveza_pilsen_callao.webp",
+        imagenAjuste: "contain"
+      },
+      {
+        id: "cusquena-dorada",
+        nombre: "Cusqueña Dorada",
+        precio: 12.00,
+        imagen: "assets_bebidas/05_cerveza_cusquena_dorada.webp",
+        imagenAjuste: "contain"
+      },
+      {
+        id: "cusquena-trigo",
+        nombre: "Cusqueña de Trigo",
+        precio: 12.00,
+        imagen: "assets_bebidas/06_cerveza_cusquena_trigo.webp",
+        imagenAjuste: "contain"
+      },
+      {
+        id: "cusquena-negra",
+        nombre: "Cusqueña Negra",
+        precio: 12.00,
+        imagen: "assets_bebidas/07_cerveza_cusquena_negra.webp",
+        imagenAjuste: "contain"
+      }
+    ]
+  },
+  {
+    id: "cocteles",
+    nombre: "Cócteles",
+    platos: [
+      {
+        id: "pisco-sour",
+        nombre: "Pisco Sour",
+        imagen: "assets_bebidas/08_pisco_sour.webp",
+        imagenAjuste: "contain",
+        variantes: [
+          {
+            nombre: "Limón",
+            precio: 18.00,
+            imagen: "assets_bebidas/08_pisco_sour.webp"
+          },
+          {
+            nombre: "Maracuyá",
+            precio: 18.00,
+            imagen: "assets_bebidas/09_maracuya_sour.webp"
+          }
+        ]
+      },
+      {
+        id: "mojito-de-maracuya",
+        nombre: "Mojito de Maracuyá",
+        precio: 18.00,
+        imagen: "assets_bebidas/10_mojito_de_maracuya.webp",
+        imagenAjuste: "contain"
       }
     ]
   }
