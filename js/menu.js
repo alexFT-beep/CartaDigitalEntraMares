@@ -20,9 +20,6 @@
  *     }
  *   ]
  * }
- *
- * NOTA: Los precios de las bebidas están en `null` (pendientes de configuración).
- * Reemplaza `null` por el precio numérico en soles (ej. 8.00) cuando lo definas.
  */
 window.ENTRE_MARES_MENU = [
   {
@@ -32,23 +29,32 @@ window.ENTRE_MARES_MENU = [
       {
         id: "agua-mineral",
         nombre: "Agua Mineral",
-        precio: null, // PENDIENTE: asignar precio real en soles
+        descripcion: "600 ml",
+        precio: 4.00,
         imagen: "assets_bebidas/01_agua_cielo.webp",
         imagenAjuste: "contain"
       },
       {
         id: "inca-kola",
         nombre: "Inca Kola",
-        precio: null, // PENDIENTE: asignar precio real en soles
         imagen: "assets_bebidas/02_inca_kola.webp",
-        imagenAjuste: "contain"
+        imagenAjuste: "contain",
+        variantes: [
+          { nombre: "600 ml", precio: 6.00 },
+          { nombre: "1 L", precio: 10.00 },
+          { nombre: "1 1/2 L", precio: 13.00 }
+        ]
       },
       {
         id: "coca-cola",
         nombre: "Coca Cola",
-        precio: null, // PENDIENTE: asignar precio real en soles
         imagen: "assets_bebidas/03_coca_cola.webp",
-        imagenAjuste: "contain"
+        imagenAjuste: "contain",
+        variantes: [
+          { nombre: "600 ml", precio: 6.00 },
+          { nombre: "1 L", precio: 10.00 },
+          { nombre: "1 1/2 L", precio: 13.00 }
+        ]
       }
     ]
   },
@@ -59,28 +65,28 @@ window.ENTRE_MARES_MENU = [
       {
         id: "pilsen-callao",
         nombre: "Pilsen Callao",
-        precio: null, // PENDIENTE: asignar precio real en soles
+        precio: 10.00,
         imagen: "assets_bebidas/04_cerveza_pilsen_callao.webp",
         imagenAjuste: "contain"
       },
       {
         id: "cusquena-dorada",
         nombre: "Cusqueña Dorada",
-        precio: null, // PENDIENTE: asignar precio real en soles
+        precio: 12.00,
         imagen: "assets_bebidas/05_cerveza_cusquena_dorada.webp",
         imagenAjuste: "contain"
       },
       {
         id: "cusquena-trigo",
         nombre: "Cusqueña de Trigo",
-        precio: null, // PENDIENTE: asignar precio real en soles
+        precio: 12.00,
         imagen: "assets_bebidas/06_cerveza_cusquena_trigo.webp",
         imagenAjuste: "contain"
       },
       {
         id: "cusquena-negra",
         nombre: "Cusqueña Negra",
-        precio: null, // PENDIENTE: asignar precio real en soles
+        precio: 12.00,
         imagen: "assets_bebidas/07_cerveza_cusquena_negra.webp",
         imagenAjuste: "contain"
       }
@@ -97,13 +103,13 @@ window.ENTRE_MARES_MENU = [
         imagenAjuste: "contain",
         variantes: [
           {
-            nombre: "Clásico",
-            precio: null, // PENDIENTE: asignar precio real en soles
+            nombre: "Limón",
+            precio: 18.00,
             imagen: "assets_bebidas/08_pisco_sour.webp"
           },
           {
-            nombre: "De Maracuyá",
-            precio: null, // PENDIENTE: asignar precio real en soles
+            nombre: "Maracuyá",
+            precio: 18.00,
             imagen: "assets_bebidas/09_maracuya_sour.webp"
           }
         ]
@@ -111,7 +117,7 @@ window.ENTRE_MARES_MENU = [
       {
         id: "mojito-de-maracuya",
         nombre: "Mojito de Maracuyá",
-        precio: null, // PENDIENTE: asignar precio real en soles
+        precio: 18.00,
         imagen: "assets_bebidas/10_mojito_de_maracuya.webp",
         imagenAjuste: "contain"
       }
