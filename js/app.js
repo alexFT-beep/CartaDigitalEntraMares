@@ -183,6 +183,7 @@
 
       const grid = document.createElement("div");
       grid.className = "dishes-grid";
+      grid.dataset.count = String(category.platos.length);
 
       category.platos.forEach(function (plato) {
         if (!plato || !plato.nombre) return;
@@ -209,6 +210,8 @@
       mediaImg.loading = "lazy";
       if (plato.imagenAjuste === "contain") {
         mediaImg.className = "is-contain";
+      } else if (plato.imagenAjuste === "cover") {
+        media.classList.add("is-cover");
       }
       media.appendChild(mediaImg);
     }
