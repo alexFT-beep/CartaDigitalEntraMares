@@ -1,0 +1,10 @@
+Entre Mares - imágenes de fondo y relación con la carta
+
+Contenido del zip:
+- 7 imágenes WebP con transparencia, 2048 x 1365, plato completo sin cortes.
+- Cada archivo se llama imagen_NUMERO_nombre_del_plato.webp
+- relacion_imagenes_platos.json: relación de cada imagen con su plato, dónde aparece de fondo, categoría, precio y descripción de la carta.
+
+Regla usada:
+Si la carta no trae descripción, descripcion_carta queda en null y no se inventan ingredientes.
+Si la carta trae dos variantes del mismo plato, el JSON lista las dos y marca la coincidencia como ambigua.

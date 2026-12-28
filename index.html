@@ -7,6 +7,17 @@
   <meta name="description" content="Carta digital de ENTRE MARES – Cevichería & Sushi Bar. Haz tu pedido por WhatsApp." />
   <title>ENTRE MARES · Cevichería &amp; Sushi Bar</title>
 
+  <!-- Favicon del logo oficial de Entre Mares -->
+  <link
+    rel="icon"
+    type="image/jpeg"
+    href="https://wdirdbryxwtbnprbrkvh.supabase.co/storage/v1/object/public/cartaEntreMares/logoEntremares.jpeg"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="https://wdirdbryxwtbnprbrkvh.supabase.co/storage/v1/object/public/cartaEntreMares/logoEntremares.jpeg"
+  />
+
   <!-- Google Fonts: Dela Gothic One & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,67 +28,22 @@
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="is-intro-active">
-  <!-- PANTALLA DE INTRO ANIMADA (SOLO MÓVIL, CON AUDIO) -->
-  <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
-    <video
-      id="intro-video"
-      class="intro-video"
-      autoplay
-      muted
-      playsinline
-      preload="auto"
-      src="https://wdirdbryxwtbnprbrkvh.supabase.co/storage/v1/object/public/cartaEntreMares/videoInicio.webm"
-    ></video>
-
-    <button
-      type="button"
-      id="intro-unmute-btn"
-      class="intro-unmute-btn"
-      hidden
-      aria-label="Activar audio de la intro"
-    >
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-        <line x1="22" x2="16" y1="9" y2="15" />
-        <line x1="16" x2="22" y1="9" y2="15" />
-      </svg>
-      <span>Activar audio</span>
-    </button>
-
-    <button
-      type="button"
-      id="intro-skip-btn"
-      class="intro-skip-btn"
-      aria-label="Saltar animación de entrada"
-    >
-      Saltar
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
-      </svg>
-    </button>
-
-    <div id="intro-tap-overlay" class="intro-tap-overlay" hidden>
-      <p class="intro-tap-brand">ENTRE MARES</p>
-      <button type="button" id="intro-play-btn" class="intro-play-btn">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-        </svg>
-        <span>ENTRAR CON AUDIO</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- CONTENIDO PRINCIPAL DE LA CARTA (oculto hasta que termine la intro) -->
-  <div id="app-shell" class="app-shell" aria-hidden="true">
+<body class="is-ready">
+  <!-- CONTENIDO PRINCIPAL DE LA CARTA -->
+  <div id="app-shell" class="app-shell" aria-hidden="false">
     <!-- Sección de inicio -->
     <header id="inicio" class="hero-header">
       <div class="hero-inner">
+        <img
+          class="hero-logo"
+          src="https://wdirdbryxwtbnprbrkvh.supabase.co/storage/v1/object/public/cartaEntreMares/logoEntremares.jpeg"
+          alt="Logo de ENTRE MARES"
+          width="74"
+          height="74"
+        />
         <h1 class="brand-title">ENTRE MARES</h1>
         <p class="brand-subtitle">Cevichería &amp; Sushi Bar</p>
+        <p class="hero-tagline">Frescura marina y tradición nikkei preparados al momento.</p>
       </div>
     </header>
 
@@ -106,6 +72,12 @@
           <span class="footer-brand-sub">Cevichería &amp; Sushi Bar</span>
         </p>
 
+        <p class="footer-bio">
+          En Entre Mares celebramos la riqueza de la cocina marina peruana y la fusión nikkei,
+          preparando ceviches frescos, arroces llenos de sabor y makis artesanales hechos al
+          momento para compartir en buena mesa.
+        </p>
+
         <div id="footer-info" class="footer-info" hidden>
           <!-- Dirección y horario solo si están completos en config.js -->
         </div>
@@ -113,8 +85,8 @@
     </footer>
   </div>
 
-  <!-- ELEMENTOS FLOTANTES (visibles solo al terminar la animación) -->
-  <div id="floating-controls" class="floating-controls" aria-hidden="true">
+  <!-- ELEMENTOS FLOTANTES -->
+  <div id="floating-controls" class="floating-controls" aria-hidden="false">
     <!-- Logo fijo inferior izquierda -->
     <a
       href="#inicio"

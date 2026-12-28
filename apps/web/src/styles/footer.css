@@ -1,0 +1,102 @@
+/* ==========================================================================
+   PIE DE PÁGINA — Conservado idéntico a la rama feature/carta-digital
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-petrol);
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 36px 20px 44px;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.social-circle-link {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-sky);
+  border: 2px solid var(--color-white);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.social-circle-link:hover,
+.social-circle-link:active {
+  background-color: var(--color-marine);
+}
+
+.social-circle-link:active {
+  transform: scale(0.95);
+}
+
+.social-circle-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.footer-brand {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-white);
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.footer-brand-sep {
+  color: var(--color-sky);
+  font-weight: 700;
+}
+
+.footer-brand-sub {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.footer-bio {
+  max-width: 540px;
+  margin: 16px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(35, 159, 222, 0.22);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-info {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-info p {
+  margin: 0;
+}

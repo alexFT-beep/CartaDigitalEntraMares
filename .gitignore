@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+dist/
+build/
+public/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Datos privados generados en servidor
+services/api/data/
+
+# Logs y temporales
+*.log
+.DS_Store
+npm-debug.log*

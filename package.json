@@ -1,0 +1,25 @@
+{
+  "name": "entre-mares-panel-administrativo",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Panel Administrativo Digital de ENTRE MARES - Cevichería & Sushi Bar (Arquitectura distribuida en TypeScript)",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build --workspace=@entre-mares/shared && npm run build --workspace=@entre-mares/api",
+    "dev": "concurrently -n api,web -c cyan,yellow \"npm run dev --workspace=@entre-mares/api\" \"npm run dev --workspace=@entre-mares/web\"",
+    "dev:api": "npm run dev --workspace=@entre-mares/api",
+    "dev:web": "npm run dev --workspace=@entre-mares/web",
+    "build": "npm run build --workspace=@entre-mares/shared && npm run build --workspace=@entre-mares/api && npm run build --workspace=@entre-mares/web",
+    "build:vercel": "npm run build --workspace=@entre-mares/shared && npm run build --workspace=@entre-mares/api && VITE_BASE_PATH=/panel/ npm run build --workspace=@entre-mares/web && node scripts/assemble-vercel.mjs",
+    "typecheck": "npm run typecheck --workspace=@entre-mares/shared && npm run typecheck --workspace=@entre-mares/api && npm run typecheck --workspace=@entre-mares/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2"
+  }
+}
