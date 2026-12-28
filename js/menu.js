@@ -230,7 +230,7 @@ window.ENTRE_MARES_MENU = [
         variantes: [
           { nombre: "600 ml", precio: 6.00 },
           { nombre: "1 L", precio: 10.00 },
-          { nombre: "1 1/2 L", precio: 13.00 }
+          { nombre: "1.5 L", precio: 13.00 }
         ]
       },
       {
@@ -241,7 +241,7 @@ window.ENTRE_MARES_MENU = [
         variantes: [
           { nombre: "600 ml", precio: 6.00 },
           { nombre: "1 L", precio: 10.00 },
-          { nombre: "1 1/2 L", precio: 13.00 }
+          { nombre: "1.5 L", precio: 13.00 }
         ]
       }
     ]
