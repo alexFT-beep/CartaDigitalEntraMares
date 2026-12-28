@@ -242,7 +242,8 @@
 
     if (hasVariants) {
       const variantsWrap = document.createElement("div");
-      variantsWrap.className = "dish-variants";
+      variantsWrap.className =
+        "dish-variants" + (plato.variantes.length >= 4 ? " is-compact" : "");
 
       plato.variantes.forEach(function (variant, idx) {
         const vBtn = document.createElement("button");

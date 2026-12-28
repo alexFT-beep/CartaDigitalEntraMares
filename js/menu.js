@@ -25,7 +25,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Combinación fresca de pescado, langostinos, pulpo y calamar con camote, choclo y cancha crocante.",
         imagen: "assets/ceviche_mixto.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Personal", precio: 50 },
           { nombre: "Fuente", precio: 90 }
@@ -36,7 +35,6 @@ window.ENTRE_MARES_MENU = [
         nombre: "Ceviche costa verde",
         descripcion: "Ceviche de pescado con crema de palta y culantro.",
         imagen: "assets/ceviche_costa_verde.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Personal", precio: 45 },
           { nombre: "Fuente", precio: 85 }
@@ -58,7 +56,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Tiernas láminas de pulpo preparadas al estilo de tu elección: crema de rocoto, leche de tigre o al limón.",
         imagen: "assets/ceviche_de_pulpo.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Crema de rocoto", precio: 50 },
           { nombre: "Leche de tigre", precio: 50 },
@@ -109,7 +106,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Arroz chaufa salteado al wok con trozos dorados de pescado frito, huevo y cebolla china.",
         imagen: "assets/chaufa_de_pescado.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Personal", precio: 40 },
           { nombre: "Fuente", precio: 85 }
@@ -121,7 +117,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Nuestro arroz chaufa especial coronado con mariscos crocantes al panko y toques orientales.",
         imagen: "assets/chaufa_crujiente.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Personal", precio: 45 },
           { nombre: "Fuente", precio: 90 }
@@ -149,7 +144,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Trozos dorados y crocantes de pescado acompañados de yuca frita, salsa criolla, limón y tártara.",
         imagen: "assets/chicharron_de_pescado.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Personal", precio: 45 },
           { nombre: "Fuente", precio: 80 }
@@ -161,8 +155,7 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Crujientes aros y tentáculos de calamar servidos con yuca frita, salsa criolla y tártara casera.",
         precio: 55,
-        imagen: "assets/chicharron_de_calamar.webp",
-        imagenAjuste: "cover"
+        imagen: "assets/chicharron_de_calamar.webp"
       },
       {
         id: "filete-de-pescado-frito",
@@ -183,7 +176,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Elige 2 opciones: Ceviche, Arroz con Marisco, Chicharrón o Chaufa de Marisco. (Adicional un cangrejo S/ 7.00; arroz con chicharrón a S/ 45.00).",
         imagen: "assets/duo_marino.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Dúo marino", precio: 45 },
           { nombre: "Con cangrejo (+S/7)", precio: 52 }
@@ -225,7 +217,6 @@ window.ENTRE_MARES_MENU = [
         descripcion:
           "Clásico plato peruano que reúne tallarines rojos, guiso criollo y ceviche fresco en un solo plato.",
         imagen: "assets/combinado.webp",
-        imagenAjuste: "cover",
         variantes: [
           { nombre: "Clásico", precio: 12 },
           { nombre: "Personal", precio: 15 }
@@ -320,12 +311,12 @@ window.ENTRE_MARES_MENU = [
           "Crocantes trozos de pollo frito con papas fritas en tu salsa favorita: BBQ, acevichado o maracuyá.",
         imagen: "assets/trozos_de_pollo_frito.webp",
         variantes: [
-          { nombre: "1/2 Porción · BBQ", precio: 23 },
-          { nombre: "1/2 Porción · Acevichado", precio: 23 },
-          { nombre: "1/2 Porción · Maracuyá", precio: 23 },
-          { nombre: "1 Porción · BBQ", precio: 38 },
-          { nombre: "1 Porción · Acevichado", precio: 38 },
-          { nombre: "1 Porción · Maracuyá", precio: 38 }
+          { nombre: "½ · BBQ", precio: 23 },
+          { nombre: "½ · Acevichado", precio: 23 },
+          { nombre: "½ · Maracuyá", precio: 23 },
+          { nombre: "1 · BBQ", precio: 38 },
+          { nombre: "1 · Acevichado", precio: 38 },
+          { nombre: "1 · Maracuyá", precio: 38 }
         ]
       }
     ]

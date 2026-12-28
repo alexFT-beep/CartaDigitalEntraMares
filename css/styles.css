@@ -530,7 +530,7 @@ body.is-ready .floating-controls {
 .dish-media {
   width: 100%;
   aspect-ratio: 3 / 2;
-  padding: 12px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -621,19 +621,29 @@ body.is-ready .floating-controls {
 .dish-variants {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: 2px;
 }
 
+.dish-variants.is-compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .variant-btn {
-  min-height: 44px;
-  padding: 8px 14px;
+  min-height: 36px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--color-border-sky);
   background-color: var(--color-petrol-deep);
   color: var(--color-white);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
