@@ -103,6 +103,20 @@ window.ENTRE_MARES_MENU = [
         ]
       },
       {
+        "id": "ceviche-de-cangrejo",
+        "nombre": "Ceviche de cangrejo",
+        "descripcion": "Cangrejo fresco marinado al momento en limón con cebolla roja, culantro, camote, choclo y cancha.",
+        "precio": 55,
+        "imagen": "assets/ceviche_de_cangrejo.webp"
+      },
+      {
+        "id": "ceviche-de-cangrejo-y-pescado",
+        "nombre": "Ceviche de cangrejo y pescado",
+        "descripcion": "Combinación fresca de cangrejo y cubos de pescado del día marinados al limón con camote, choclo y cancha.",
+        "precio": 55,
+        "imagen": "assets/ceviche_de_cangrejo_y_pescado.webp"
+      },
+      {
         "id": "leche-de-tigre",
         "nombre": "Leche de tigre",
         "descripcion": "Concentrado marino clásico de nuestra casa servido en copa con chicharrón crocante, cancha y chifles.",
@@ -160,6 +174,13 @@ window.ENTRE_MARES_MENU = [
             "imagen": "assets/chaufa_de_mariscos_fuente.webp"
           }
         ]
+      },
+      {
+        "id": "chaufa-de-calamar",
+        "nombre": "Chaufa de calamar",
+        "descripcion": "Arroz chaufa salteado al wok coronado con aros y tentáculos dorados de calamar crocante, huevo y cebolla china.",
+        "precio": 55,
+        "imagen": "assets/chaufa_de_calamar.webp"
       },
       {
         "id": "chaufa-de-pescado",
@@ -234,6 +255,13 @@ window.ENTRE_MARES_MENU = [
         ]
       },
       {
+        "id": "chicharron-de-pescado-y-calamar",
+        "nombre": "Chicharrón de pescado y calamar",
+        "descripcion": "Trozos crocantes de pescado fresco y aros de calamar acompañados de yuca frita, salsa criolla, limón y tártara.",
+        "precio": 55,
+        "imagen": "assets/chicharron_de_pescado_y_calamar.webp"
+      },
+      {
         "id": "chicharron-de-calamar",
         "nombre": "Chicharrón de calamar",
         "descripcion": "Crujientes aros y tentáculos de calamar servidos con yuca frita, salsa criolla y tártara casera.",
@@ -305,6 +333,11 @@ window.ENTRE_MARES_MENU = [
             "nombre": "Con cangrejo (+S/7)",
             "precio": 67,
             "imagen": "assets/trio_marino_cangrejo.webp"
+          },
+          {
+            "nombre": "Cremoso + cangrejo",
+            "precio": 70,
+            "imagen": "assets/trio_marino_cremoso_cangrejo.webp"
           }
         ]
       },
@@ -415,6 +448,55 @@ window.ENTRE_MARES_MENU = [
         "imagen": "assets/tallarin_saltado_de_carne_lomo_fino.webp"
       },
       {
+        "id": "chaufa-de-carne-lomo-fino",
+        "nombre": "Chaufa de carne (Lomo fino)",
+        "descripcion": "Arroz chaufa salteado al wok con jugosos trozos de lomo fino flameado, huevo y cebolla china.",
+        "precio": 45,
+        "imagen": "assets/chaufa_de_carne_lomo_fino.webp"
+      },
+      {
+        "id": "saltado-de-pollo",
+        "nombre": "Saltado de pollo",
+        "descripcion": "Trozos jugosos de pollo salteados al wok con cebolla roja, tomate, ají amarillo, papas fritas y arroz blanco.",
+        "precio": 27,
+        "imagen": "assets/saltado_de_pollo.webp"
+      },
+      {
+        "id": "tallarin-saltado-de-pollo",
+        "nombre": "Tallarín saltado de pollo",
+        "descripcion": "Tallarines salteados al wok con trozos de pollo, cebolla roja, tomate, ají amarillo y salsa oriental.",
+        "precio": 27,
+        "imagen": "assets/tallarin_saltado_de_pollo.webp"
+      },
+      {
+        "id": "chaufa-de-pollo",
+        "nombre": "Chaufa de pollo",
+        "descripcion": "Arroz chaufa salteado al wok con trozos dorados de pollo, huevo y cebolla china.",
+        "precio": 27,
+        "imagen": "assets/chaufa_de_pollo.webp"
+      },
+      {
+        "id": "milanesa-de-pollo",
+        "nombre": "Milanesa de pollo",
+        "descripcion": "Filete de pollo empanizado crocante acompañado de papas fritas y arroz blanco.",
+        "precio": 30,
+        "imagen": "assets/milanesa_de_pollo.webp"
+      },
+      {
+        "id": "pollo-frito",
+        "nombre": "Pollo frito",
+        "descripcion": "Acompañado de papas y arroz.",
+        "precio": 27,
+        "imagen": "assets/pollo_frito.webp"
+      },
+      {
+        "id": "pollo-a-la-plancha",
+        "nombre": "Pollo a la plancha",
+        "descripcion": "Acompañado de papas y/o arroz.",
+        "precio": 26,
+        "imagen": "assets/pollo_a_la_plancha.webp"
+      },
+      {
         "id": "mostrito",
         "nombre": "Mostrito",
         "descripcion": "Chaufa, pollo frito y papas.",
@@ -480,6 +562,61 @@ window.ENTRE_MARES_MENU = [
     ]
   },
   {
+    "id": "porciones",
+    "nombre": "Porciones",
+    "platos": [
+      {
+        "id": "porcion-de-papa-frita",
+        "nombre": "Porción de papa frita",
+        "descripcion": "Papas fritas doradas y crocantes al momento.",
+        "precio": 9,
+        "imagen": "assets/porcion_de_papa_frita.webp"
+      },
+      {
+        "id": "porcion-de-yuca",
+        "nombre": "Porción de yuca",
+        "descripcion": "Bastones de yuca frita dorados y suaves por dentro.",
+        "precio": 9,
+        "imagen": "assets/porcion_de_yuca.webp"
+      },
+      {
+        "id": "porcion-de-arroz-blanco",
+        "nombre": "Porción de arroz blanco",
+        "descripcion": "Porción de arroz blanco graneado recién hecho.",
+        "precio": 8,
+        "imagen": "assets/porcion_de_arroz_blanco.webp"
+      },
+      {
+        "id": "porcion-de-choclo",
+        "nombre": "Porción de choclo",
+        "descripcion": "Granos tiernos de choclo peruano cocido.",
+        "precio": 8,
+        "imagen": "assets/porcion_de_choclo.webp"
+      },
+      {
+        "id": "porcion-de-camote",
+        "nombre": "Porción de camote",
+        "descripcion": "Medallones de camote glaseado suave y dulce.",
+        "precio": 8,
+        "imagen": "assets/porcion_de_camote.webp"
+      },
+      {
+        "id": "porcion-de-chifle",
+        "nombre": "Porción de chifle",
+        "descripcion": "Hojuelas crocantes de plátano verde recién fritas.",
+        "precio": 8,
+        "imagen": "assets/porcion_de_chifle.webp"
+      },
+      {
+        "id": "cangrejo-agregado",
+        "nombre": "Cangrejo agregado",
+        "descripcion": "Adicional de un cangrejo entero cocido al momento.",
+        "precio": 7,
+        "imagen": "assets/cangrejo_agregado.webp"
+      }
+    ]
+  },
+  {
     "id": "makis",
     "nombre": "Makis",
     "platos": [
@@ -491,11 +628,53 @@ window.ENTRE_MARES_MENU = [
         "imagen": "assets/imagen_15_acevichado_maki.webp"
       },
       {
+        "id": "green-maki",
+        "nombre": "Green maki",
+        "descripcion": "Relleno con sakana al panko y palta cubierto en láminas de pescado en leche de tigre con salsa green, chalaca y calamar crispy.",
+        "precio": 29,
+        "imagen": "assets/green_maki.webp"
+      },
+      {
+        "id": "kaioken-maki",
+        "nombre": "Kaioken maki",
+        "descripcion": "Relleno con sakana furai, palta y lechuga escarola, cubierto con láminas de pescado, bañado en salsa kaioken y pescado crispy.",
+        "precio": 29,
+        "imagen": "assets/kaioken_maki.webp"
+      },
+      {
+        "id": "niko-maki",
+        "nombre": "Niko maki",
+        "descripcion": "Relleno con sakana furai, palta, montado con chips de camote y pescado karaage en salsa niko.",
+        "precio": 29,
+        "imagen": "assets/niko_maki.webp"
+      },
+      {
+        "id": "tartare-maki",
+        "nombre": "Tartare maki",
+        "descripcion": "Relleno de sakana furai y palta, montado con finos cortes de láminas de pescado, bañado en salsa tartare al estilo nikkei y montado en karaage de pescado.",
+        "precio": 29,
+        "imagen": "assets/tartare_maki.webp"
+      },
+      {
         "id": "edo-acevichado",
         "nombre": "Edo acevichado",
         "descripcion": "Relleno de sakana furai y palta, cubierto con láminas de pescado y bañado en salsa edo y toques acevichados al estilo nikkei, cubierto con sarsa chalaca criolla.",
         "precio": 30,
         "imagen": "assets/edo_acevichado.webp"
+      },
+      {
+        "id": "kioto-maki",
+        "nombre": "Kioto maki",
+        "descripcion": "Relleno de sakana furai, queso crema y tenkatsu, cubierto de láminas de palta, bañada en salsa tare (anguila).",
+        "precio": 29,
+        "imagen": "assets/kioto_maki.webp"
+      },
+      {
+        "id": "chicken-maki",
+        "nombre": "Chicken maki",
+        "descripcion": "Relleno de pollo furai, queso crema y palta, cubierto de láminas de pollo a la brasa, salsa anticuchera y papas chips.",
+        "precio": 29,
+        "imagen": "assets/chicken_maki.webp"
       },
       {
         "id": "olivo-maki",
@@ -505,6 +684,13 @@ window.ENTRE_MARES_MENU = [
         "imagen": "assets/olivo_maki.webp"
       },
       {
+        "id": "golf-maki",
+        "nombre": "Golf maki",
+        "descripcion": "Relleno de pollo al panko o sakana, queso crema, palta, bañado con salsa golf y montado con pollo salteado al chimichurri y soja, y papas chips.",
+        "precio": 29,
+        "imagen": "assets/golf_maki.webp"
+      },
+      {
         "id": "dragon-maki",
         "nombre": "Dragon maki",
         "descripcion": "Relleno de palta y chicharrón, cubierto con lámina de pescado, bañado en leche de tigre y crema de rocoto, montado con karaage de pescado, chalaca, togarashi, cebollín y ajonjolí negro.",
@@ -512,18 +698,18 @@ window.ENTRE_MARES_MENU = [
         "imagen": "assets/dragon_maki.webp"
       },
       {
-        "id": "sakura-maki",
-        "nombre": "Sakura maki",
-        "descripcion": "Relleno con langostino al panko, palta y queso crema, cubierto con láminas de mango flameadas con azúcar moreno bañadas con almíbar de maracuyá.",
+        "id": "kaiosama-maki",
+        "nombre": "Kaiosama maki",
+        "descripcion": "Relleno con sakana furai, palta y cubierto con láminas de pescado, bañado y flameado en salsa oriental.",
         "precio": 30,
-        "imagen": "assets/imagen_06_sakura_maki.webp"
+        "imagen": "assets/kaiosama_maki.webp"
       },
       {
-        "id": "california-maki",
-        "nombre": "California maki",
-        "descripcion": "Relleno con pescado empanizado, salmón, palta y queso filadelfia, bañado con furikake y un mix de ajonjolís.",
+        "id": "pizza-maki",
+        "nombre": "Pizza maki",
+        "descripcion": "Relleno con sakana furai y palta, cubierto con queso crema, salsa de orégano y tomate flameado y chips de arroz.",
         "precio": 30,
-        "imagen": "assets/imagen_16_california_maki.webp"
+        "imagen": "assets/pizza_maki.webp"
       },
       {
         "id": "volcan-maki",
@@ -533,11 +719,67 @@ window.ENTRE_MARES_MENU = [
         "imagen": "assets/volcan_maki.webp"
       },
       {
+        "id": "sakura-maki",
+        "nombre": "Sakura maki",
+        "descripcion": "Relleno con langostino al panko, palta y queso crema, cubierto con láminas de mango flameadas con azúcar moreno bañadas con almíbar de maracuyá.",
+        "precio": 30,
+        "imagen": "assets/imagen_06_sakura_maki.webp"
+      },
+      {
+        "id": "yuno-maki",
+        "nombre": "Yuno maki",
+        "descripcion": "Relleno con sakana furai, palta y queso crema, espolvoreado con togarashi, flameado con salsa yuno y orégano.",
+        "precio": 30,
+        "imagen": "assets/yuno_maki.webp"
+      },
+      {
+        "id": "california-maki",
+        "nombre": "California maki",
+        "descripcion": "Relleno con pescado empanizado, salmón, palta y queso filadelfia, bañado con furikake y un mix de ajonjolís.",
+        "precio": 30,
+        "imagen": "assets/imagen_16_california_maki.webp"
+      },
+      {
         "id": "parrillero-maki",
         "nombre": "Parrillero maki",
         "descripcion": "Relleno de pollo, palta y queso, envuelto con láminas de lomo fino flameados en salsa chimichurri estilo parrillero.",
         "precio": 30,
         "imagen": "assets/parrillero_maki.webp"
+      },
+      {
+        "id": "griller-maki",
+        "nombre": "Griller maki",
+        "descripcion": "Relleno de pollo al panko, palta y queso crema, con salsa al ají amarillo, lomito de carne salteada al chimichurri, soja y papas chips.",
+        "precio": 30,
+        "imagen": "assets/griller_maki.webp"
+      },
+      {
+        "id": "pesto-maki",
+        "nombre": "Pesto maki",
+        "descripcion": "Relleno de pollo al panko y queso crema, flameado con salsa pesto y queso mozzarella, y coronado con lomito de carne grillada.",
+        "precio": 30,
+        "imagen": "assets/pesto_maki.webp"
+      },
+      {
+        "id": "charapita-maki",
+        "nombre": "Charapita maki",
+        "descripcion": "Relleno de pollo al panko y queso crema, bañada en salsa green coronada con trozos de carne grillada, chalaca y sakana crispy.",
+        "precio": 31,
+        "imagen": "assets/charapita_maki.webp"
+      },
+      {
+        "id": "chimbotero-maki",
+        "nombre": "Chimbotero maki",
+        "descripcion": "Langostino empanizado, palta, recubierto en salsa de mariscos flameados con vino blanco.",
+        "precio": 30,
+        "imagen": "assets/chimbotero_maki.webp"
+      },
+      {
+        "id": "lomo-maki",
+        "nombre": "Lomo maki",
+        "descripcion": "Pollo empanizado, queso filadelfia, recubierto con solomillo de cerdo saltado.",
+        "precio": 30,
+        "imagen": "assets/lomo_maki.webp"
       },
       {
         "id": "saiyajin-maki",
@@ -552,13 +794,6 @@ window.ENTRE_MARES_MENU = [
         "descripcion": "Relleno con langostino al panko, queso crema y palta (arrebozado frito).",
         "precio": 32,
         "imagen": "assets/imagen_17_furai_maki.webp"
-      },
-      {
-        "id": "charapita-maki",
-        "nombre": "Charapita maki",
-        "descripcion": "Relleno de pollo al panko y queso crema, bañada en salsa green coronada con trozos de carne grillada, chalaca y sakana crispy.",
-        "precio": 31,
-        "imagen": "assets/charapita_maki.webp"
       },
       {
         "id": "mexicano-maki",
@@ -740,6 +975,11 @@ window.ENTRE_MARES_MENU = [
             "nombre": "Carambola",
             "precio": 18,
             "imagen": "assets_bebidas/chilcano_carambola.webp"
+          },
+          {
+            "nombre": "Mango",
+            "precio": 18,
+            "imagen": "assets_bebidas/chilcano_mango.webp"
           }
         ]
       },
