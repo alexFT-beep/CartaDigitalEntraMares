@@ -407,27 +407,33 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "½ · BBQ",
-            "precio": 23
+            "precio": 23,
+            "imagen": "assets/trozos_de_pollo_frito.webp"
           },
           {
             "nombre": "½ · Acevichado",
-            "precio": 23
+            "precio": 23,
+            "imagen": "assets/trozos_de_pollo_frito_acevichado.webp"
           },
           {
             "nombre": "½ · Maracuyá",
-            "precio": 23
+            "precio": 23,
+            "imagen": "assets/trozos_de_pollo_frito_maracuya.webp"
           },
           {
             "nombre": "1 · BBQ",
-            "precio": 38
+            "precio": 38,
+            "imagen": "assets/trozos_de_pollo_frito.webp"
           },
           {
             "nombre": "1 · Acevichado",
-            "precio": 38
+            "precio": 38,
+            "imagen": "assets/trozos_de_pollo_frito_acevichado.webp"
           },
           {
             "nombre": "1 · Maracuyá",
-            "precio": 38
+            "precio": 38,
+            "imagen": "assets/trozos_de_pollo_frito_maracuya.webp"
           }
         ]
       }
@@ -544,15 +550,18 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "600 ml",
-            "precio": 6
+            "precio": 6,
+            "imagen": "assets/02_inca_kola.webp"
           },
           {
             "nombre": "1 L",
-            "precio": 10
+            "precio": 10,
+            "imagen": "assets/inca_kola_1l.webp"
           },
           {
             "nombre": "1.5 L",
-            "precio": 13
+            "precio": 13,
+            "imagen": "assets/02_inca_kola.webp"
           }
         ]
       },
@@ -565,15 +574,18 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "600 ml",
-            "precio": 6
+            "precio": 6,
+            "imagen": "assets/03_coca_cola.webp"
           },
           {
             "nombre": "1 L",
-            "precio": 10
+            "precio": 10,
+            "imagen": "assets/coca_cola_1l.webp"
           },
           {
             "nombre": "1.5 L",
-            "precio": 13
+            "precio": 13,
+            "imagen": "assets/03_coca_cola.webp"
           }
         ]
       },
@@ -738,9 +750,10 @@ window.ENTRE_MARES_MENU = [
             "imagen": "assets_bebidas/25_frozen_amarillo.webp"
           },
           {
-            "nombre": "Curaçao",
+            "nombre": "Cura Todo",
             "precio": 20,
-            "imagen": "assets_bebidas/28_frozen_Cura_Todo.webp"
+            "imagen": "assets_bebidas/28_frozen_Cura_Todo.webp",
+            "imagenCremolada": "assets_bebidas/frozen_cura_todo_cremolada.webp"
           }
         ],
         "presentaciones": [

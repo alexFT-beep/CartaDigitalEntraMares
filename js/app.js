@@ -11,6 +11,58 @@
     cart: []
   };
 
+  // Caché en memoria para precargar imágenes y lograr cambios de variante instantáneos
+  const imageCache = new Map();
+
+  function preloadImage(src) {
+    if (typeof src !== "string") return;
+    const clean = src.trim();
+    if (!clean || imageCache.has(clean)) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = clean;
+    imageCache.set(clean, img);
+  }
+
+  function preloadAllMenuImages() {
+    const variantUrls = [];
+    const baseUrls = [];
+
+    MENU.forEach(function (cat) {
+      if (!cat || !Array.isArray(cat.platos)) return;
+      cat.platos.forEach(function (plato) {
+        if (!plato) return;
+        if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
+          baseUrls.push(plato.imagen.trim());
+        }
+        if (Array.isArray(plato.variantes)) {
+          plato.variantes.forEach(function (v) {
+            if (!v) return;
+            if (typeof v.imagen === "string" && v.imagen.trim() !== "") {
+              variantUrls.push(v.imagen.trim());
+            }
+            if (typeof v.imagenCremolada === "string" && v.imagenCremolada.trim() !== "") {
+              variantUrls.push(v.imagenCremolada.trim());
+            }
+          });
+        }
+      });
+    });
+
+    // Prioridad 1: todas las imágenes de variantes para cambio instantáneo al hacer clic
+    variantUrls.forEach(preloadImage);
+
+    // Prioridad 2: resto de imágenes de la carta en segundo plano cuando el navegador esté libre
+    const scheduleBase = function () {
+      baseUrls.forEach(preloadImage);
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(scheduleBase, { timeout: 1500 });
+    } else {
+      window.setTimeout(scheduleBase, 250);
+    }
+  }
+
   // Referencias DOM
   const dom = {
     body: document.body,
@@ -208,11 +260,15 @@
     media.className = "dish-media";
     let mediaImg = null;
 
+    const hasVariants = Array.isArray(plato.variantes) && plato.variantes.length > 0;
+    let selectedVariant = hasVariants ? plato.variantes[0] : null;
+
     if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
       mediaImg = document.createElement("img");
       mediaImg.src = plato.imagen.trim();
       mediaImg.alt = plato.nombre;
-      mediaImg.loading = "lazy";
+      mediaImg.decoding = "async";
+      mediaImg.loading = hasVariants ? "eager" : "lazy";
 
       if (plato.imagenAjuste === "contain") {
         mediaImg.className = "is-contain";
@@ -240,9 +296,6 @@
       body.appendChild(descEl);
     }
 
-    const hasVariants = Array.isArray(plato.variantes) && plato.variantes.length > 0;
-    let selectedVariant = hasVariants ? plato.variantes[0] : null;
-
     const hasPresentations =
       Array.isArray(plato.presentaciones) && plato.presentaciones.length > 0;
     let selectedPresentation = hasPresentations ? plato.presentaciones[0] : null;
@@ -252,6 +305,44 @@
       if (!hasValidPrice(baseRaw)) return null;
       const extra = selectedPresentation ? Number(selectedPresentation.adicional || 0) : 0;
       return Number(baseRaw) + (Number.isFinite(extra) ? extra : 0);
+    }
+
+    function updateDisplayedImage() {
+      if (!mediaImg) return;
+      let nextSrc = "";
+      const isCremolada =
+        selectedPresentation &&
+        String(selectedPresentation.nombre || "").toLowerCase().includes("cremolada");
+
+      if (
+        isCremolada &&
+        selectedVariant &&
+        typeof selectedVariant.imagenCremolada === "string" &&
+        selectedVariant.imagenCremolada.trim() !== ""
+      ) {
+        nextSrc = selectedVariant.imagenCremolada.trim();
+      } else if (
+        selectedVariant &&
+        typeof selectedVariant.imagen === "string" &&
+        selectedVariant.imagen.trim() !== ""
+      ) {
+        nextSrc = selectedVariant.imagen.trim();
+      } else if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
+        nextSrc = plato.imagen.trim();
+      }
+
+      if (nextSrc) {
+        preloadImage(nextSrc);
+        if (mediaImg.getAttribute("src") !== nextSrc) {
+          mediaImg.src = nextSrc;
+        }
+        const labelParts = [plato.nombre];
+        if (selectedVariant && selectedVariant.nombre) labelParts.push(selectedVariant.nombre);
+        if (selectedPresentation && selectedPresentation.nombre) {
+          labelParts.push(selectedPresentation.nombre);
+        }
+        mediaImg.alt = labelParts.join(" – ");
+      }
     }
 
     const priceEl = document.createElement("span");
@@ -285,14 +376,29 @@
         vBtn.setAttribute("aria-pressed", isInitial ? "true" : "false");
         vBtn.textContent = variant.nombre;
 
+        if (typeof variant.imagen === "string" && variant.imagen.trim() !== "") {
+          preloadImage(variant.imagen);
+          vBtn.addEventListener("pointerenter", function () {
+            preloadImage(variant.imagen);
+            if (variant.imagenCremolada) preloadImage(variant.imagenCremolada);
+          });
+          vBtn.addEventListener(
+            "touchstart",
+            function () {
+              preloadImage(variant.imagen);
+              if (variant.imagenCremolada) preloadImage(variant.imagenCremolada);
+            },
+            { passive: true }
+          );
+        }
+        if (typeof variant.imagenCremolada === "string" && variant.imagenCremolada.trim() !== "") {
+          preloadImage(variant.imagenCremolada);
+        }
+
         vBtn.addEventListener("click", function () {
           selectedVariant = variant;
           priceEl.textContent = formatPriceLabel(getCurrentUnitPrice());
-
-          if (mediaImg && typeof variant.imagen === "string" && variant.imagen.trim() !== "") {
-            mediaImg.src = variant.imagen.trim();
-            mediaImg.alt = plato.nombre + " – " + variant.nombre;
-          }
+          updateDisplayedImage();
 
           variantsWrap.querySelectorAll(".variant-btn").forEach(function (b) {
             b.classList.remove("is-selected");
@@ -336,6 +442,7 @@
         pBtn.addEventListener("click", function () {
           selectedPresentation = pres;
           priceEl.textContent = formatPriceLabel(getCurrentUnitPrice());
+          updateDisplayedImage();
 
           presWrap.querySelectorAll(".presentation-btn").forEach(function (b) {
             b.classList.remove("is-selected");
@@ -953,6 +1060,7 @@
     initConfigBindings();
     renderCategoriesBar();
     renderCatalog();
+    preloadAllMenuImages();
     setModality("delivery");
     renderCart();
     bindEvents();
