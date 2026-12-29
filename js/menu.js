@@ -15,11 +15,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 40
+            "precio": 40,
+            "imagen": "assets/imagen_03_ceviche_de_pescado.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 75
+            "precio": 75,
+            "imagen": "assets/ceviche_de_pescado_fuente.webp"
           }
         ]
       },
@@ -31,11 +33,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/ceviche_mixto.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 90
+            "precio": 90,
+            "imagen": "assets/ceviche_mixto_fuente.webp"
           }
         ]
       },
@@ -47,11 +51,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/ceviche_costa_verde.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 85
+            "precio": 85,
+            "imagen": "assets/ceviche_costa_verde_fuente.webp"
           }
         ]
       },
@@ -63,11 +69,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/imagen_08_ceviche_endiablado.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 85
+            "precio": 85,
+            "imagen": "assets/ceviche_endiablado_fuente.webp"
           }
         ]
       },
@@ -121,7 +129,7 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "Graneado · Fuente",
             "precio": 80,
-            "imagen": "assets/imagen_02_arroz_con_mariscos.webp"
+            "imagen": "assets/arroz_con_mariscos_fuente.webp"
           },
           {
             "nombre": "Cremoso · Personal",
@@ -131,7 +139,7 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "Cremoso · Fuente",
             "precio": 90,
-            "imagen": "assets/arroz_con_mariscos_cremoso.webp"
+            "imagen": "assets/arroz_con_mariscos_cremoso_fuente.webp"
           }
         ]
       },
@@ -143,11 +151,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/imagen_10_chaufa_de_mariscos.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 90
+            "precio": 90,
+            "imagen": "assets/chaufa_de_mariscos_fuente.webp"
           }
         ]
       },
@@ -159,11 +169,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 40
+            "precio": 40,
+            "imagen": "assets/chaufa_de_pescado.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 85
+            "precio": 85,
+            "imagen": "assets/chaufa_de_pescado_fuente.webp"
           }
         ]
       },
@@ -175,11 +187,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/chaufa_crujiente.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 90
+            "precio": 90,
+            "imagen": "assets/chaufa_crujiente_fuente.webp"
           }
         ]
       },
@@ -191,11 +205,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/imagen_11_chicharron_mixto.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 90
+            "precio": 90,
+            "imagen": "assets/chicharron_mixto_fuente.webp"
           }
         ]
       },
@@ -207,11 +223,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Personal",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/chicharron_de_pescado.webp"
           },
           {
             "nombre": "Fuente",
-            "precio": 80
+            "precio": 80,
+            "imagen": "assets/chicharron_de_pescado_fuente.webp"
           }
         ]
       },
