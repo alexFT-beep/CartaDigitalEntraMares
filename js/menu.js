@@ -665,6 +665,7 @@ window.ENTRE_MARES_MENU = [
       {
         "id": "chilcano",
         "nombre": "Chilcano",
+        "descripcion": "Clásico cóctel peruano fresco y burbujeante, servido bien helado en tu sabor favorito.",
         "imagen": "assets_bebidas/16_chilcano_clasico.webp",
         "imagenAjuste": "contain",
         "variantes": [
@@ -693,6 +694,7 @@ window.ENTRE_MARES_MENU = [
       {
         "id": "jarra-de-sangria",
         "nombre": "Jarra de Sangría",
+        "descripcion": "Refrescante sangría en jarra bien fría, ideal para compartir en la mesa.",
         "precio": 30,
         "imagen": "assets_bebidas/20_sangria_jarra_y_copas.webp",
         "imagenAjuste": "contain"
@@ -701,50 +703,56 @@ window.ENTRE_MARES_MENU = [
   },
   {
     "id": "frozen",
-    "nombre": "Frozen",
-    "descripcion": "Líquido o tipo cremolada (+ S/ 4.00)",
+    "nombre": "FROZEN — Líquidos o Cremoladas (+S/4)",
     "platos": [
       {
-        "id": "frozen-de-maracuya",
-        "nombre": "Frozen de Maracuyá",
-        "precio": 20,
+        "id": "frozen",
+        "nombre": "Frozen",
+        "descripcion": "Refrescante bebida frutal servida bien helada en tu sabor favorito, líquida o tipo cremolada.",
         "imagen": "assets_bebidas/21_frozen_de_maracuya.webp",
-        "imagenAjuste": "contain"
-      },
-      {
-        "id": "frozen-de-limon",
-        "nombre": "Frozen de Limón",
-        "precio": 20,
-        "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp",
-        "imagenAjuste": "contain"
-      },
-      {
-        "id": "frozen-de-mango",
-        "nombre": "Frozen de Mango",
-        "precio": 20,
-        "imagen": "assets_bebidas/23_jugo_de_mango.webp",
-        "imagenAjuste": "contain"
-      },
-      {
-        "id": "frozen-de-fresa",
-        "nombre": "Frozen de Fresa",
-        "precio": 20,
-        "imagen": "assets_bebidas/24_frozen_de_fresa.webp",
-        "imagenAjuste": "contain"
-      },
-      {
-        "id": "frozen-de-carambola",
-        "nombre": "Frozen de Carambola",
-        "precio": 20,
-        "imagen": "assets_bebidas/25_frozen_amarillo.webp",
-        "imagenAjuste": "contain"
-      },
-      {
-        "id": "frozen-cura-todo",
-        "nombre": "Frozen Cura Todo",
-        "descripcion": "Mango, Maracuyá, Hierba Luisa y Limón",
-        "precio": 20,
-        "imagen": ""
+        "imagenAjuste": "contain",
+        "variantes": [
+          {
+            "nombre": "Maracuyá",
+            "precio": 20,
+            "imagen": "assets_bebidas/21_frozen_de_maracuya.webp"
+          },
+          {
+            "nombre": "Limón",
+            "precio": 20,
+            "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp"
+          },
+          {
+            "nombre": "Mango",
+            "precio": 20,
+            "imagen": "assets_bebidas/23_jugo_de_mango.webp"
+          },
+          {
+            "nombre": "Fresa",
+            "precio": 20,
+            "imagen": "assets_bebidas/24_frozen_de_fresa.webp"
+          },
+          {
+            "nombre": "Carambola",
+            "precio": 20,
+            "imagen": "assets_bebidas/25_frozen_amarillo.webp"
+          },
+          {
+            "nombre": "Curaçao",
+            "precio": 20,
+            "imagen": "assets_bebidas/28_frozen_Cura_Todo.webp"
+          }
+        ],
+        "presentaciones": [
+          {
+            "nombre": "Líquido",
+            "adicional": 0
+          },
+          {
+            "nombre": "Cremolada",
+            "adicional": 4
+          }
+        ]
       }
     ]
   },
@@ -755,6 +763,7 @@ window.ENTRE_MARES_MENU = [
       {
         "id": "cafe",
         "nombre": "Café",
+        "descripcion": "Café recién pasado, aromático y caliente para acompañar tu visita.",
         "precio": 5,
         "imagen": "assets_bebidas/26_cafe.webp",
         "imagenAjuste": "contain"
@@ -762,6 +771,7 @@ window.ENTRE_MARES_MENU = [
       {
         "id": "infusiones",
         "nombre": "Infusiones",
+        "descripcion": "Infusión caliente, ligera y aromática, ideal para disfrutar después de comer.",
         "precio": 5,
         "imagen": "assets_bebidas/27_infusion.webp",
         "imagenAjuste": "contain"

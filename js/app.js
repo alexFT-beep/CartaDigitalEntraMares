@@ -243,14 +243,30 @@
     const hasVariants = Array.isArray(plato.variantes) && plato.variantes.length > 0;
     let selectedVariant = hasVariants ? plato.variantes[0] : null;
 
+    const hasPresentations =
+      Array.isArray(plato.presentaciones) && plato.presentaciones.length > 0;
+    let selectedPresentation = hasPresentations ? plato.presentaciones[0] : null;
+
+    function getCurrentUnitPrice() {
+      const baseRaw = selectedVariant ? selectedVariant.precio : plato.precio;
+      if (!hasValidPrice(baseRaw)) return null;
+      const extra = selectedPresentation ? Number(selectedPresentation.adicional || 0) : 0;
+      return Number(baseRaw) + (Number.isFinite(extra) ? extra : 0);
+    }
+
     const priceEl = document.createElement("span");
     priceEl.className = "dish-price";
-
-    const initialPrice = selectedVariant ? selectedVariant.precio : plato.precio;
-    priceEl.textContent = formatPriceLabel(initialPrice);
+    priceEl.textContent = formatPriceLabel(getCurrentUnitPrice());
 
     // VARIANTES: accesibilidad + diseño compacto
     if (hasVariants) {
+      if (hasPresentations) {
+        const flavorLabel = document.createElement("span");
+        flavorLabel.className = "selector-group-label";
+        flavorLabel.textContent = "Sabor";
+        body.appendChild(flavorLabel);
+      }
+
       const variantsWrap = document.createElement("div");
 
       variantsWrap.className =
@@ -271,7 +287,7 @@
 
         vBtn.addEventListener("click", function () {
           selectedVariant = variant;
-          priceEl.textContent = formatPriceLabel(variant.precio);
+          priceEl.textContent = formatPriceLabel(getCurrentUnitPrice());
 
           if (mediaImg && typeof variant.imagen === "string" && variant.imagen.trim() !== "") {
             mediaImg.src = variant.imagen.trim();
@@ -293,6 +309,49 @@
       body.appendChild(variantsWrap);
     }
 
+    // PRESENTACIONES: ej. Líquido vs Cremolada (+ S/ 4)
+    if (hasPresentations) {
+      const presLabel = document.createElement("span");
+      presLabel.className = "selector-group-label";
+      presLabel.textContent = "Presentación";
+      body.appendChild(presLabel);
+
+      const presWrap = document.createElement("div");
+      presWrap.className = "dish-presentations";
+      presWrap.setAttribute("role", "group");
+      presWrap.setAttribute("aria-label", "Presentación de " + plato.nombre);
+
+      plato.presentaciones.forEach(function (pres, idx) {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        const isInitial = idx === 0;
+        const extra = Number(pres.adicional || 0);
+
+        pBtn.className = "presentation-btn" + (isInitial ? " is-selected" : "");
+        pBtn.setAttribute("aria-pressed", isInitial ? "true" : "false");
+        pBtn.innerHTML =
+          `<span>${pres.nombre}</span>` +
+          (extra > 0 ? `<small class="presentation-extra">+S/${formatPrice(extra)}</small>` : "");
+
+        pBtn.addEventListener("click", function () {
+          selectedPresentation = pres;
+          priceEl.textContent = formatPriceLabel(getCurrentUnitPrice());
+
+          presWrap.querySelectorAll(".presentation-btn").forEach(function (b) {
+            b.classList.remove("is-selected");
+            b.setAttribute("aria-pressed", "false");
+          });
+
+          pBtn.classList.add("is-selected");
+          pBtn.setAttribute("aria-pressed", "true");
+        });
+
+        presWrap.appendChild(pBtn);
+      });
+
+      body.appendChild(presWrap);
+    }
+
     const footer = document.createElement("div");
     footer.className = "dish-footer";
     footer.appendChild(priceEl);
@@ -305,11 +364,13 @@
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Agregar</span>';
 
     addBtn.addEventListener("click", function () {
-      const rawPrice = selectedVariant ? selectedVariant.precio : plato.precio;
-      const unitPrice = hasValidPrice(rawPrice) ? Number(rawPrice) : null;
+      const unitPrice = getCurrentUnitPrice();
       const variantName = selectedVariant ? String(selectedVariant.nombre) : "";
-      const displayName = variantName ? `${plato.nombre} (${variantName})` : plato.nombre;
-      const itemKey = `${plato.id || plato.nombre}::${variantName}`;
+      const presentationName = selectedPresentation ? String(selectedPresentation.nombre) : "";
+      const optionParts = [variantName, presentationName].filter(Boolean);
+      const displayName =
+        optionParts.length > 0 ? `${plato.nombre} (${optionParts.join(" · ")})` : plato.nombre;
+      const itemKey = `${plato.id || plato.nombre}::${variantName}::${presentationName}`;
 
       addToCart({
         key: itemKey,
