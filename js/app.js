@@ -7,7 +7,7 @@
 
   const state = {
     activeCategory: "all",
-    modality: "delivery", // "delivery" | "recojo"
+    modality: "delivery",
     cart: []
   };
 
@@ -53,6 +53,7 @@
   /* ========================================================================
      UTILIDADES
      ======================================================================== */
+
   function hasValidPrice(value) {
     return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
   }
@@ -109,6 +110,7 @@
   /* ========================================================================
      CATEGORÍAS Y CATÁLOGO DE LA CARTA
      ======================================================================== */
+
   function renderCategoriesBar() {
     dom.categoriesBar.innerHTML = "";
 
@@ -130,11 +132,13 @@
     btn.textContent = label;
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", isActive ? "true" : "false");
+
     btn.addEventListener("click", function () {
       state.activeCategory = id;
       renderCategoriesBar();
       renderCatalog();
     });
+
     return btn;
   }
 
@@ -203,18 +207,22 @@
     const media = document.createElement("div");
     media.className = "dish-media";
     let mediaImg = null;
+
     if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
       mediaImg = document.createElement("img");
       mediaImg.src = plato.imagen.trim();
       mediaImg.alt = plato.nombre;
       mediaImg.loading = "lazy";
+
       if (plato.imagenAjuste === "contain") {
         mediaImg.className = "is-contain";
       } else if (plato.imagenAjuste === "cover") {
         media.classList.add("is-cover");
       }
+
       media.appendChild(mediaImg);
     }
+
     card.appendChild(media);
 
     const body = document.createElement("div");
@@ -237,30 +245,48 @@
 
     const priceEl = document.createElement("span");
     priceEl.className = "dish-price";
+
     const initialPrice = selectedVariant ? selectedVariant.precio : plato.precio;
     priceEl.textContent = formatPriceLabel(initialPrice);
 
+    // VARIANTES: accesibilidad + diseño compacto
     if (hasVariants) {
       const variantsWrap = document.createElement("div");
+
       variantsWrap.className =
         "dish-variants" + (plato.variantes.length >= 4 ? " is-compact" : "");
+
+      variantsWrap.setAttribute("role", "group");
+      variantsWrap.setAttribute("aria-label", "Opciones de " + plato.nombre);
 
       plato.variantes.forEach(function (variant, idx) {
         const vBtn = document.createElement("button");
         vBtn.type = "button";
-        vBtn.className = "variant-btn" + (idx === 0 ? " is-selected" : "");
+
+        const isInitial = idx === 0;
+
+        vBtn.className = "variant-btn" + (isInitial ? " is-selected" : "");
+        vBtn.setAttribute("aria-pressed", isInitial ? "true" : "false");
         vBtn.textContent = variant.nombre;
+
         vBtn.addEventListener("click", function () {
           selectedVariant = variant;
           priceEl.textContent = formatPriceLabel(variant.precio);
+
           if (mediaImg && typeof variant.imagen === "string" && variant.imagen.trim() !== "") {
             mediaImg.src = variant.imagen.trim();
+            mediaImg.alt = plato.nombre + " – " + variant.nombre;
           }
+
           variantsWrap.querySelectorAll(".variant-btn").forEach(function (b) {
             b.classList.remove("is-selected");
+            b.setAttribute("aria-pressed", "false");
           });
+
           vBtn.classList.add("is-selected");
+          vBtn.setAttribute("aria-pressed", "true");
         });
+
         variantsWrap.appendChild(vBtn);
       });
 
@@ -274,8 +300,10 @@
     const addBtn = document.createElement("button");
     addBtn.type = "button";
     addBtn.className = "add-to-cart-btn";
+
     addBtn.innerHTML =
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Agregar</span>';
+
     addBtn.addEventListener("click", function () {
       const rawPrice = selectedVariant ? selectedVariant.precio : plato.precio;
       const unitPrice = hasValidPrice(rawPrice) ? Number(rawPrice) : null;
@@ -293,12 +321,14 @@
     footer.appendChild(addBtn);
     body.appendChild(footer);
     card.appendChild(body);
+
     return card;
   }
 
   /* ========================================================================
      CARRITO DE PEDIDOS
      ======================================================================== */
+
   function addToCart(product) {
     const existing = state.cart.find(function (item) {
       return item.key === product.key;
@@ -324,9 +354,11 @@
     const index = state.cart.findIndex(function (item) {
       return item.key === key;
     });
+
     if (index === -1) return;
 
     state.cart[index].cantidad += delta;
+
     if (state.cart[index].cantidad <= 0) {
       state.cart.splice(index, 1);
     }
@@ -339,6 +371,7 @@
     state.cart = state.cart.filter(function (item) {
       return item.key !== key;
     });
+
     saveCart();
     renderCart();
   }
@@ -408,6 +441,7 @@
 
         const unit = document.createElement("span");
         unit.className = "cart-item-unit";
+
         unit.textContent = hasValidPrice(item.precio)
           ? "Precio unitario: S/ " + formatPrice(item.precio)
           : "Precio por confirmar";
@@ -419,8 +453,10 @@
         removeBtn.type = "button";
         removeBtn.className = "cart-item-remove";
         removeBtn.setAttribute("aria-label", "Eliminar " + item.nombre);
+
         removeBtn.innerHTML =
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>';
+
         removeBtn.addEventListener("click", function () {
           removeItem(item.key);
         });
@@ -439,6 +475,7 @@
         minusBtn.className = "qty-btn";
         minusBtn.textContent = "−";
         minusBtn.setAttribute("aria-label", "Disminuir cantidad de " + item.nombre);
+
         minusBtn.addEventListener("click", function () {
           updateItemQuantity(item.key, -1);
         });
@@ -452,6 +489,7 @@
         plusBtn.className = "qty-btn";
         plusBtn.textContent = "+";
         plusBtn.setAttribute("aria-label", "Aumentar cantidad de " + item.nombre);
+
         plusBtn.addEventListener("click", function () {
           updateItemQuantity(item.key, 1);
         });
@@ -462,6 +500,7 @@
 
         const lineTotal = document.createElement("span");
         lineTotal.className = "cart-item-subtotal";
+
         lineTotal.textContent = hasValidPrice(item.precio)
           ? "S/ " + formatPrice(Number(item.precio) * item.cantidad)
           : "Por confirmar";
@@ -471,6 +510,7 @@
 
         card.appendChild(top);
         card.appendChild(bottom);
+
         dom.cartItemsList.appendChild(card);
       });
     }
@@ -483,6 +523,7 @@
   /* ========================================================================
      MODALIDAD Y PANEL DEL CARRITO
      ======================================================================== */
+
   function setModality(modality) {
     state.modality = modality === "recojo" ? "recojo" : "delivery";
 
@@ -493,6 +534,7 @@
     });
 
     const isDelivery = state.modality === "delivery";
+
     dom.customerDataHeading.textContent = isDelivery ? "Datos de entrega" : "Tus datos";
     dom.deliveryAddressFields.hidden = !isDelivery;
     dom.customerAddress.required = isDelivery;
@@ -531,6 +573,7 @@
   /* ========================================================================
      VALIDACIÓN Y ENVÍO POR WHATSAPP
      ======================================================================== */
+
   function showFieldError(inputEl, errorEl, message) {
     inputEl.classList.add("has-error");
     errorEl.textContent = message;
@@ -554,6 +597,7 @@
     }
 
     const nameVal = dom.customerName.value.trim();
+
     if (!nameVal) {
       showFieldError(dom.customerName, dom.errorCustomerName, "Ingresa tu nombre completo.");
       if (!firstInvalidEl) firstInvalidEl = dom.customerName;
@@ -563,12 +607,14 @@
 
     const phoneVal = dom.customerPhone.value.trim();
     const digitsOnly = phoneVal.replace(/\D/g, "");
+
     if (digitsOnly.length !== 9) {
       showFieldError(
         dom.customerPhone,
         dom.errorCustomerPhone,
         "Ingresa un número de celular de exactamente 9 dígitos."
       );
+
       if (!firstInvalidEl) firstInvalidEl = dom.customerPhone;
     } else {
       clearFieldError(dom.customerPhone, dom.errorCustomerPhone);
@@ -576,12 +622,14 @@
 
     if (state.modality === "delivery") {
       const addressVal = dom.customerAddress.value.trim();
+
       if (!addressVal) {
         showFieldError(
           dom.customerAddress,
           dom.errorCustomerAddress,
           "Ingresa tu dirección exacta para el delivery."
         );
+
         if (!firstInvalidEl) firstInvalidEl = dom.customerAddress;
       } else {
         clearFieldError(dom.customerAddress, dom.errorCustomerAddress);
@@ -590,9 +638,11 @@
 
     if (firstInvalidEl) {
       firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
       if (typeof firstInvalidEl.focus === "function") {
         firstInvalidEl.focus({ preventScroll: true });
       }
+
       return false;
     }
 
@@ -602,12 +652,14 @@
   function buildOrderMessage() {
     const isDelivery = state.modality === "delivery";
     const modalityLabel = isDelivery ? "Delivery a domicilio" : "Recojo en local";
+
     const nameVal = dom.customerName.value.trim();
     const phoneVal = dom.customerPhone.value.trim();
     const paymentVal = dom.paymentMethod.value;
     const addressVal = dom.customerAddress.value.trim();
     const referenceVal = dom.customerReference.value.trim();
     const notesVal = dom.orderNotes.value.trim();
+
     const subtotal = getSubtotal();
     const hasPending = hasPendingPriceItems();
     const totalLabel = formatCartTotalLabel(subtotal, hasPending);
@@ -626,6 +678,7 @@
       if (hasValidPrice(item.precio)) {
         const unit = formatPrice(item.precio);
         const lineTotal = formatPrice(Number(item.precio) * item.cantidad);
+
         lines.push(`• ${item.cantidad} × ${item.nombre} – S/ ${unit} = S/ ${lineTotal}`);
       } else {
         lines.push(`• ${item.cantidad} × ${item.nombre} – Precio por confirmar`);
@@ -640,6 +693,7 @@
 
     if (isDelivery) {
       lines.push(`*Dirección:* ${addressVal}`);
+
       if (referenceVal) {
         lines.push(`*Referencia:* ${referenceVal}`);
       }
@@ -650,6 +704,7 @@
     }
 
     lines.push("━━━━━━━━━━━━━━");
+
     if (isDelivery) {
       lines.push(
         "Pendiente de confirmar por WhatsApp: costo de táperes y costo de delivery según distancia. Quedo atento(a) para confirmar el total final y el pago."
@@ -666,6 +721,7 @@
   /* ========================================================================
      CONFIGURACIÓN DE WHATSAPP FLOTANTE, PAGOS Y PIE DE PÁGINA
      ======================================================================== */
+
   function initConfigBindings() {
     dom.floatingWhatsapp.href = buildWhatsAppUrl(
       CONFIG.WHATSAPP_GREETING || "Hola Entre Mares, vengo de su carta digital."
@@ -696,6 +752,7 @@
 
       btn.addEventListener("click", function () {
         dom.paymentMethod.value = method;
+
         dom.paymentMethodsGrid.querySelectorAll(".payment-option-card").forEach(function (card) {
           const active = card.dataset.payment === method;
           card.classList.toggle("is-active", active);
@@ -707,6 +764,7 @@
     });
 
     const socials = CONFIG.SOCIAL_LINKS || {};
+
     const socialDefs = [
       {
         key: "instagram",
@@ -726,6 +784,7 @@
     ];
 
     dom.socialLinks.innerHTML = "";
+
     socialDefs.forEach(function (item) {
       const url = socials[item.key];
       if (typeof url !== "string" || url.trim() === "") return;
@@ -737,6 +796,7 @@
       link.rel = "noopener noreferrer";
       link.setAttribute("aria-label", item.label);
       link.innerHTML = item.svg;
+
       dom.socialLinks.appendChild(link);
     });
 
@@ -745,16 +805,19 @@
 
     if (address || schedule) {
       dom.footerInfo.innerHTML = "";
+
       if (address) {
         const pAddr = document.createElement("p");
         pAddr.textContent = address;
         dom.footerInfo.appendChild(pAddr);
       }
+
       if (schedule) {
         const pSched = document.createElement("p");
         pSched.textContent = schedule;
         dom.footerInfo.appendChild(pSched);
       }
+
       dom.footerInfo.hidden = false;
     } else {
       dom.footerInfo.hidden = true;
@@ -764,6 +827,7 @@
   /* ========================================================================
      EVENTOS
      ======================================================================== */
+
   function bindEvents() {
     dom.floatingCartBtn.addEventListener("click", openCart);
     dom.cartCloseBtn.addEventListener("click", closeCart);
@@ -790,9 +854,11 @@
 
     dom.customerPhone.addEventListener("input", function () {
       const cleaned = dom.customerPhone.value.replace(/\D/g, "").slice(0, 9);
+
       if (dom.customerPhone.value !== cleaned) {
         dom.customerPhone.value = cleaned;
       }
+
       if (cleaned.length === 9) {
         clearFieldError(dom.customerPhone, dom.errorCustomerPhone);
       }
@@ -806,10 +872,12 @@
 
     dom.orderForm.addEventListener("submit", function (event) {
       event.preventDefault();
+
       if (!validateOrder()) return;
 
       const message = buildOrderMessage();
       const url = buildWhatsAppUrl(message);
+
       window.open(url, "_blank", "noopener,noreferrer");
     });
   }
@@ -817,15 +885,19 @@
   /* ========================================================================
      INICIALIZACIÓN
      ======================================================================== */
+
   function init() {
     state.cart = loadCart();
+
     initConfigBindings();
     renderCategoriesBar();
     renderCatalog();
     setModality("delivery");
     renderCart();
     bindEvents();
+
     dom.body.classList.add("is-ready");
+
     if (dom.appShell) dom.appShell.setAttribute("aria-hidden", "false");
     if (dom.floatingControls) dom.floatingControls.setAttribute("aria-hidden", "false");
   }
