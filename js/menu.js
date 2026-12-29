@@ -732,12 +732,14 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "Limón",
             "precio": 20,
-            "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp"
+            "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp",
+            "imagenCremolada": "assets_bebidas/frozen_limon_cremolada.webp"
           },
           {
             "nombre": "Mango",
             "precio": 20,
-            "imagen": "assets_bebidas/23_jugo_de_mango.webp"
+            "imagen": "assets_bebidas/23_jugo_de_mango.webp",
+            "imagenCremolada": "assets_bebidas/frozen_mango_cremolada.webp"
           },
           {
             "nombre": "Fresa",
