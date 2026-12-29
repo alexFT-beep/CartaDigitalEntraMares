@@ -755,7 +755,7 @@ window.ENTRE_MARES_MENU = [
   },
   {
     "id": "frozen",
-    "nombre": "FROZEN — Líquidos o Cremoladas (+S/4)",
+    "nombre": "Frozen",
     "platos": [
       {
         "id": "frozen",
