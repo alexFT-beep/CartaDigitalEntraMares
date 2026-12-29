@@ -632,28 +632,33 @@ window.ENTRE_MARES_MENU = [
         "id": "mojito",
         "nombre": "Mojito",
         "descripcion": "Refrescante cóctel preparado con hierbabuena y un toque cítrico.",
-        "imagen": "assets_bebidas/12_mojito_de_maracuya_dos_vasos.webp",
+        "imagen": "assets_bebidas/11_mojito_clasico.webp",
         "imagenAjuste": "contain",
         "variantes": [
+          {
+            "nombre": "Clásico / Limón",
+            "precio": 18,
+            "imagen": "assets_bebidas/11_mojito_clasico.webp"
+          },
           {
             "nombre": "Maracuyá",
             "precio": 18,
             "imagen": "assets_bebidas/12_mojito_de_maracuya_dos_vasos.webp"
           },
           {
-            "nombre": "Clásico (Limón)",
-            "precio": null, // PENDIENTE: confirmar precio en soles
-            "imagen": "assets_bebidas/11_mojito_clasico.webp"
-          },
-          {
             "nombre": "Fresa",
-            "precio": null, // PENDIENTE: confirmar precio en soles
+            "precio": 18,
             "imagen": "assets_bebidas/13_mojito_de_fresa_dos_vasos.webp"
           },
           {
             "nombre": "Carambola",
-            "precio": null, // PENDIENTE: confirmar precio en soles
+            "precio": 18,
             "imagen": "assets_bebidas/14_mojito_de_carambola.webp"
+          },
+          {
+            "nombre": "Mango",
+            "precio": 18,
+            "imagen": "assets_bebidas/15_coctel_amarillo_vaso_y_copa.webp"
           }
         ]
       },
@@ -664,31 +669,31 @@ window.ENTRE_MARES_MENU = [
         "imagenAjuste": "contain",
         "variantes": [
           {
-            "nombre": "Clásico (Limón)",
-            "precio": null, // PENDIENTE: confirmar precio en soles
+            "nombre": "Clásico / Limón",
+            "precio": 18,
             "imagen": "assets_bebidas/16_chilcano_clasico.webp"
           },
           {
             "nombre": "Maracuyá",
-            "precio": null, // PENDIENTE: confirmar precio en soles
+            "precio": 18,
             "imagen": "assets_bebidas/17_chilcano_de_maracuya.webp"
           },
           {
             "nombre": "Fresa",
-            "precio": null, // PENDIENTE: confirmar precio en soles
+            "precio": 18,
             "imagen": "assets_bebidas/18_coctel_de_fresa.webp"
           },
           {
             "nombre": "Carambola",
-            "precio": null, // PENDIENTE: confirmar precio en soles
+            "precio": 18,
             "imagen": "assets_bebidas/19_coctel_amarillo_con_carambola.webp"
           }
         ]
       },
       {
-        "id": "sangria-en-jarra",
-        "nombre": "Sangría en jarra",
-        "precio": null, // PENDIENTE: confirmar precio en soles
+        "id": "jarra-de-sangria",
+        "nombre": "Jarra de Sangría",
+        "precio": 30,
         "imagen": "assets_bebidas/20_sangria_jarra_y_copas.webp",
         "imagenAjuste": "contain"
       }
@@ -697,35 +702,48 @@ window.ENTRE_MARES_MENU = [
   {
     "id": "frozen",
     "nombre": "Frozen",
+    "descripcion": "Líquido o tipo cremolada (+ S/ 4.00)",
     "platos": [
       {
-        "id": "frozen-frutas",
-        "nombre": "Frozen",
+        "id": "frozen-de-maracuya",
+        "nombre": "Frozen de Maracuyá",
+        "precio": 20,
         "imagen": "assets_bebidas/21_frozen_de_maracuya.webp",
-        "imagenAjuste": "contain",
-        "variantes": [
-          {
-            "nombre": "Maracuyá",
-            "precio": null, // PENDIENTE: confirmar precio en soles
-            "imagen": "assets_bebidas/21_frozen_de_maracuya.webp"
-          },
-          {
-            "nombre": "Limón",
-            "precio": null, // PENDIENTE: confirmar precio en soles
-            "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp"
-          },
-          {
-            "nombre": "Fresa",
-            "precio": null, // PENDIENTE: confirmar precio en soles
-            "imagen": "assets_bebidas/24_frozen_de_fresa.webp"
-          }
-        ]
+        "imagenAjuste": "contain"
+      },
+      {
+        "id": "frozen-de-limon",
+        "nombre": "Frozen de Limón",
+        "precio": 20,
+        "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp",
+        "imagenAjuste": "contain"
+      },
+      {
+        "id": "frozen-de-mango",
+        "nombre": "Frozen de Mango",
+        "precio": 20,
+        "imagen": "assets_bebidas/23_jugo_de_mango.webp",
+        "imagenAjuste": "contain"
+      },
+      {
+        "id": "frozen-de-fresa",
+        "nombre": "Frozen de Fresa",
+        "precio": 20,
+        "imagen": "assets_bebidas/24_frozen_de_fresa.webp",
+        "imagenAjuste": "contain"
+      },
+      {
+        "id": "frozen-de-carambola",
+        "nombre": "Frozen de Carambola",
+        "precio": 20,
+        "imagen": "assets_bebidas/25_frozen_amarillo.webp",
+        "imagenAjuste": "contain"
       },
       {
         "id": "frozen-cura-todo",
         "nombre": "Frozen Cura Todo",
-        "descripcion": "Mango, maracuyá, hierba luisa y limón.",
-        "precio": null, // PENDIENTE: confirmar precio en soles
+        "descripcion": "Mango, Maracuyá, Hierba Luisa y Limón",
+        "precio": 20,
         "imagen": ""
       }
     ]
@@ -737,14 +755,14 @@ window.ENTRE_MARES_MENU = [
       {
         "id": "cafe",
         "nombre": "Café",
-        "precio": null, // PENDIENTE: confirmar precio en soles
+        "precio": 5,
         "imagen": "assets_bebidas/26_cafe.webp",
         "imagenAjuste": "contain"
       },
       {
         "id": "infusiones",
         "nombre": "Infusiones",
-        "precio": null, // PENDIENTE: confirmar precio en soles
+        "precio": 5,
         "imagen": "assets_bebidas/27_infusion.webp",
         "imagenAjuste": "contain"
       }
