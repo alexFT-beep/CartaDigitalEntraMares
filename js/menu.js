@@ -463,17 +463,17 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "1 · BBQ",
             "precio": 38,
-            "imagen": "assets/trozos_de_pollo_frito.webp"
+            "imagen": "assets/trozos_de_pollo_frito_1_bbq.webp"
           },
           {
             "nombre": "1 · Acevichado",
             "precio": 38,
-            "imagen": "assets/trozos_de_pollo_frito_acevichado.webp"
+            "imagen": "assets/trozos_de_pollo_frito_1_acevichado.webp"
           },
           {
             "nombre": "1 · Maracuyá",
             "precio": 38,
-            "imagen": "assets/trozos_de_pollo_frito_maracuya.webp"
+            "imagen": "assets/trozos_de_pollo_frito_1_maracuya.webp"
           }
         ]
       }
@@ -601,7 +601,7 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "1.5 L",
             "precio": 13,
-            "imagen": "assets/02_inca_kola.webp"
+            "imagen": "assets/inca_kola_15l.webp"
           }
         ]
       },
@@ -609,13 +609,13 @@ window.ENTRE_MARES_MENU = [
         "id": "coca-cola",
         "nombre": "Coca Cola",
         "descripcion": "Refrescante gaseosa clásica servida bien helada.",
-        "imagen": "assets/03_coca_cola.webp",
+        "imagen": "assets/coca_cola_600ml.webp",
         "imagenAjuste": "contain",
         "variantes": [
           {
             "nombre": "600 ml",
             "precio": 6,
-            "imagen": "assets/03_coca_cola.webp"
+            "imagen": "assets/coca_cola_600ml.webp"
           },
           {
             "nombre": "1 L",
@@ -695,22 +695,22 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "Maracuyá",
             "precio": 18,
-            "imagen": "assets_bebidas/12_mojito_de_maracuya_dos_vasos.webp"
+            "imagen": "assets_bebidas/mojito_maracuya.webp"
           },
           {
             "nombre": "Fresa",
             "precio": 18,
-            "imagen": "assets_bebidas/13_mojito_de_fresa_dos_vasos.webp"
+            "imagen": "assets_bebidas/mojito_fresa.webp"
           },
           {
             "nombre": "Carambola",
             "precio": 18,
-            "imagen": "assets_bebidas/14_mojito_de_carambola.webp"
+            "imagen": "assets_bebidas/mojito_carambola.webp"
           },
           {
             "nombre": "Mango",
             "precio": 18,
-            "imagen": "assets_bebidas/15_coctel_amarillo_vaso_y_copa.webp"
+            "imagen": "assets_bebidas/mojito_mango.webp"
           }
         ]
       },
@@ -729,17 +729,17 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "Maracuyá",
             "precio": 18,
-            "imagen": "assets_bebidas/17_chilcano_de_maracuya.webp"
+            "imagen": "assets_bebidas/chilcano_maracuya.webp"
           },
           {
             "nombre": "Fresa",
             "precio": 18,
-            "imagen": "assets_bebidas/18_coctel_de_fresa.webp"
+            "imagen": "assets_bebidas/chilcano_fresa.webp"
           },
           {
             "nombre": "Carambola",
             "precio": 18,
-            "imagen": "assets_bebidas/19_coctel_amarillo_con_carambola.webp"
+            "imagen": "assets_bebidas/chilcano_carambola.webp"
           }
         ]
       },
@@ -761,18 +761,19 @@ window.ENTRE_MARES_MENU = [
         "id": "frozen",
         "nombre": "Frozen",
         "descripcion": "Refrescante bebida frutal servida bien helada en tu sabor favorito, líquida o tipo cremolada.",
-        "imagen": "assets_bebidas/21_frozen_de_maracuya.webp",
+        "imagen": "assets_bebidas/frozen_maracuya_liquido.webp",
         "imagenAjuste": "contain",
         "variantes": [
           {
             "nombre": "Maracuyá",
             "precio": 20,
-            "imagen": "assets_bebidas/21_frozen_de_maracuya.webp"
+            "imagen": "assets_bebidas/frozen_maracuya_liquido.webp",
+            "imagenCremolada": "assets_bebidas/21_frozen_de_maracuya.webp"
           },
           {
             "nombre": "Limón",
             "precio": 20,
-            "imagen": "assets_bebidas/22_frozen_de_limon_tres_copas.webp",
+            "imagen": "assets_bebidas/frozen_limon_liquido.webp",
             "imagenCremolada": "assets_bebidas/frozen_limon_cremolada.webp"
           },
           {
@@ -784,12 +785,14 @@ window.ENTRE_MARES_MENU = [
           {
             "nombre": "Fresa",
             "precio": 20,
-            "imagen": "assets_bebidas/24_frozen_de_fresa.webp"
+            "imagen": "assets_bebidas/frozen_fresa_liquido.webp",
+            "imagenCremolada": "assets_bebidas/24_frozen_de_fresa.webp"
           },
           {
             "nombre": "Carambola",
             "precio": 20,
-            "imagen": "assets_bebidas/25_frozen_amarillo.webp"
+            "imagen": "assets_bebidas/frozen_carambola_liquido.webp",
+            "imagenCremolada": "assets_bebidas/25_frozen_amarillo.webp"
           },
           {
             "nombre": "Cura Todo",
