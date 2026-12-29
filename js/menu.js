@@ -79,15 +79,18 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Crema de rocoto",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/ceviche_de_pulpo.webp"
           },
           {
             "nombre": "Leche de tigre",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/ceviche_de_pulpo_leche_de_tigre.webp"
           },
           {
             "nombre": "Al limón",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/ceviche_de_pulpo_al_limon.webp"
           }
         ]
       },
@@ -112,19 +115,23 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Graneado · Personal",
-            "precio": 40
+            "precio": 40,
+            "imagen": "assets/imagen_02_arroz_con_mariscos.webp"
           },
           {
             "nombre": "Graneado · Fuente",
-            "precio": 80
+            "precio": 80,
+            "imagen": "assets/imagen_02_arroz_con_mariscos.webp"
           },
           {
             "nombre": "Cremoso · Personal",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/arroz_con_mariscos_cremoso.webp"
           },
           {
             "nombre": "Cremoso · Fuente",
-            "precio": 90
+            "precio": 90,
+            "imagen": "assets/arroz_con_mariscos_cremoso.webp"
           }
         ]
       },
@@ -324,11 +331,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "De pollo",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/imagen_01_sanguchito_furai.webp"
           },
           {
             "nombre": "De salmón",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/sanguchito_furai_salmon.webp"
           }
         ]
       },
