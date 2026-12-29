@@ -268,11 +268,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Dúo marino",
-            "precio": 45
+            "precio": 45,
+            "imagen": "assets/duo_marino.webp"
           },
           {
             "nombre": "Con cangrejo (+S/7)",
-            "precio": 52
+            "precio": 52,
+            "imagen": "assets/duo_marino_cangrejo.webp"
           }
         ]
       },
@@ -291,15 +293,18 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Trío marino",
-            "precio": 60
+            "precio": 60,
+            "imagen": "assets/trio_marino.webp"
           },
           {
             "nombre": "Con arroz cremoso",
-            "precio": 63
+            "precio": 63,
+            "imagen": "assets/trio_marino_cremoso.webp"
           },
           {
             "nombre": "Con cangrejo (+S/7)",
-            "precio": 67
+            "precio": 67,
+            "imagen": "assets/trio_marino_cangrejo.webp"
           }
         ]
       },
@@ -311,11 +316,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Trío carretillero",
-            "precio": 50
+            "precio": 50,
+            "imagen": "assets/trio_carretillero.webp"
           },
           {
             "nombre": "Con cangrejo (+S/7)",
-            "precio": 57
+            "precio": 57,
+            "imagen": "assets/trio_carretillero_cangrejo.webp"
           }
         ]
       },
@@ -327,11 +334,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Clásico",
-            "precio": 12
+            "precio": 12,
+            "imagen": "assets/combinado.webp"
           },
           {
             "nombre": "Personal",
-            "precio": 15
+            "precio": 15,
+            "imagen": "assets/combinado_personal.webp"
           }
         ]
       }
@@ -381,11 +390,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "Presentación S/ 35",
-            "precio": 35
+            "precio": 35,
+            "imagen": "assets/tallarin_saltado_de_pescado.webp"
           },
           {
             "nombre": "Presentación S/ 40",
-            "precio": 40
+            "precio": 40,
+            "imagen": "assets/tallarin_saltado_de_pescado_40.webp"
           }
         ]
       },
@@ -418,11 +429,13 @@ window.ENTRE_MARES_MENU = [
         "variantes": [
           {
             "nombre": "1/2 Porción",
-            "precio": 23
+            "precio": 23,
+            "imagen": "assets/chicharron_de_pollo.webp"
           },
           {
             "nombre": "1 Porción",
-            "precio": 38
+            "precio": 38,
+            "imagen": "assets/chicharron_de_pollo_entera.webp"
           }
         ]
       },
