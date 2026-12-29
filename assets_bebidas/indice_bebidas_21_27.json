@@ -1,0 +1,75 @@
+{
+  "total_imagenes": 7,
+  "imagenes": [
+    {
+      "indice": 21,
+      "archivo": "21_frozen_de_maracuya.webp",
+      "nombre": "Frozen de Maracuyá",
+      "descripcion": "Copa de frozen amarillo de maracuyá decorada con media maracuyá, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 938,
+      "alto_px": 1541
+    },
+    {
+      "indice": 22,
+      "archivo": "22_frozen_de_limon_tres_copas.webp",
+      "nombre": "Frozen de Limón",
+      "descripcion": "Tres copas de frozen verde amarillento de limón con rodaja de limón y hoja verde, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 1168,
+      "alto_px": 1542
+    },
+    {
+      "indice": 23,
+      "archivo": "23_jugo_de_mango.webp",
+      "nombre": "Jugo de Mango",
+      "descripcion": "Vaso alto de jugo de mango decorado con trozos de mango y menta, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 886,
+      "alto_px": 1482
+    },
+    {
+      "indice": 24,
+      "archivo": "24_frozen_de_fresa.webp",
+      "nombre": "Frozen de Fresa",
+      "descripcion": "Copa de frozen rojo de fresa decorada con una fresa, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 1042,
+      "alto_px": 1553
+    },
+    {
+      "indice": 25,
+      "archivo": "25_frozen_amarillo.webp",
+      "nombre": "Frozen Amarillo",
+      "descripcion": "Copa de frozen amarillo de textura granulada, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 900,
+      "alto_px": 1553
+    },
+    {
+      "indice": 26,
+      "archivo": "26_cafe.webp",
+      "nombre": "Café",
+      "descripcion": "Taza blanca de café oscuro sobre platillo blanco, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 1179,
+      "alto_px": 1108
+    },
+    {
+      "indice": 27,
+      "archivo": "27_infusion.webp",
+      "nombre": "Infusión",
+      "descripcion": "Taza blanca de infusión ámbar sobre platillo blanco, sin fondo.",
+      "formato": "webp",
+      "fondo": "transparente",
+      "ancho_px": 1358,
+      "alto_px": 1077
+    }
+  ]
+}

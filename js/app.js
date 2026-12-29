@@ -240,22 +240,29 @@
     if (hasVariants) {
       const variantsWrap = document.createElement("div");
       variantsWrap.className = "dish-variants";
+      variantsWrap.setAttribute("role", "group");
+      variantsWrap.setAttribute("aria-label", "Opciones de " + plato.nombre);
 
       plato.variantes.forEach(function (variant, idx) {
         const vBtn = document.createElement("button");
         vBtn.type = "button";
-        vBtn.className = "variant-btn" + (idx === 0 ? " is-selected" : "");
+        const isInitial = idx === 0;
+        vBtn.className = "variant-btn" + (isInitial ? " is-selected" : "");
+        vBtn.setAttribute("aria-pressed", isInitial ? "true" : "false");
         vBtn.textContent = variant.nombre;
         vBtn.addEventListener("click", function () {
           selectedVariant = variant;
           priceEl.textContent = formatPriceLabel(variant.precio);
           if (mediaImg && typeof variant.imagen === "string" && variant.imagen.trim() !== "") {
             mediaImg.src = variant.imagen.trim();
+            mediaImg.alt = plato.nombre + " – " + variant.nombre;
           }
           variantsWrap.querySelectorAll(".variant-btn").forEach(function (b) {
             b.classList.remove("is-selected");
+            b.setAttribute("aria-pressed", "false");
           });
           vBtn.classList.add("is-selected");
+          vBtn.setAttribute("aria-pressed", "true");
         });
         variantsWrap.appendChild(vBtn);
       });
