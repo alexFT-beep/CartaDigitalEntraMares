@@ -10,6 +10,7 @@
   <!-- Favicon circular transparente oficial de Entre Mares -->
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preload" as="image" href="assets/logo_entre_mares.webp" />
 
   <!-- Google Fonts: Dela Gothic One & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,9 +20,19 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261229f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230a" />
+  <noscript><style>#page-loader{display:none!important}</style></noscript>
 </head>
 <body class="is-ready">
+  <!-- Indicador ligero de carga inicial -->
+  <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Cargando carta">
+    <div class="page-loader-mark">
+      <span class="page-loader-ring" aria-hidden="true"></span>
+      <img src="assets/logo_entre_mares.webp" alt="" width="56" height="56" />
+    </div>
+    <span class="page-loader-label">Cargando carta…</span>
+  </div>
+
   <!-- CONTENIDO PRINCIPAL DE LA CARTA -->
   <div id="app-shell" class="app-shell" aria-hidden="false">
     <!-- Sección de inicio -->
@@ -41,10 +52,11 @@
     </header>
 
     <!-- Barra de categorías fija (sticky) -->
-    <nav class="categories-nav" aria-label="Categorías de la carta">
+    <nav id="categories-nav" class="categories-nav" aria-label="Categorías de la carta">
       <div id="categories-bar" class="categories-bar" role="tablist">
         <!-- Generado dinámicamente desde menu.js -->
       </div>
+      <div id="nav-progress" class="nav-progress" aria-hidden="true"></div>
     </nav>
 
     <!-- Catálogo de platos -->
@@ -340,8 +352,8 @@
     </div>
   </aside>
 
-  <script defer src="js/config.js?v=20261229f"></script>
-  <script defer src="js/menu.js?v=20261229f"></script>
-  <script defer src="js/app.js?v=20261229f"></script>
+  <script defer src="js/config.js?v=20261230a"></script>
+  <script defer src="js/menu.js?v=20261230a"></script>
+  <script defer src="js/app.js?v=20261230a"></script>
 </body>
 </html>

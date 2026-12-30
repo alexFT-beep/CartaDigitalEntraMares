@@ -7,9 +7,12 @@
 
   const state = {
     activeCategory: "all",
+    subFilters: {},
     modality: "delivery",
     cart: []
   };
+
+  let closeCartTimer = null;
 
   // Caché en memoria para precargar imágenes y lograr cambios de variante instantáneos
   const imageCache = new Map();
@@ -66,12 +69,16 @@
   // Referencias DOM
   const dom = {
     body: document.body,
+    pageLoader: document.getElementById("page-loader"),
     appShell: document.getElementById("app-shell"),
     floatingControls: document.getElementById("floating-controls"),
+    floatingLogo: document.getElementById("floating-logo"),
     floatingWhatsapp: document.getElementById("floating-whatsapp"),
     floatingCartBtn: document.getElementById("floating-cart-btn"),
     cartBadge: document.getElementById("cart-badge"),
+    categoriesNav: document.getElementById("categories-nav"),
     categoriesBar: document.getElementById("categories-bar"),
+    navProgress: document.getElementById("nav-progress"),
     menuCatalog: document.getElementById("menu-catalog"),
     socialLinks: document.getElementById("social-links"),
     footerInfo: document.getElementById("footer-info"),
@@ -207,38 +214,166 @@
   }
 
   /* ========================================================================
-     CATEGORÍAS Y CATÁLOGO DE LA CARTA
+     ANIMACIONES DE NAVEGACIÓN Y REPOSICIONAMIENTO DE SCROLL
      ======================================================================== */
+
+  function prefersReducedMotion() {
+    return (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function triggerNavProgress() {
+    if (!dom.navProgress) return;
+    dom.navProgress.classList.remove("is-running");
+    void dom.navProgress.offsetWidth;
+    dom.navProgress.classList.add("is-running");
+  }
+
+  function getStickyOffset() {
+    return dom.categoriesNav ? dom.categoriesNav.offsetHeight + 8 : 12;
+  }
+
+  function getElementScrollTarget(el) {
+    if (!el) return 0;
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - getStickyOffset()));
+  }
+
+  function scrollWindowTo(topPx) {
+    window.scrollTo({
+      top: Math.max(0, topPx),
+      behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+  }
+
+  function centerChipHorizontally(container, chip) {
+    if (!container || !chip) return;
+    const targetLeft =
+      chip.offsetLeft - container.clientWidth / 2 + chip.offsetWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+  }
+
+  function triggerCartBadgeBump() {
+    if (!dom.cartBadge || dom.cartBadge.hidden) return;
+    dom.cartBadge.classList.remove("is-bump");
+    void dom.cartBadge.offsetWidth;
+    dom.cartBadge.classList.add("is-bump");
+  }
+
+  /* ========================================================================
+     CATEGORÍAS, SUBFILTROS Y CATÁLOGO DE LA CARTA
+     ======================================================================== */
+
+  function getTotalCatalogCount() {
+    return MENU.reduce(function (acc, cat) {
+      return acc + (cat && Array.isArray(cat.platos) ? cat.platos.length : 0);
+    }, 0);
+  }
 
   function renderCategoriesBar() {
     dom.categoriesBar.innerHTML = "";
+    const frag = document.createDocumentFragment();
 
-    const allBtn = createCategoryChip("all", "Todo", state.activeCategory === "all");
-    dom.categoriesBar.appendChild(allBtn);
+    const allBtn = createCategoryChip(
+      "all",
+      "Todo",
+      getTotalCatalogCount(),
+      state.activeCategory === "all"
+    );
+    frag.appendChild(allBtn);
 
     MENU.forEach(function (category) {
       if (!category || !category.nombre) return;
       const catId = String(category.id || category.nombre);
-      const chip = createCategoryChip(catId, category.nombre, state.activeCategory === catId);
-      dom.categoriesBar.appendChild(chip);
+      const count = Array.isArray(category.platos) ? category.platos.length : 0;
+      const chip = createCategoryChip(
+        catId,
+        category.nombre,
+        count,
+        state.activeCategory === catId
+      );
+      frag.appendChild(chip);
     });
+
+    dom.categoriesBar.appendChild(frag);
+
+    const activeChip = dom.categoriesBar.querySelector(".category-chip.is-active");
+    if (activeChip) {
+      centerChipHorizontally(dom.categoriesBar, activeChip);
+    }
   }
 
-  function createCategoryChip(id, label, isActive) {
+  function createCategoryChip(id, label, count, isActive) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "category-chip" + (isActive ? " is-active" : "");
-    btn.textContent = label;
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", isActive ? "true" : "false");
 
+    const textSpan = document.createElement("span");
+    textSpan.textContent = label;
+    btn.appendChild(textSpan);
+
+    if (Number.isFinite(count) && count > 0) {
+      const countSpan = document.createElement("span");
+      countSpan.className = "chip-count";
+      countSpan.textContent = String(count);
+      btn.appendChild(countSpan);
+    }
+
     btn.addEventListener("click", function () {
-      state.activeCategory = id;
-      renderCategoriesBar();
-      renderCatalog();
+      const catalogStartBefore = getElementScrollTarget(dom.menuCatalog);
+      const wasScrolledDown = window.scrollY > catalogStartBefore + 6;
+      const categoryChanged = state.activeCategory !== id;
+
+      if (categoryChanged) {
+        state.activeCategory = id;
+        if (id !== "all") {
+          state.subFilters[id] = "all";
+        }
+        triggerNavProgress();
+        renderCategoriesBar();
+        renderCatalog();
+      }
+
+      if (wasScrolledDown) {
+        requestAnimationFrame(function () {
+          scrollWindowTo(getElementScrollTarget(dom.menuCatalog));
+        });
+      }
     });
 
     return btn;
+  }
+
+  function getFilteredPlatos(category, filterId) {
+    const list = Array.isArray(category.platos) ? category.platos : [];
+    if (!filterId || filterId === "all") return list;
+    return list.filter(function (plato) {
+      return plato && plato.subcategoria === filterId;
+    });
+  }
+
+  function populateSectionGrid(grid, countLabelEl, category, activeFilterId) {
+    grid.innerHTML = "";
+    const filtered = getFilteredPlatos(category, activeFilterId);
+    grid.dataset.count = String(filtered.length);
+
+    if (countLabelEl) {
+      countLabelEl.textContent =
+        filtered.length === 1 ? "1 opción" : filtered.length + " opciones";
+    }
+
+    const frag = document.createDocumentFragment();
+    filtered.forEach(function (plato, index) {
+      if (!plato || !plato.nombre) return;
+      frag.appendChild(createDishCard(plato, index));
+    });
+    grid.appendChild(frag);
   }
 
   function renderCatalog() {
@@ -274,38 +409,118 @@
             return String(cat.id || cat.nombre) === state.activeCategory;
           });
 
+    const catalogFrag = document.createDocumentFragment();
+
     categoriesToRender.forEach(function (category) {
+      const catId = String(category.id || category.nombre);
+      const activeSubFilter = state.subFilters[catId] || "all";
+
       const section = document.createElement("section");
       section.className = "category-section";
-      section.id = "cat-" + String(category.id || category.nombre).toLowerCase().replace(/\s+/g, "-");
+      section.id = "cat-" + catId.toLowerCase().replace(/\s+/g, "-");
+
+      const header = document.createElement("div");
+      header.className = "section-header";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "section-title-row";
 
       const heading = document.createElement("h2");
       heading.className = "category-heading";
       heading.textContent = category.nombre;
-      section.appendChild(heading);
+
+      const countLabel = document.createElement("span");
+      countLabel.className = "section-count-label";
+
+      titleRow.appendChild(heading);
+      titleRow.appendChild(countLabel);
+      header.appendChild(titleRow);
 
       const grid = document.createElement("div");
       grid.className = "dishes-grid";
-      grid.dataset.count = String(category.platos.length);
 
-      category.platos.forEach(function (plato) {
-        if (!plato || !plato.nombre) return;
-        grid.appendChild(createDishCard(plato));
-      });
+      if (Array.isArray(category.filtros) && category.filtros.length > 1) {
+        const subfiltersBar = document.createElement("div");
+        subfiltersBar.className = "section-subfilters";
+        subfiltersBar.setAttribute("role", "tablist");
+        subfiltersBar.setAttribute("aria-label", "Filtrar " + category.nombre);
 
+        category.filtros.forEach(function (filtro) {
+          if (!filtro || !filtro.id || !filtro.nombre) return;
+          const matchCount = getFilteredPlatos(category, filtro.id).length;
+          if (filtro.id !== "all" && matchCount === 0) return;
+
+          const pill = document.createElement("button");
+          pill.type = "button";
+          const isPillActive = activeSubFilter === filtro.id;
+          pill.className = "subfilter-pill" + (isPillActive ? " is-active" : "");
+          pill.dataset.filterId = filtro.id;
+          pill.setAttribute("role", "tab");
+          pill.setAttribute("aria-selected", isPillActive ? "true" : "false");
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = filtro.nombre;
+          pill.appendChild(nameSpan);
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "subfilter-count";
+          numSpan.textContent = "(" + matchCount + ")";
+          pill.appendChild(numSpan);
+
+          pill.addEventListener("click", function () {
+            const sectionStartBefore = getElementScrollTarget(section);
+            const wasBelowSectionTop = window.scrollY > sectionStartBefore + 12;
+
+            if (state.subFilters[catId] === filtro.id) {
+              if (wasBelowSectionTop) scrollWindowTo(sectionStartBefore);
+              return;
+            }
+
+            state.subFilters[catId] = filtro.id;
+            triggerNavProgress();
+
+            subfiltersBar.querySelectorAll(".subfilter-pill").forEach(function (p) {
+              const active = p.dataset.filterId === filtro.id;
+              p.classList.toggle("is-active", active);
+              p.setAttribute("aria-selected", active ? "true" : "false");
+            });
+
+            centerChipHorizontally(subfiltersBar, pill);
+            populateSectionGrid(grid, countLabel, category, filtro.id);
+
+            if (wasBelowSectionTop) {
+              requestAnimationFrame(function () {
+                scrollWindowTo(getElementScrollTarget(section));
+              });
+            }
+          });
+
+          subfiltersBar.appendChild(pill);
+        });
+
+        header.appendChild(subfiltersBar);
+      }
+
+      populateSectionGrid(grid, countLabel, category, activeSubFilter);
+
+      section.appendChild(header);
       section.appendChild(grid);
-      dom.menuCatalog.appendChild(section);
+      catalogFrag.appendChild(section);
     });
+
+    dom.menuCatalog.appendChild(catalogFrag);
   }
 
-  function createDishCard(plato) {
+  function createDishCard(plato, index) {
     const card = document.createElement("article");
     card.className = "dish-card";
+    card.style.setProperty("--stagger", Math.min(Number(index) || 0, 8) * 28 + "ms");
 
     // Espacio de imagen: vacío si no existe URL real
     const media = document.createElement("div");
     media.className = "dish-media";
     let mediaImg = null;
+    let switchTimer = null;
 
     const hasVariants = Array.isArray(plato.variantes) && plato.variantes.length > 0;
     let selectedVariant = hasVariants ? plato.variantes[0] : null;
@@ -315,12 +530,21 @@
       mediaImg.src = plato.imagen.trim();
       mediaImg.alt = plato.nombre;
       mediaImg.decoding = "async";
-      mediaImg.loading = hasVariants ? "eager" : "lazy";
+      mediaImg.loading = hasVariants || (Number(index) || 0) < 4 ? "eager" : "lazy";
 
       if (plato.imagenAjuste === "contain") {
         mediaImg.className = "is-contain";
       } else if (plato.imagenAjuste === "cover") {
         media.classList.add("is-cover");
+      }
+
+      if (!mediaImg.complete) {
+        media.classList.add("is-loading");
+        const clearLoading = function () {
+          media.classList.remove("is-loading");
+        };
+        mediaImg.addEventListener("load", clearLoading, { once: true });
+        mediaImg.addEventListener("error", clearLoading, { once: true });
       }
 
       media.appendChild(mediaImg);
@@ -387,7 +611,18 @@
       if (nextSrc) {
         preloadImage(nextSrc);
         if (mediaImg.getAttribute("src") !== nextSrc) {
+          if (switchTimer) window.clearTimeout(switchTimer);
+          mediaImg.classList.add("is-switching");
           mediaImg.src = nextSrc;
+          const finishSwitch = function () {
+            mediaImg.classList.remove("is-switching");
+          };
+          if (mediaImg.complete) {
+            switchTimer = window.setTimeout(finishSwitch, 75);
+          } else {
+            mediaImg.addEventListener("load", finishSwitch, { once: true });
+            switchTimer = window.setTimeout(finishSwitch, 180);
+          }
         }
         const labelParts = [plato.nombre];
         if (selectedVariant && selectedVariant.nombre) labelParts.push(selectedVariant.nombre);
@@ -520,8 +755,13 @@
     addBtn.type = "button";
     addBtn.className = "add-to-cart-btn";
 
-    addBtn.innerHTML =
+    const defaultBtnMarkup =
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Agregar</span>';
+    const addedBtnMarkup =
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Agregado</span>';
+
+    addBtn.innerHTML = defaultBtnMarkup;
+    let addedFeedbackTimer = null;
 
     addBtn.addEventListener("click", function () {
       const unitPrice = getCurrentUnitPrice();
@@ -538,6 +778,16 @@
         precio: unitPrice,
         imagen: getCurrentImageSrc()
       });
+
+      triggerCartBadgeBump();
+
+      if (addedFeedbackTimer) window.clearTimeout(addedFeedbackTimer);
+      addBtn.classList.add("is-added");
+      addBtn.innerHTML = addedBtnMarkup;
+      addedFeedbackTimer = window.setTimeout(function () {
+        addBtn.classList.remove("is-added");
+        addBtn.innerHTML = defaultBtnMarkup;
+      }, 650);
     });
 
     footer.appendChild(addBtn);
@@ -649,6 +899,7 @@
       emptyMsg.textContent = "Tu pedido está vacío. Agrega platos desde la carta.";
       dom.cartItemsList.appendChild(emptyMsg);
     } else {
+      const cartFrag = document.createDocumentFragment();
       state.cart.forEach(function (item) {
         const card = document.createElement("div");
         card.className = "cart-item-card";
@@ -752,8 +1003,9 @@
         card.appendChild(top);
         card.appendChild(bottom);
 
-        dom.cartItemsList.appendChild(card);
+        cartFrag.appendChild(card);
       });
+      dom.cartItemsList.appendChild(cartFrag);
     }
 
     const formattedSubtotal = formatCartTotalLabel(subtotal, hasPending);
@@ -796,19 +1048,36 @@
   }
 
   function openCart() {
+    if (closeCartTimer) {
+      window.clearTimeout(closeCartTimer);
+      closeCartTimer = null;
+    }
     dom.cartBackdrop.hidden = false;
     dom.cartDrawer.hidden = false;
     dom.body.classList.add("is-cart-open");
     dom.floatingCartBtn.setAttribute("aria-expanded", "true");
-    dom.cartCloseBtn.focus();
+
+    requestAnimationFrame(function () {
+      dom.cartBackdrop.classList.add("is-visible");
+      dom.cartDrawer.classList.add("is-visible");
+      dom.cartCloseBtn.focus();
+    });
   }
 
   function closeCart() {
-    dom.cartBackdrop.hidden = true;
-    dom.cartDrawer.hidden = true;
+    dom.cartBackdrop.classList.remove("is-visible");
+    dom.cartDrawer.classList.remove("is-visible");
     dom.body.classList.remove("is-cart-open");
     dom.floatingCartBtn.setAttribute("aria-expanded", "false");
     dom.floatingCartBtn.focus();
+
+    if (closeCartTimer) window.clearTimeout(closeCartTimer);
+    const delay = prefersReducedMotion() ? 0 : 280;
+    closeCartTimer = window.setTimeout(function () {
+      dom.cartBackdrop.hidden = true;
+      dom.cartDrawer.hidden = true;
+      closeCartTimer = null;
+    }, delay);
   }
 
   /* ========================================================================
@@ -1070,6 +1339,13 @@
      ======================================================================== */
 
   function bindEvents() {
+    if (dom.floatingLogo) {
+      dom.floatingLogo.addEventListener("click", function (event) {
+        event.preventDefault();
+        scrollWindowTo(0);
+      });
+    }
+
     dom.floatingCartBtn.addEventListener("click", openCart);
     dom.cartCloseBtn.addEventListener("click", closeCart);
     dom.cartBackdrop.addEventListener("click", closeCart);
@@ -1142,6 +1418,17 @@
 
     if (dom.appShell) dom.appShell.setAttribute("aria-hidden", "false");
     if (dom.floatingControls) dom.floatingControls.setAttribute("aria-hidden", "false");
+
+    if (dom.pageLoader) {
+      requestAnimationFrame(function () {
+        window.setTimeout(function () {
+          dom.pageLoader.classList.add("is-loaded");
+          window.setTimeout(function () {
+            dom.pageLoader.hidden = true;
+          }, 360);
+        }, 120);
+      });
+    }
   }
 
   if (document.readyState === "loading") {

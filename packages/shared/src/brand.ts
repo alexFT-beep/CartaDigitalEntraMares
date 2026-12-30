@@ -31,8 +31,7 @@ export const ENTRE_MARES_BRAND: BrandConfig = {
   name: "ENTRE MARES",
   subtitle: "Cevichería & Sushi Bar",
   panelTitle: "Panel Administrativo",
-  logoUrl:
-    "https://wdirdbryxwtbnprbrkvh.supabase.co/storage/v1/object/public/cartaEntreMares/logoEntremares.jpeg",
+  logoUrl: "/assets/logo_entre_mares.webp",
   palette: {
     petrol: "#022E3D",
     petrolDeep: "#01212c",

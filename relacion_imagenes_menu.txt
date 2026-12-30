@@ -1,203 +1,104 @@
-RELACIÓN COMPLETA DE IMÁGENES VISIBLES EN EL MENÚ – ENTRE MARES
-================================================================
+RELACIÓN OFICIAL DE IMÁGENES VISIBLES EN EL MENÚ – ENTRE MARES
+==============================================================
 
-RESUMEN DE AUDITORÍA (ÚNICAMENTE MENÚ – SIN LOGOS)
-----------------------------------------------------------------
-Acuerdo base incluido: 50 imágenes
-Total de tarjetas/productos en el menú: 87 (73 platos/porciones + 14 bebidas)
-Imágenes únicas visibles de platos/porciones: 101
-Imágenes únicas visibles de bebidas: 38
-TOTAL DE IMÁGENES ÚNICAS VISIBLES EN EL MENÚ: 139
-EXCEDENTE A COBRAR (sobre límite de 50, contando todas las variantes): +89 imágenes extra
-EXCEDENTE A COBRAR (sobre límite de 50, si se cuenta solo 1 por producto): +37 imágenes extra
+## CEVICHES Y MARINOS (19 productos)
+- Ceviche de pescado [ceviches]: assets/imagen_03_ceviche_de_pescado.webp, assets/ceviche_de_pescado_fuente.webp
+- Ceviche mixto [ceviches]: assets/ceviche_mixto_personal.webp, assets/ceviche_mixto_fuente.webp
+- Ceviche costa verde [ceviches]: assets/ceviche_costa_verde.webp, assets/ceviche_costa_verde_fuente.webp
+- Ceviche endiablado [ceviches]: assets/ceviche_endiablado_personal.webp, assets/ceviche_endiablado_fuente.webp
+- Ceviche de pulpo [ceviches]: assets/ceviche_de_pulpo_personal.webp, assets/ceviche_de_pulpo_leche_de_tigre.webp, assets/ceviche_de_pulpo_al_limon.webp
+- Ceviche de cangrejo [ceviches]: assets/ceviche_de_cangrejo.webp
+- Ceviche de cangrejo y pescado [ceviches]: assets/ceviche_de_cangrejo_y_pescado.webp
+- Leche de tigre [ceviches]: assets/imagen_09_leche_de_tigre.webp
+- Arroz con mariscos [arroces-mariscos]: assets/imagen_02_arroz_con_mariscos.webp, assets/arroz_con_mariscos_fuente.webp, assets/arroz_con_mariscos_cremoso.webp, assets/arroz_con_mariscos_cremoso_fuente.webp
+- Chaufa de mariscos [arroces-mariscos]: assets/chaufa_de_mariscos_personal.webp, assets/chaufa_de_mariscos_fuente.webp
+- Chaufa de calamar [arroces-mariscos]: assets/chaufa_de_calamar.webp
+- Chaufa de pescado [arroces-mariscos]: assets/chaufa_de_pescado_personal.webp, assets/chaufa_de_pescado_fuente.webp
+- Chaufa crujiente [arroces-mariscos]: assets/chaufa_crujiente.webp, assets/chaufa_crujiente_fuente.webp
+- Chicharrón mixto [chicharrones-pescado]: assets/imagen_11_chicharron_mixto.webp, assets/chicharron_mixto_fuente.webp
+- Chicharrón de pescado [chicharrones-pescado]: assets/chicharron_de_pescado.webp, assets/chicharron_de_pescado_fuente.webp
+- Chicharrón de pescado y calamar [chicharrones-pescado]: assets/chicharron_de_pescado_y_calamar.webp
+- Chicharrón de calamar [chicharrones-pescado]: assets/chicharron_de_calamar.webp
+- Filete de pescado frito [chicharrones-pescado]: assets/imagen_13_filete_de_pescado_frito.webp
+- Chilcano [chicharrones-pescado]: assets/imagen_04_chilcano.webp
 
-[CEVICHES] (8 tarjetas)
-----------------------------------------------------------------
-1. Ceviche de pescado
-   - Personal (S/ 40.00) -> assets/imagen_03_ceviche_de_pescado.webp
-   - Fuente (S/ 75.00) -> assets/ceviche_de_pescado_fuente.webp
-2. Ceviche mixto
-   - Personal (S/ 50.00) -> assets/ceviche_mixto_personal.webp
-   - Fuente (S/ 90.00) -> assets/ceviche_mixto_fuente.webp
-3. Ceviche costa verde
-   - Personal (S/ 45.00) -> assets/ceviche_costa_verde.webp
-   - Fuente (S/ 85.00) -> assets/ceviche_costa_verde_fuente.webp
-4. Ceviche endiablado
-   - Personal (S/ 45.00) -> assets/ceviche_endiablado_personal.webp
-   - Fuente (S/ 85.00) -> assets/ceviche_endiablado_fuente.webp
-5. Ceviche de pulpo
-   - Crema de rocoto (S/ 50.00) -> assets/ceviche_de_pulpo_personal.webp
-   - Leche de tigre (S/ 50.00) -> assets/ceviche_de_pulpo_leche_de_tigre.webp
-   - Al limón (S/ 50.00) -> assets/ceviche_de_pulpo_al_limon.webp
-6. Ceviche de cangrejo (S/ 55.00) -> assets/ceviche_de_cangrejo.webp
-7. Ceviche de cangrejo y pescado (S/ 55.00) -> assets/ceviche_de_cangrejo_y_pescado.webp
-8. Leche de tigre (S/ 22.00) -> assets/imagen_09_leche_de_tigre.webp
+## COMBOS Y ESPECIALES (28 productos)
+- Dúo marino [duos-trios]: assets/duo_marino.webp, assets/duo_marino_cangrejo.webp
+- Dúo carretillero [duos-trios]: assets/duo_carretillero.webp
+- Trío marino [duos-trios]: assets/trio_marino.webp, assets/trio_marino_cremoso.webp, assets/trio_marino_cangrejo.webp, assets/trio_marino_cremoso_cangrejo.webp
+- Trío carretillero [duos-trios]: assets/trio_carretillero.webp, assets/trio_carretillero_cangrejo.webp
+- Combinado [duos-trios]: assets/combinado.webp, assets/combinado_personal.webp
+- Sanguchito furai [mariscos-pastas]: assets/imagen_01_sanguchito_furai.webp, assets/sanguchito_furai_salmon.webp
+- Spaghetti frutos del mar [mariscos-pastas]: assets/imagen_05_spaghetti_frutos_del_mar.webp
+- Finger fried [mariscos-pastas]: assets/imagen_12_finger_fried.webp
+- Tallarín saltado de pescado [mariscos-pastas]: assets/tallarin_saltado_de_pescado.webp, assets/tallarin_saltado_de_pescado_40.webp
+- Saltado de carne (Lomo fino) [carnes-pollo]: assets/saltado_de_carne_lomo_fino.webp
+- Tallarín saltado de carne (Lomo fino) [carnes-pollo]: assets/tallarin_saltado_de_carne_lomo_fino.webp
+- Chaufa de carne (Lomo fino) [carnes-pollo]: assets/chaufa_de_carne_lomo_fino.webp
+- Saltado de pollo [carnes-pollo]: assets/saltado_de_pollo.webp
+- Tallarín saltado de pollo [carnes-pollo]: assets/tallarin_saltado_de_pollo.webp
+- Chaufa de pollo [carnes-pollo]: assets/chaufa_de_pollo.webp
+- Milanesa de pollo [carnes-pollo]: assets/milanesa_de_pollo.webp
+- Pollo frito [carnes-pollo]: assets/pollo_frito.webp
+- Pollo a la plancha [carnes-pollo]: assets/pollo_a_la_plancha.webp
+- Mostrito [carnes-pollo]: assets/imagen_14_mostrito.webp
+- Chicharrón de pollo [carnes-pollo]: assets/chicharron_de_pollo.webp, assets/chicharron_de_pollo_entera.webp
+- Trozos de pollo frito [carnes-pollo]: assets/trozos_de_pollo_frito.webp, assets/trozos_de_pollo_frito_acevichado.webp, assets/trozos_de_pollo_frito_maracuya.webp, assets/trozos_de_pollo_frito_1_bbq.webp, assets/trozos_de_pollo_frito_1_acevichado.webp, assets/trozos_de_pollo_frito_1_maracuya.webp
+- Porción de papa frita [porciones]: assets/porcion_de_papa_frita.webp
+- Porción de yuca [porciones]: assets/porcion_de_yuca.webp
+- Porción de arroz blanco [porciones]: assets/porcion_de_arroz_blanco.webp
+- Porción de choclo [porciones]: assets/porcion_de_choclo.webp
+- Porción de camote [porciones]: assets/porcion_de_camote.webp
+- Porción de chifle [porciones]: assets/porcion_de_chifle.webp
+- Cangrejo agregado [porciones]: assets/cangrejo_agregado.webp
 
-[MARINOS] (11 tarjetas)
-----------------------------------------------------------------
-9. Arroz con mariscos
-   - Graneado · Personal (S/ 40.00) -> assets/imagen_02_arroz_con_mariscos.webp
-   - Graneado · Fuente (S/ 80.00) -> assets/arroz_con_mariscos_fuente.webp
-   - Cremoso · Personal (S/ 45.00) -> assets/arroz_con_mariscos_cremoso.webp
-   - Cremoso · Fuente (S/ 90.00) -> assets/arroz_con_mariscos_cremoso_fuente.webp
-10. Chaufa de mariscos
-   - Personal (S/ 45.00) -> assets/chaufa_de_mariscos_personal.webp
-   - Fuente (S/ 90.00) -> assets/chaufa_de_mariscos_fuente.webp
-11. Chaufa de calamar (S/ 55.00) -> assets/chaufa_de_calamar.webp
-12. Chaufa de pescado
-   - Personal (S/ 40.00) -> assets/chaufa_de_pescado_personal.webp
-   - Fuente (S/ 85.00) -> assets/chaufa_de_pescado_fuente.webp
-13. Chaufa crujiente
-   - Personal (S/ 45.00) -> assets/chaufa_crujiente.webp
-   - Fuente (S/ 90.00) -> assets/chaufa_crujiente_fuente.webp
-14. Chicharrón mixto
-   - Personal (S/ 50.00) -> assets/imagen_11_chicharron_mixto.webp
-   - Fuente (S/ 90.00) -> assets/chicharron_mixto_fuente.webp
-15. Chicharrón de pescado
-   - Personal (S/ 45.00) -> assets/chicharron_de_pescado.webp
-   - Fuente (S/ 80.00) -> assets/chicharron_de_pescado_fuente.webp
-16. Chicharrón de pescado y calamar (S/ 55.00) -> assets/chicharron_de_pescado_y_calamar.webp
-17. Chicharrón de calamar (S/ 55.00) -> assets/chicharron_de_calamar.webp
-18. Filete de pescado frito (S/ 35.00) -> assets/imagen_13_filete_de_pescado_frito.webp
-19. Chilcano (S/ 13.00) -> assets/imagen_04_chilcano.webp
+## MAKIS (26 productos)
+- Acevichado maki [clasicos]: assets/imagen_15_acevichado_maki.webp
+- Green maki [clasicos]: assets/green_maki.webp
+- Kaioken maki [clasicos]: assets/kaioken_maki.webp
+- Niko maki [clasicos]: assets/niko_maki.webp
+- Tartare maki [clasicos]: assets/tartare_maki.webp
+- Edo acevichado [clasicos]: assets/edo_acevichado.webp
+- Kioto maki [clasicos]: assets/kioto_maki.webp
+- Chicken maki [clasicos]: assets/chicken_maki.webp
+- Olivo maki [clasicos]: assets/olivo_maki.webp
+- Golf maki [clasicos]: assets/golf_maki.webp
+- Dragon maki [clasicos]: assets/dragon_maki.webp
+- Kaiosama maki [flameados]: assets/kaiosama_maki.webp
+- Pizza maki [flameados]: assets/pizza_maki.webp
+- Volcán maki [flameados]: assets/volcan_maki.webp
+- Sakura maki [flameados]: assets/imagen_06_sakura_maki.webp
+- Yuno maki [flameados]: assets/yuno_maki.webp
+- California maki [flameados]: assets/imagen_16_california_maki.webp
+- Parrillero maki [flameados]: assets/parrillero_maki.webp
+- Griller maki [flameados]: assets/griller_maki.webp
+- Pesto maki [flameados]: assets/pesto_maki.webp
+- Charapita maki [flameados]: assets/charapita_maki.webp
+- Chimbotero maki [flameados]: assets/chimbotero_maki.webp
+- Lomo maki [flameados]: assets/lomo_maki.webp
+- Saiyajin maki [fritos]: assets/imagen_07_saiyajin_maki.webp
+- Furai maki [fritos]: assets/imagen_17_furai_maki.webp
+- Mexicano maki [fritos]: assets/mexicano_maki.webp
 
-[DÚOS Y TRÍOS] (5 tarjetas)
-----------------------------------------------------------------
-20. Dúo marino
-   - Dúo marino (S/ 45.00) -> assets/duo_marino.webp
-   - Con cangrejo (+S/7) (S/ 52.00) -> assets/duo_marino_cangrejo.webp
-21. Dúo carretillero (S/ 40.00) -> assets/duo_carretillero.webp
-22. Trío marino
-   - Trío marino (S/ 60.00) -> assets/trio_marino.webp
-   - Con arroz cremoso (S/ 63.00) -> assets/trio_marino_cremoso.webp
-   - Con cangrejo (+S/7) (S/ 67.00) -> assets/trio_marino_cangrejo.webp
-   - Cremoso + cangrejo (S/ 70.00) -> assets/trio_marino_cremoso_cangrejo.webp
-23. Trío carretillero
-   - Trío carretillero (S/ 50.00) -> assets/trio_carretillero.webp
-   - Con cangrejo (+S/7) (S/ 57.00) -> assets/trio_carretillero_cangrejo.webp
-24. Combinado
-   - Clásico (S/ 12.00) -> assets/combinado.webp
-   - Personal (S/ 15.00) -> assets/combinado_personal.webp
+## BEBIDAS (14 productos)
+- Pisco Sour [cocteles]: assets/08_pisco_sour.webp, assets/09_maracuya_sour.webp
+- Mojito [cocteles]: assets/11_mojito_clasico.webp, assets/mojito_maracuya.webp, assets/mojito_fresa.webp, assets/mojito_carambola.webp, assets/mojito_mango.webp
+- Chilcano [cocteles]: assets/16_chilcano_clasico.webp, assets/chilcano_maracuya.webp, assets/chilcano_fresa.webp, assets/chilcano_carambola.webp, assets/chilcano_mango.webp
+- Jarra de Sangría [cocteles]: assets/20_sangria_jarra_y_copas.webp
+- Frozen [frozen]: assets/frozen_maracuya_liquido.webp, assets/21_frozen_de_maracuya.webp, assets/frozen_limon_liquido.webp, assets/frozen_limon_cremolada.webp, assets/23_jugo_de_mango.webp, assets/frozen_mango_cremolada.webp, assets/frozen_fresa_liquido.webp, assets/24_frozen_de_fresa.webp, assets/frozen_carambola_liquido.webp, assets/25_frozen_amarillo.webp, assets/28_frozen_Cura_Todo.webp, assets/frozen_cura_todo_cremolada.webp
+- Agua Mineral [gaseosas-agua]: assets/01_agua_san_mateo.webp
+- Inca Kola [gaseosas-agua]: assets/02_inca_kola.webp, assets/inca_kola_1l.webp, assets/inca_kola_15l.webp
+- Coca Cola [gaseosas-agua]: assets/coca_cola_600ml.webp, assets/coca_cola_1l.webp, assets/03_coca_cola.webp
+- Pilsen Callao [cervezas]: assets/04_cerveza_pilsen_callao.webp
+- Cusqueña Dorada [cervezas]: assets/05_cerveza_cusquena_dorada.webp
+- Cusqueña de Trigo [cervezas]: assets/06_cerveza_cusquena_trigo.webp
+- Cusqueña Negra [cervezas]: assets/07_cerveza_cusquena_negra.webp
+- Café [calientes]: assets/26_cafe.webp
+- Infusiones [calientes]: assets/27_infusion.webp
 
-[ESPECIALES] (16 tarjetas)
-----------------------------------------------------------------
-25. Sanguchito furai
-   - De pollo (S/ 45.00) -> assets/imagen_01_sanguchito_furai.webp
-   - De salmón (S/ 50.00) -> assets/sanguchito_furai_salmon.webp
-26. Spaghetti frutos del mar (S/ 45.00) -> assets/imagen_05_spaghetti_frutos_del_mar.webp
-27. Finger fried (S/ 45.00) -> assets/imagen_12_finger_fried.webp
-28. Tallarín saltado de pescado
-   - Presentación S/ 35 (S/ 35.00) -> assets/tallarin_saltado_de_pescado.webp
-   - Presentación S/ 40 (S/ 40.00) -> assets/tallarin_saltado_de_pescado_40.webp
-29. Saltado de carne (Lomo fino) (S/ 45.00) -> assets/saltado_de_carne_lomo_fino.webp
-30. Tallarín saltado de carne (Lomo fino) (S/ 45.00) -> assets/tallarin_saltado_de_carne_lomo_fino.webp
-31. Chaufa de carne (Lomo fino) (S/ 45.00) -> assets/chaufa_de_carne_lomo_fino.webp
-32. Saltado de pollo (S/ 27.00) -> assets/saltado_de_pollo.webp
-33. Tallarín saltado de pollo (S/ 27.00) -> assets/tallarin_saltado_de_pollo.webp
-34. Chaufa de pollo (S/ 27.00) -> assets/chaufa_de_pollo.webp
-35. Milanesa de pollo (S/ 30.00) -> assets/milanesa_de_pollo.webp
-36. Pollo frito (S/ 27.00) -> assets/pollo_frito.webp
-37. Pollo a la plancha (S/ 26.00) -> assets/pollo_a_la_plancha.webp
-38. Mostrito (S/ 27.00) -> assets/imagen_14_mostrito.webp
-39. Chicharrón de pollo
-   - 1/2 Porción (S/ 23.00) -> assets/chicharron_de_pollo.webp
-   - 1 Porción (S/ 38.00) -> assets/chicharron_de_pollo_entera.webp
-40. Trozos de pollo frito
-   - ½ · BBQ (S/ 23.00) -> assets/trozos_de_pollo_frito.webp
-   - ½ · Acevichado (S/ 23.00) -> assets/trozos_de_pollo_frito_acevichado.webp
-   - ½ · Maracuyá (S/ 23.00) -> assets/trozos_de_pollo_frito_maracuya.webp
-   - 1 · BBQ (S/ 38.00) -> assets/trozos_de_pollo_frito_1_bbq.webp
-   - 1 · Acevichado (S/ 38.00) -> assets/trozos_de_pollo_frito_1_acevichado.webp
-   - 1 · Maracuyá (S/ 38.00) -> assets/trozos_de_pollo_frito_1_maracuya.webp
-
-[PORCIONES] (7 tarjetas)
-----------------------------------------------------------------
-41. Porción de papa frita (S/ 9.00) -> assets/porcion_de_papa_frita.webp
-42. Porción de yuca (S/ 9.00) -> assets/porcion_de_yuca.webp
-43. Porción de arroz blanco (S/ 8.00) -> assets/porcion_de_arroz_blanco.webp
-44. Porción de choclo (S/ 8.00) -> assets/porcion_de_choclo.webp
-45. Porción de camote (S/ 8.00) -> assets/porcion_de_camote.webp
-46. Porción de chifle (S/ 8.00) -> assets/porcion_de_chifle.webp
-47. Cangrejo agregado (S/ 7.00) -> assets/cangrejo_agregado.webp
-
-[MAKIS] (26 tarjetas)
-----------------------------------------------------------------
-48. Acevichado maki (S/ 29.00) -> assets/imagen_15_acevichado_maki.webp
-49. Green maki (S/ 29.00) -> assets/green_maki.webp
-50. Kaioken maki (S/ 29.00) -> assets/kaioken_maki.webp
-51. Niko maki (S/ 29.00) -> assets/niko_maki.webp
-52. Tartare maki (S/ 29.00) -> assets/tartare_maki.webp
-53. Edo acevichado (S/ 30.00) -> assets/edo_acevichado.webp
-54. Kioto maki (S/ 29.00) -> assets/kioto_maki.webp
-55. Chicken maki (S/ 29.00) -> assets/chicken_maki.webp
-56. Olivo maki (S/ 29.00) -> assets/olivo_maki.webp
-57. Golf maki (S/ 29.00) -> assets/golf_maki.webp
-58. Dragon maki (S/ 29.00) -> assets/dragon_maki.webp
-59. Kaiosama maki (S/ 30.00) -> assets/kaiosama_maki.webp
-60. Pizza maki (S/ 30.00) -> assets/pizza_maki.webp
-61. Volcán maki (S/ 30.00) -> assets/volcan_maki.webp
-62. Sakura maki (S/ 30.00) -> assets/imagen_06_sakura_maki.webp
-63. Yuno maki (S/ 30.00) -> assets/yuno_maki.webp
-64. California maki (S/ 30.00) -> assets/imagen_16_california_maki.webp
-65. Parrillero maki (S/ 30.00) -> assets/parrillero_maki.webp
-66. Griller maki (S/ 30.00) -> assets/griller_maki.webp
-67. Pesto maki (S/ 30.00) -> assets/pesto_maki.webp
-68. Charapita maki (S/ 31.00) -> assets/charapita_maki.webp
-69. Chimbotero maki (S/ 30.00) -> assets/chimbotero_maki.webp
-70. Lomo maki (S/ 30.00) -> assets/lomo_maki.webp
-71. Saiyajin maki (S/ 33.00) -> assets/imagen_07_saiyajin_maki.webp
-72. Furai maki (S/ 32.00) -> assets/imagen_17_furai_maki.webp
-73. Mexicano maki (S/ 31.00) -> assets/mexicano_maki.webp
-
-[BEBIDAS] (11 tarjetas)
-----------------------------------------------------------------
-74. Agua Mineral (S/ 4.00) -> assets/01_agua_san_mateo.webp
-75. Inca Kola
-   - 600 ml (S/ 6.00) -> assets/02_inca_kola.webp
-   - 1 L (S/ 10.00) -> assets/inca_kola_1l.webp
-   - 1.5 L (S/ 13.00) -> assets/inca_kola_15l.webp
-76. Coca Cola
-   - 600 ml (S/ 6.00) -> assets/coca_cola_600ml.webp
-   - 1 L (S/ 10.00) -> assets/coca_cola_1l.webp
-   - 1.5 L (S/ 13.00) -> assets/03_coca_cola.webp
-77. Pilsen Callao (S/ 10.00) -> assets/04_cerveza_pilsen_callao.webp
-78. Cusqueña Dorada (S/ 12.00) -> assets/05_cerveza_cusquena_dorada.webp
-79. Cusqueña de Trigo (S/ 12.00) -> assets/06_cerveza_cusquena_trigo.webp
-80. Cusqueña Negra (S/ 12.00) -> assets/07_cerveza_cusquena_negra.webp
-81. Pisco Sour
-   - Limón (S/ 18.00) -> assets/08_pisco_sour.webp
-   - Maracuyá (S/ 18.00) -> assets/09_maracuya_sour.webp
-82. Mojito
-   - Clásico / Limón (S/ 18.00) -> assets_bebidas/11_mojito_clasico.webp
-   - Maracuyá (S/ 18.00) -> assets_bebidas/mojito_maracuya.webp
-   - Fresa (S/ 18.00) -> assets_bebidas/mojito_fresa.webp
-   - Carambola (S/ 18.00) -> assets_bebidas/mojito_carambola.webp
-   - Mango (S/ 18.00) -> assets_bebidas/mojito_mango.webp
-83. Chilcano
-   - Clásico / Limón (S/ 18.00) -> assets_bebidas/16_chilcano_clasico.webp
-   - Maracuyá (S/ 18.00) -> assets_bebidas/chilcano_maracuya.webp
-   - Fresa (S/ 18.00) -> assets_bebidas/chilcano_fresa.webp
-   - Carambola (S/ 18.00) -> assets_bebidas/chilcano_carambola.webp
-   - Mango (S/ 18.00) -> assets_bebidas/chilcano_mango.webp
-84. Jarra de Sangría (S/ 30.00) -> assets_bebidas/20_sangria_jarra_y_copas.webp
-
-[FROZEN] (1 tarjetas)
-----------------------------------------------------------------
-85. Frozen
-   - Maracuyá · Líquido (S/ 20.00) -> assets_bebidas/frozen_maracuya_liquido.webp
-   - Maracuyá · Cremolada (S/ 24.00) -> assets_bebidas/21_frozen_de_maracuya.webp
-   - Limón · Líquido (S/ 20.00) -> assets_bebidas/frozen_limon_liquido.webp
-   - Limón · Cremolada (S/ 24.00) -> assets_bebidas/frozen_limon_cremolada.webp
-   - Mango · Líquido (S/ 20.00) -> assets_bebidas/23_jugo_de_mango.webp
-   - Mango · Cremolada (S/ 24.00) -> assets_bebidas/frozen_mango_cremolada.webp
-   - Fresa · Líquido (S/ 20.00) -> assets_bebidas/frozen_fresa_liquido.webp
-   - Fresa · Cremolada (S/ 24.00) -> assets_bebidas/24_frozen_de_fresa.webp
-   - Carambola · Líquido (S/ 20.00) -> assets_bebidas/frozen_carambola_liquido.webp
-   - Carambola · Cremolada (S/ 24.00) -> assets_bebidas/25_frozen_amarillo.webp
-   - Cura Todo · Líquido (S/ 20.00) -> assets_bebidas/28_frozen_Cura_Todo.webp
-   - Cura Todo · Cremolada (S/ 24.00) -> assets_bebidas/frozen_cura_todo_cremolada.webp
-
-[BEBIDAS CALIENTES] (2 tarjetas)
-----------------------------------------------------------------
-86. Café (S/ 5.00) -> assets_bebidas/26_cafe.webp
-87. Infusiones (S/ 5.00) -> assets_bebidas/27_infusion.webp
+==============================================================
+Total de secciones principales: 4
+Total de productos en carta: 87
+Total de imágenes únicas en el menú (sin logos): 139
+Base acordada: 50 imágenes | Excedente en menú: +89 imágenes
+Archivos faltantes: 0 | Archivos huérfanos: 0
