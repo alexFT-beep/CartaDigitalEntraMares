@@ -1,12 +1,15 @@
 RELACIÓN COMPLETA DE IMÁGENES VISIBLES EN EL MENÚ – ENTRE MARES
 ================================================================
 
-RESUMEN DE CONTEO (ÚNICAMENTE MENÚ)
+RESUMEN DE AUDITORÍA (ÚNICAMENTE MENÚ – SIN LOGOS)
 ----------------------------------------------------------------
-Total de tarjetas en la carta: 87 (73 platos/porciones + 14 bebidas)
-Imágenes visibles de platos/porciones (únicas): 101
-Imágenes visibles de bebidas (únicas): 38
+Acuerdo base incluido: 50 imágenes
+Total de tarjetas/productos en el menú: 87 (73 platos/porciones + 14 bebidas)
+Imágenes únicas visibles de platos/porciones: 101
+Imágenes únicas visibles de bebidas: 38
 TOTAL DE IMÁGENES ÚNICAS VISIBLES EN EL MENÚ: 139
+EXCEDENTE A COBRAR (sobre límite de 50, contando todas las variantes): +89 imágenes extra
+EXCEDENTE A COBRAR (sobre límite de 50, si se cuenta solo 1 por producto): +37 imágenes extra
 
 [CEVICHES] (8 tarjetas)
 ----------------------------------------------------------------
@@ -14,16 +17,16 @@ TOTAL DE IMÁGENES ÚNICAS VISIBLES EN EL MENÚ: 139
    - Personal (S/ 40.00) -> assets/imagen_03_ceviche_de_pescado.webp
    - Fuente (S/ 75.00) -> assets/ceviche_de_pescado_fuente.webp
 2. Ceviche mixto
-   - Personal (S/ 50.00) -> assets/ceviche_mixto.webp
+   - Personal (S/ 50.00) -> assets/ceviche_mixto_personal.webp
    - Fuente (S/ 90.00) -> assets/ceviche_mixto_fuente.webp
 3. Ceviche costa verde
    - Personal (S/ 45.00) -> assets/ceviche_costa_verde.webp
    - Fuente (S/ 85.00) -> assets/ceviche_costa_verde_fuente.webp
 4. Ceviche endiablado
-   - Personal (S/ 45.00) -> assets/imagen_08_ceviche_endiablado.webp
+   - Personal (S/ 45.00) -> assets/ceviche_endiablado_personal.webp
    - Fuente (S/ 85.00) -> assets/ceviche_endiablado_fuente.webp
 5. Ceviche de pulpo
-   - Crema de rocoto (S/ 50.00) -> assets/ceviche_de_pulpo.webp
+   - Crema de rocoto (S/ 50.00) -> assets/ceviche_de_pulpo_personal.webp
    - Leche de tigre (S/ 50.00) -> assets/ceviche_de_pulpo_leche_de_tigre.webp
    - Al limón (S/ 50.00) -> assets/ceviche_de_pulpo_al_limon.webp
 6. Ceviche de cangrejo (S/ 55.00) -> assets/ceviche_de_cangrejo.webp
@@ -38,7 +41,7 @@ TOTAL DE IMÁGENES ÚNICAS VISIBLES EN EL MENÚ: 139
    - Cremoso · Personal (S/ 45.00) -> assets/arroz_con_mariscos_cremoso.webp
    - Cremoso · Fuente (S/ 90.00) -> assets/arroz_con_mariscos_cremoso_fuente.webp
 10. Chaufa de mariscos
-   - Personal (S/ 45.00) -> assets/imagen_10_chaufa_de_mariscos.webp
+   - Personal (S/ 45.00) -> assets/chaufa_de_mariscos_personal.webp
    - Fuente (S/ 90.00) -> assets/chaufa_de_mariscos_fuente.webp
 11. Chaufa de calamar (S/ 55.00) -> assets/chaufa_de_calamar.webp
 12. Chaufa de pescado
@@ -178,7 +181,7 @@ TOTAL DE IMÁGENES ÚNICAS VISIBLES EN EL MENÚ: 139
    - Mango (S/ 18.00) -> assets_bebidas/chilcano_mango.webp
 84. Jarra de Sangría (S/ 30.00) -> assets_bebidas/20_sangria_jarra_y_copas.webp
 
-[FROZEN — LÍQUIDOS O CREMOLADAS (+S/4)] (1 tarjetas)
+[FROZEN] (1 tarjetas)
 ----------------------------------------------------------------
 85. Frozen
    - Maracuyá · Líquido (S/ 20.00) -> assets_bebidas/frozen_maracuya_liquido.webp

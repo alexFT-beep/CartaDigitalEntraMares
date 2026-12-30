@@ -29,12 +29,12 @@ window.ENTRE_MARES_MENU = [
         "id": "ceviche-mixto",
         "nombre": "Ceviche mixto",
         "descripcion": "Combinación fresca de pescado, langostinos, pulpo y calamar con camote, choclo y cancha crocante.",
-        "imagen": "assets/ceviche_mixto.webp",
+        "imagen": "assets/ceviche_mixto_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 50,
-            "imagen": "assets/ceviche_mixto.webp"
+            "imagen": "assets/ceviche_mixto_personal.webp"
           },
           {
             "nombre": "Fuente",
@@ -65,12 +65,12 @@ window.ENTRE_MARES_MENU = [
         "id": "ceviche-endiablado",
         "nombre": "Ceviche endiablado",
         "descripcion": "Ceviche de pescado con crema de rocoto y ají limo.",
-        "imagen": "assets/imagen_08_ceviche_endiablado.webp",
+        "imagen": "assets/ceviche_endiablado_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 45,
-            "imagen": "assets/imagen_08_ceviche_endiablado.webp"
+            "imagen": "assets/ceviche_endiablado_personal.webp"
           },
           {
             "nombre": "Fuente",
@@ -83,12 +83,12 @@ window.ENTRE_MARES_MENU = [
         "id": "ceviche-de-pulpo",
         "nombre": "Ceviche de pulpo",
         "descripcion": "Tiernas láminas de pulpo preparadas al estilo de tu elección: crema de rocoto, leche de tigre o al limón.",
-        "imagen": "assets/ceviche_de_pulpo.webp",
+        "imagen": "assets/ceviche_de_pulpo_personal.webp",
         "variantes": [
           {
             "nombre": "Crema de rocoto",
             "precio": 50,
-            "imagen": "assets/ceviche_de_pulpo.webp"
+            "imagen": "assets/ceviche_de_pulpo_personal.webp"
           },
           {
             "nombre": "Leche de tigre",
@@ -161,12 +161,12 @@ window.ENTRE_MARES_MENU = [
         "id": "chaufa-de-mariscos",
         "nombre": "Chaufa de mariscos",
         "descripcion": "Arroz chaufa salteado al wok con mixtura de mariscos frescos y aroma oriental ahumado.",
-        "imagen": "assets/imagen_10_chaufa_de_mariscos.webp",
+        "imagen": "assets/chaufa_de_mariscos_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 45,
-            "imagen": "assets/imagen_10_chaufa_de_mariscos.webp"
+            "imagen": "assets/chaufa_de_mariscos_personal.webp"
           },
           {
             "nombre": "Fuente",
