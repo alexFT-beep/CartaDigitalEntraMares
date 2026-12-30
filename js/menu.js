@@ -248,12 +248,12 @@ window.ENTRE_MARES_MENU = [
         "id": "chicharron-mixto",
         "nombre": "Chicharrón mixto",
         "descripcion": "Langostino, concha abanico y pota.",
-        "imagen": "assets/imagen_11_chicharron_mixto.webp",
+        "imagen": "assets/chicharron_mixto_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 50,
-            "imagen": "assets/imagen_11_chicharron_mixto.webp"
+            "imagen": "assets/chicharron_mixto_personal.webp"
           },
           {
             "nombre": "Fuente",
@@ -267,12 +267,12 @@ window.ENTRE_MARES_MENU = [
         "id": "chicharron-de-pescado",
         "nombre": "Chicharrón de pescado",
         "descripcion": "Trozos dorados y crocantes de pescado acompañados de yuca frita, salsa criolla, limón y tártara.",
-        "imagen": "assets/chicharron_de_pescado.webp",
+        "imagen": "assets/chicharron_de_pescado_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 45,
-            "imagen": "assets/chicharron_de_pescado.webp"
+            "imagen": "assets/chicharron_de_pescado_personal.webp"
           },
           {
             "nombre": "Fuente",
