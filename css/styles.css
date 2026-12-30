@@ -1211,12 +1211,40 @@ body.is-cart-open .fab-whatsapp {
 
 .cart-item-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 11px;
+}
+
+.cart-item-thumb {
+  width: 56px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(35, 159, 222, 0.24) 0%,
+    rgba(1, 24, 34, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  overflow: hidden;
+}
+
+.cart-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
 }
 
 .cart-item-info {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1237,6 +1265,7 @@ body.is-cart-open .fab-whatsapp {
 .cart-item-remove {
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   padding: 0;
   border-radius: 8px;
   border: none;

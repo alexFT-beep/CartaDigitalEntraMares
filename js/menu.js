@@ -186,12 +186,12 @@ window.ENTRE_MARES_MENU = [
         "id": "chaufa-de-pescado",
         "nombre": "Chaufa de pescado",
         "descripcion": "Arroz chaufa salteado al wok con trozos dorados de pescado frito, huevo y cebolla china.",
-        "imagen": "assets/chaufa_de_pescado.webp",
+        "imagen": "assets/chaufa_de_pescado_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 40,
-            "imagen": "assets/chaufa_de_pescado.webp"
+            "imagen": "assets/chaufa_de_pescado_personal.webp"
           },
           {
             "nombre": "Fuente",

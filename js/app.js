@@ -139,21 +139,68 @@
     }
   }
 
+  function resolveCartImageFromKey(key) {
+    if (typeof key !== "string") return "";
+    const parts = key.split("::");
+    const platoKey = parts[0] || "";
+    const varName = parts[1] || "";
+    const presName = parts[2] || "";
+    const isCrem = presName.toLowerCase().includes("cremolada");
+
+    for (let i = 0; i < MENU.length; i++) {
+      const cat = MENU[i];
+      if (!cat || !Array.isArray(cat.platos)) continue;
+      for (let j = 0; j < cat.platos.length; j++) {
+        const p = cat.platos[j];
+        if (!p) continue;
+        if (String(p.id || p.nombre) !== platoKey) continue;
+        if (varName && Array.isArray(p.variantes)) {
+          const v = p.variantes.find(function (opt) {
+            return opt && String(opt.nombre) === varName;
+          });
+          if (v) {
+            if (isCrem && typeof v.imagenCremolada === "string" && v.imagenCremolada.trim() !== "") {
+              return v.imagenCremolada.trim();
+            }
+            if (typeof v.imagen === "string" && v.imagen.trim() !== "") {
+              return v.imagen.trim();
+            }
+          }
+        }
+        return typeof p.imagen === "string" ? p.imagen.trim() : "";
+      }
+    }
+    return "";
+  }
+
   function loadCart() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(
-        (item) =>
-          item &&
-          typeof item.key === "string" &&
-          typeof item.nombre === "string" &&
-          (item.precio === null || Number.isFinite(Number(item.precio))) &&
-          Number.isInteger(item.cantidad) &&
-          item.cantidad > 0
-      );
+      return parsed
+        .filter(
+          (item) =>
+            item &&
+            typeof item.key === "string" &&
+            typeof item.nombre === "string" &&
+            (item.precio === null || Number.isFinite(Number(item.precio))) &&
+            Number.isInteger(item.cantidad) &&
+            item.cantidad > 0
+        )
+        .map(function (item) {
+          const resolved = resolveCartImageFromKey(item.key);
+          return {
+            key: item.key,
+            nombre: item.nombre,
+            precio: item.precio,
+            cantidad: item.cantidad,
+            imagen:
+              resolved ||
+              (typeof item.imagen === "string" ? item.imagen.trim() : "")
+          };
+        });
     } catch (_) {
       return [];
     }
@@ -307,9 +354,7 @@
       return Number(baseRaw) + (Number.isFinite(extra) ? extra : 0);
     }
 
-    function updateDisplayedImage() {
-      if (!mediaImg) return;
-      let nextSrc = "";
+    function getCurrentImageSrc() {
       const isCremolada =
         selectedPresentation &&
         String(selectedPresentation.nombre || "").toLowerCase().includes("cremolada");
@@ -320,16 +365,24 @@
         typeof selectedVariant.imagenCremolada === "string" &&
         selectedVariant.imagenCremolada.trim() !== ""
       ) {
-        nextSrc = selectedVariant.imagenCremolada.trim();
-      } else if (
+        return selectedVariant.imagenCremolada.trim();
+      }
+      if (
         selectedVariant &&
         typeof selectedVariant.imagen === "string" &&
         selectedVariant.imagen.trim() !== ""
       ) {
-        nextSrc = selectedVariant.imagen.trim();
-      } else if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
-        nextSrc = plato.imagen.trim();
+        return selectedVariant.imagen.trim();
       }
+      if (typeof plato.imagen === "string" && plato.imagen.trim() !== "") {
+        return plato.imagen.trim();
+      }
+      return "";
+    }
+
+    function updateDisplayedImage() {
+      if (!mediaImg) return;
+      const nextSrc = getCurrentImageSrc();
 
       if (nextSrc) {
         preloadImage(nextSrc);
@@ -482,7 +535,8 @@
       addToCart({
         key: itemKey,
         nombre: displayName,
-        precio: unitPrice
+        precio: unitPrice,
+        imagen: getCurrentImageSrc()
       });
     });
 
@@ -504,11 +558,13 @@
 
     if (existing) {
       existing.cantidad += 1;
+      if (product.imagen) existing.imagen = product.imagen;
     } else {
       state.cart.push({
         key: product.key,
         nombre: product.nombre,
         precio: product.precio,
+        imagen: typeof product.imagen === "string" ? product.imagen : "",
         cantidad: 1
       });
     }
@@ -599,6 +655,23 @@
 
         const top = document.createElement("div");
         top.className = "cart-item-top";
+
+        const thumbSrc =
+          (typeof item.imagen === "string" && item.imagen.trim()) ||
+          resolveCartImageFromKey(item.key);
+
+        if (thumbSrc) {
+          const thumbWrap = document.createElement("div");
+          thumbWrap.className = "cart-item-thumb";
+
+          const thumbImg = document.createElement("img");
+          thumbImg.src = thumbSrc;
+          thumbImg.alt = item.nombre;
+          thumbImg.decoding = "async";
+
+          thumbWrap.appendChild(thumbImg);
+          top.appendChild(thumbWrap);
+        }
 
         const info = document.createElement("div");
         info.className = "cart-item-info";

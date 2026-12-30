@@ -45,7 +45,7 @@ EXCEDENTE A COBRAR (sobre límite de 50, si se cuenta solo 1 por producto): +37 
    - Fuente (S/ 90.00) -> assets/chaufa_de_mariscos_fuente.webp
 11. Chaufa de calamar (S/ 55.00) -> assets/chaufa_de_calamar.webp
 12. Chaufa de pescado
-   - Personal (S/ 40.00) -> assets/chaufa_de_pescado.webp
+   - Personal (S/ 40.00) -> assets/chaufa_de_pescado_personal.webp
    - Fuente (S/ 85.00) -> assets/chaufa_de_pescado_fuente.webp
 13. Chaufa crujiente
    - Personal (S/ 45.00) -> assets/chaufa_crujiente.webp
