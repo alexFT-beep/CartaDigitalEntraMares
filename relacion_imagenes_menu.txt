@@ -14,7 +14,7 @@ RELACIÓN OFICIAL DE IMÁGENES VISIBLES EN EL MENÚ – ENTRE MARES
 - Chaufa de mariscos [arroces-mariscos]: assets/chaufa_de_mariscos_personal.webp, assets/chaufa_de_mariscos_fuente.webp
 - Chaufa de calamar [arroces-mariscos]: assets/chaufa_de_calamar.webp
 - Chaufa de pescado [arroces-mariscos]: assets/chaufa_de_pescado_personal.webp, assets/chaufa_de_pescado_fuente.webp
-- Chaufa crujiente [arroces-mariscos]: assets/chaufa_crujiente.webp, assets/chaufa_crujiente_fuente.webp
+- Chaufa crujiente [arroces-mariscos]: assets/chaufa_crujiente_personal.webp, assets/chaufa_crujiente_fuente.webp
 - Chicharrón mixto [chicharrones-pescado]: assets/chicharron_mixto_personal.webp, assets/chicharron_mixto_fuente.webp
 - Chicharrón de pescado [chicharrones-pescado]: assets/chicharron_de_pescado_personal.webp, assets/chicharron_de_pescado_fuente.webp
 - Chicharrón de pescado y calamar [chicharrones-pescado]: assets/chicharron_de_pescado_y_calamar.webp

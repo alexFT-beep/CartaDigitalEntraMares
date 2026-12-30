@@ -229,12 +229,12 @@ window.ENTRE_MARES_MENU = [
         "id": "chaufa-crujiente",
         "nombre": "Chaufa crujiente",
         "descripcion": "Nuestro arroz chaufa especial coronado con mariscos crocantes al panko y toques orientales.",
-        "imagen": "assets/chaufa_crujiente.webp",
+        "imagen": "assets/chaufa_crujiente_personal.webp",
         "variantes": [
           {
             "nombre": "Personal",
             "precio": 45,
-            "imagen": "assets/chaufa_crujiente.webp"
+            "imagen": "assets/chaufa_crujiente_personal.webp"
           },
           {
             "nombre": "Fuente",
